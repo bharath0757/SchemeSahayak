@@ -13,12 +13,20 @@ Freeze features on 8 January 2027. Target completion on 14 January 2027. The [of
 | Submission item | Status or link |
 | --- | --- |
 | Category | #social-good |
-| [Public app](https://schemesahayak.amplify.app) | [Fresh production smoke test](evidence/phase-6.md) |
+| [Public app](https://schemesahayak.amplify.app) | [Earlier production check](evidence/phase-6.md). Confirm the approved eight-scheme release before submission. |
 | [Public repository](https://github.com/bharath0757/SchemeSahayak) | [README](../README.md) and [MIT licence](../LICENSE) |
 | [Toolkit evidence](evidence/phase-1.md) | Local metadata, checksum, commands and implementation decisions |
 | [Video script](demo.md) | Record and upload publicly, then copy the watch URL |
 | [Article draft](builder-article.md) | Add the watch link, review and publish on AWS Builder Center |
 | Running cost | USD 0/month at the published Basic price. Confirm the account plan and actual project costs before publication. |
+
+## Verify the handoff on a phone
+
+- [ ] Open **Scheme rules** and check the catalog origin, version, last-checked dates and source links. Repeat offline after installation.
+- [ ] Print the three-generation example on A4 in each language. Scan the primary and supplementary QR codes with a phone. Confirm the displayed URL before opening it.
+- [ ] Review the checklist. Confirm ages, income, relations and readiness are absent. Try cancelling native sharing, then copying an invented example.
+- [ ] Verify Telugu playback and Stop with an installed local voice. Check that the control disappears without a local Telugu voice.
+- [ ] Resolve every **[Author to confirm]** label in the article before publishing it.
 
 ## Review the eight schemes
 

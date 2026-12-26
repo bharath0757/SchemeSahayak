@@ -2,13 +2,13 @@
 
 **A family can meet a pension scheme’s rules and still be missing a passbook.** SchemeSahayak helps a village or ward volunteer explain both facts and give the family a short list of things to do next.
 
-[Try the checker](https://schemesahayak.amplify.app) · [Submission guide](docs/submission.md) · [Security](SECURITY.md) · [Test evidence](docs/evidence/phase-5.md)
+[Try the checker](https://schemesahayak.amplify.app) · [Submission guide](docs/submission.md) · [Security](SECURITY.md) · [Phase 6 checks](docs/evidence/phase-6-handoff.md)
 
 [Production checks](docs/evidence/phase-6.md) · [Architecture](docs/architecture.md) · [Preview](https://preview-ljj4--schemesahayak.amplify.app)
 
 Solo entry by G Bharath for AWS Amplify Your Ideas · **#social-good**
 
-The Phase 5 preview screens up to eight people independently across seven Central schemes and one Andhra Pradesh scheme. Production remains on the earlier release until approval. Anyone can try it without an account. It is an independent screening aid. Only the responsible provider can confirm eligibility.
+The [Phase 6 preview](https://preview-ljj4--schemesahayak.amplify.app) screens up to eight people independently across seven Central schemes and one Andhra Pradesh scheme. Production remains on the earlier release until approval. Anyone can try it without an account. It is an independent screening aid. Only the responsible provider can confirm eligibility.
 
 ## Try it in one minute
 
@@ -19,6 +19,14 @@ The Phase 5 preview screens up to eight people independently across seven Centra
 5. Select **Next family** to clear the session. Try **Three generations** for a family summary. Open **Visit planner** to see the parent’s Ayushman enrolment and the child’s school meal and bus travel steps. Each member starts on a fresh printed page.
 
 For an offline demonstration, wait for **Ready offline**, disconnect, then reload the same URL. Source links and reporting need connectivity.
+
+## Check sources and share a checklist
+
+- Open **Scheme rules** on the home screen. The catalog label shows whether the rules came with the app or were downloaded. Each expandable record shows the scheme version, check date, criteria and sources.
+- Open the action sheet to find the QR codes. Each QR encodes only the corresponding official link. Scanning a code does not verify eligibility.
+- Choose **Review and share checklist** for a family with a likely match. Read the text and ask permission before tapping **Share checklist** or **Copy checklist**. If the browser blocks copying, select the text. The app never shares automatically.
+- The text includes a disclaimer and lists numbered members, likely schemes, destinations and published items. It omits relationships, answers and readiness. Conditional items are marked “if required” regardless of the answer. A scheme name can still reveal sensitive information.
+- Select Telugu on the sheet. **తెలుగులో జాబితాను చదవండి** appears for a likely match only when the browser reports an installed local Telugu voice. Changing the sheet language or leaving it stops playback. Local voice availability and pronunciation vary by device.
 
 ## What decides a result?
 
@@ -76,28 +84,33 @@ Run `npm run preview` separately for a manual check. Playwright starts its own l
 | [src/app](src/app), [src/features](src/features), [src/shared](src/shared) | React screens, adaptive questions, results, printing and reports |
 | [src/domain](src/domain) | Pure TypeScript decisions and strict Zod schemas |
 | [src/services](src/services) | Gen 3 SDK, session lifecycle and public catalog fallback |
-| [src/i18n](src/i18n) | Action-sheet translations |
+| [src/i18n](src/i18n) | English interface and draft Telugu review copy |
 | [data](data), [scripts](scripts) | Scheme sources, fictional examples, snapshot generation and performance checks |
 | [migrations](migrations) | Postgres schema, grants and row-level policies |
 | [tests](tests), [CI](.github/workflows/ci.yml) | Vitest, Playwright, axe, PostgreSQL isolation, Lighthouse, Gitleaks and npm audit |
 
 Vite and React render the checker. Zod checks records and answers at the boundary. Deterministic rules make decisions reproducible and explainable offline. The PWA plugin and a locally packaged Noto Sans Telugu font support printing without network calls. The app uses no generative AI, advertising or third-party analytics.
 
+The action sheet uses `qrcode.react` 4.2.0 for printable SVG codes without a network service. Tests use `jsqr` 1.4.0 to independently decode the rendered patterns. The decoder is a development dependency. Sharing, copying and speech use browser APIs.
+
 ## Measured results
 
-[Phase 5 CI run 51967097938](https://github.com/bharath0757/SchemeSahayak/actions/runs/51967097938) tested the eight-scheme preview code. Two tests that require a configured backend were skipped in the first browser run and executed in the SDK run. The SDK run also repeated offline, language and planner checks.
+[Phase 6 CI run 51972386163](https://github.com/bharath0757/SchemeSahayak/actions/runs/51972386163) tested the eight-scheme preview code. Two tests that require a configured backend were skipped in the first browser run and executed in the SDK run. The SDK run also repeated offline, language and planner checks.
 
 | Check | Result |
 | --- | --- |
 | Lint, strict types, scheme validation, builds and secret scan | Passed |
-| Unit tests and domain coverage | 73 passed, 100% lines, branches, statements and functions |
-| Browser checks | 17 passed in the first build and 13 passed with the SDK, including accessibility checks |
+| Unit tests and domain coverage | 76 passed, 100% lines, branches, statements and functions |
+| Browser checks | 22 passed in the first build and 18 passed with the SDK, including accessibility checks |
 | Older client | Phase 4 retained five cached schemes after a simulated eight-scheme update and an offline reload |
-| Eight schemes, 100 synthetic evaluations | 1.452 ms at p95 on the CI runner |
-| All JavaScript chunks under dist/assets, including lazy chunks | 190,822 gzip bytes |
+| Eight schemes, 100 synthetic evaluations | 0.759 ms at p95 on the CI runner |
+| Entry script with the SDK configured | 112.47 kB gzip |
+| All JavaScript chunks under dist/assets, including lazy chunks | 199,297 gzip bytes |
 | Mobile Lighthouse 13.9.1 | Performance 100, accessibility 100 |
 | Largest contentful paint, blocking time, layout shift | 1.8 s, 10 ms, 0.015 |
 | PostgreSQL owner isolation and npm audit | Passed, zero reported vulnerabilities |
+
+The offline browser tests decoded all 11 source codes and checked that cancelled sharing leaves the clipboard alone. The share and speech tests use simulated browser APIs. Physical scans, native share targets and Telugu pronunciation still need device review.
 
 Lighthouse tested a local build with a dummy backend origin. Scores vary by device and network. Automated checks cannot replace assistive-technology testing or a field trial. See the [offline verification](docs/evidence/phase-4.md) and [live preview report checks](docs/evidence/phase-5.md).
 
@@ -131,11 +144,14 @@ The default deployment targets preview and applies pending migrations. Run lint 
 ```mermaid
 flowchart TB
   subgraph Device["Volunteer’s phone (PWA)"]
-    UI["React screens"]
+    UI["React screens in English or draft Telugu"]
     ENG["Rules engine (src/domain)"]
     SVC["Services (src/services)"]
     CACHE[("Device cache")]
     SNAP["Bundled snapshot"]
+    RULES["Scheme rules and catalog origin"]
+    SHEET["Family sheet with official URLs as QR codes"]
+    VOICE["Local Telugu voice if available"]
   end
   subgraph Cloud["AWS Amplify, free Basic plan"]
     HOST["Hosting"]
@@ -147,6 +163,10 @@ flowchart TB
   UI -->|answers, in memory only| ENG
   ENG -->|results| UI
   SVC -->|validated rules| UI
+  UI -->|public data| RULES
+  UI -->|member results| SHEET
+  SHEET -->|on request| VOICE
+  SHEET -->|review and tap| OS["System share menu or clipboard"]
   SVC <--> CACHE
   SNAP -->|fallback| SVC
   SVC <-->|public schemes and rule reports| API
@@ -170,10 +190,16 @@ flowchart TD
   F --> V["Visit planner for likely results"]
   V --> Q["Confirm unresolved questions separately"]
   Q --> C
-  V --> H["Print visit plan or family sheet"]
+  V -->|Print plan| I
+  V --> H["Open family sheet with source QR codes"]
   F --> H
   E --> H
-  H --> I["Next family clears all members"]
+  H --> T{"Choose an action"}
+  T -->|Print| I["Next family clears all members"]
+  T -->|Read checklist| L["Use a local Telugu voice"]
+  T -->|Share| R["Review plain text and tap Share or Copy"]
+  L --> I
+  R --> I
   I --> A
 ```
 
@@ -225,6 +251,6 @@ flowchart TD
   I --> J["Keep those rules until Next family"]
 ```
 
-The app does not wait for the network to begin a check. A service worker caches the app shell on first load. Cache Storage also holds validated public catalog releases. Neither cache holds a volunteer's answers. Reports require a connection and are never queued.
+The service worker precaches the Telugu dictionary and font, the planner and the action sheet. The QR encoder loads with the action sheet. QR codes hold public URLs only. The device can display them offline. Opening the linked pages requires a connection. The interface loads its dictionary on demand, and switching language leaves the family and rule snapshot in place. The app does not wait for the network to begin a check. A service worker caches the app shell on first load. Cache Storage also holds validated public catalog releases. Neither cache holds a volunteer's answers. Reports require a connection and are never queued.
 
-The publishing diagram describes the review process. The build generates a snapshot from JSON. A database release is a separate, manually authored migration. Snapshot v3 bundles eight records. The public catalog table was created empty. A release must have the same IDs, a higher revision and higher versions for changed records. New IDs require code, translation, print and database allowlist changes. The new migration extends the rule report constraint without publishing a catalog. CI runs the Phase 4 app against a simulated eight-record update and verifies that it can still reopen its compatible five-record cache offline.
+The publishing diagram describes the review process. The build generates a snapshot from JSON. A database release is a separate, manually authored migration. Snapshot v3 bundles eight records. The public catalog table was created empty. A release must have the same IDs, a higher revision and higher versions for changed records. New IDs require code, translation, print and database allowlist changes. The Phase 5 migration extends the rule report constraint without publishing a catalog. CI runs the Phase 4 app against a simulated eight-record update and verifies that it can still reopen its compatible five-record cache offline.

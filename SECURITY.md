@@ -44,6 +44,14 @@ the browser. Keep account identifiers, keys and sign-in links out of evidence.
   Neither the service worker nor the reporting flow queues submissions.
   Browser autofill, printed copies and user-saved PDFs are outside app storage.
 
+## Action sheet and checklist
+
+QR codes are generated on the device from the catalog's HTTPS source links. No scanning service is contacted. Opening a source takes the reader to the provider's site. Confirm the destination before visiting it. URL validation rejects unexpected domains, credentials, ports and sources over 1,800 bytes.
+
+The share preview uses only member numbers, likely matches and public instructions. It uses the complete published document list with conditional labels, so readiness and turnover do not change the items sent. Confirm permission before sharing. A likely match can imply age, health or other personal circumstances. The share target or clipboard can retain a copy after **Next family**. Cancelling a share does not trigger copying.
+
+Telugu playback is opt-in. The browser must expose a local Telugu voice. The app checks the voice before each line, assigns it explicitly and stops when the voice list changes or the sheet closes. Browser and operating system voice implementations are outside the app's control.
+
 ## Verification boundaries
 
 The SQL job runs only in disposable PostgreSQL. It substitutes the current

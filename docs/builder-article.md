@@ -16,6 +16,8 @@ Imagine a ward volunteer sitting with a family. Someone wants to know whether a 
 
 There is another useful experiment in the shopkeeper example. Change the age from 37 to 72. The trader pension drops out and Ayushman Bharat for seniors becomes a likely match. The volunteer can explain what changed. Nobody needs to trust an unexplained score.
 
+The three-generation sample shows why the distinction matters on a busy day. The parent can follow up on senior health enrolment while the child has separate school and bus travel steps. The volunteer can print the family sheet with a QR code for each official source or review a shorter checklist before sharing it. The checklist uses member numbers and omits family answers and document readiness. A match can still suggest something personal, so the volunteer should ask the family first.
+
 ## Deciding what belongs online
 
 **[Author to confirm]** I used the AWS Amplify skill in the AWS Agent Toolkit to guide the Gen 3 configuration, preview deployment and database access policies. Amplify hosts the app and provides Postgres, sign-in and the Data API. The eligibility engine is plain TypeScript. It gets the rules and answers on the device, so a family can use the checker without an account.

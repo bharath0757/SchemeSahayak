@@ -18,15 +18,15 @@ Target 2 minutes 35 seconds. Record only the app viewport, using the fictional S
 
 ### 1:10–1:40 · Choose Next family and wait for Ready offline
 
-“I’ll clear this session. The answers only lived in this tab. Now I’m disconnecting and reloading the page. I can still open a sample and check eight schemes without signing in. The app has a local copy of the rules.”
+“I’ll clear this session. The answers only lived in this tab. Now I’m disconnecting and reloading the page. Scheme rules shows which data is on this device and when each source was checked. Here are three generations, with separate steps for school meals, bus travel and senior health enrolment.”
 
-Disconnect outside the recorded viewport. Reload the same URL. Choose Three generations. Open Visit planner and point to the school and bus service for the child.
+Disconnect outside the recorded viewport. Reload the same URL. Open Scheme rules, expand a record and go back. Choose Three generations. Open Visit planner and point to the school and bus service for the child.
 
 ### 1:40–2:04 · Open the family action sheet and switch to Telugu
 
-“The parent can check health enrolment. The child has school meal and bus travel steps. Each person gets a page. The Telugu draft works offline too. I can print one sheet, even when the source websites are unreachable.”
+“Each person gets a page. The QR codes contain only official links. I can review a shorter checklist before sharing it. It leaves out ages, incomes and document readiness. Here is the Telugu draft, still offline.”
 
-Show both sheets in the app. Avoid recording the operating system print interface.
+Show a QR code, expand Review and share checklist, then switch the sheet to Telugu. Keep the system share menu closed. Avoid recording the operating system print interface.
 
 ### 2:04–2:35 · Reconnect, choose Next family and open the reporting dialog
 
