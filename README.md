@@ -3,7 +3,31 @@
 A volunteer-facing welfare screening project for AWS Amplify Your Ideas (#social-good).
 Phase 3 adds an English questionnaire and results for one applicant at a time.
 The [production deployment](https://schemesahayak.amplify.app) was last verified with the Phase 1 probe.
-The checker reads validated local records and makes no Data API calls.
+The Phase 4 checker runs on-device. A public catalog read at startup can refresh the five schemes.
+No family answers are sent. A check keeps the same catalog until Next family.
+
+## Offline use and action sheets
+
+Run `npm run build` then `npm run preview`. Open the app online and wait for
+Ready offline before disconnecting. Reload the same URL and try a sample.
+The service worker requires HTTPS or localhost. Clearing site data or browser
+eviction can remove offline access. Close all tabs to activate a waiting update.
+Links to official sources require connectivity.
+
+From results, select Open action sheet, choose English or Telugu, and print
+on A4 portrait at default scale. The Telugu sheet is a draft for owner review.
+The questionnaire remains English. Only a user-initiated print or saved PDF
+should leave the device. Handle printed sheets as private material.
+
+Vite PWA precaches first-party assets including the locally packaged Noto Sans
+Telugu font, added for offline script support. Node 24 runs the snapshot builder
+before development, tests, type checking and builds. The migration adds a read-only
+public catalog with no initial rows. After review, publish a complete release
+in a separate migration with a higher revision and bump each changed record’s
+version. The browser retains the last valid release in Cache Storage, falls back
+to bundled JSON and ignores incomplete, stale and incompatible updates.
+The current printable layout supports the five bundled IDs. Expanding the set
+requires translation and pagination review.
 
 ## One-minute walkthrough
 

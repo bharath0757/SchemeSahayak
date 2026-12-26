@@ -1,0 +1,66 @@
+import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+async function onePage(page: Page) {
+  await page.evaluate(() => document.fonts.ready);
+  const pdf = await page.pdf({ preferCSSPageSize: true });
+  expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+}
+
+test("installed app reloads offline and produces a bilingual checklist", async ({ page, context }) => {
+  await page.goto("/");
+  await expect(page.getByText(/Ready offline/)).toBeVisible({ timeout: 15000 });
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByText(/Offline\. Using local/)).toBeVisible();
+  await page.getByText("Shopkeeper", { exact: true }).click();
+  await page.getByText("Open action sheet").click();
+  const sheet = page.locator(".sheet");
+  await expect(sheet).toContainText("Missing — savings or Jan Dhan passbook");
+  await expect(sheet.locator("section")).toHaveCount(5);
+  await onePage(page);
+  await page.getByRole("button", { name: "తెలుగు" }).click();
+  await expect(sheet).toHaveAttribute("lang", "te");
+  await expect(sheet).toContainText("సేకరించండి");
+  expect(await page.evaluate(async () => {
+    const fonts = await document.fonts.load('16px "Noto Sans Telugu"', "తెలుగు");
+    return fonts.length > 0 && fonts.every(font => font.status === "loaded");
+  })).toBe(true);
+  await onePage(page);
+  const report = await new AxeBuilder({ page }).analyze();
+  expect(report.violations.map(v => v.id)).toEqual([]);
+  await page.getByText("Back to results", { exact: false }).click();
+  await expect(page.getByText(/Missing — Savings/)).toBeVisible();
+  await page.getByRole("button", { name: "Next family" }).click();
+  await expect(sheet).toHaveCount(0);
+  await page.getByText("Start a new check").click();
+  await expect(page.getByRole("textbox", { name: /How old/ })).toHaveValue("");
+  await page.getByText("View results").click();
+  await page.getByText("Open action sheet").click();
+  await expect(sheet).not.toContainText("Sample family");
+  await onePage(page);
+  await page.getByRole("button", { name: "తెలుగు" }).click();
+  await onePage(page);
+  const keys = await page.evaluate(async () => {
+    const all = await caches.keys();
+    const urls = await Promise.all(all.map(async name =>
+      (await (await caches.open(name)).keys()).map(r => new URL(r.url).pathname)));
+    return urls.flat();
+  });
+  expect(keys).toContain("/index.html");
+  expect(keys.some(key => key.includes("/rest/"))).toBe(false);
+});
+
+test("corrupt cache falls back to the original release", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText(/Ready offline/)).toBeVisible({ timeout: 15000 });
+  await page.evaluate(async () => {
+    const cache = await caches.open("scheme-public-v1");
+    await cache.put("/public-data/catalog-v1.json", Response.json({ revision: 999, schemes: [] }));
+  });
+  await page.context().setOffline(true);
+  await page.reload();
+  await expect(page.getByText(/Bundled schemes/)).toBeVisible();
+  await page.getByText("Retired couple").click();
+  await expect(page.locator(".badge")).toHaveCount(5);
+});

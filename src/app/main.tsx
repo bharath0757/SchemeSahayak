@@ -1,12 +1,28 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { blank, catalog, type Family } from "./catalog";
+import { blank, type Family } from "./catalog";
 import { Home } from "./Home";
 import { Check } from "./Check";
+import { bundled, readCache, refresh, type Release } from "../services/catalog";
 import "./screen.css";
 
 function App() {
-  const [family, setFamily] = useState<Family>();
+  const [family, setFamily] = useState<{ input: Family; catalog: Release }>();
+  const [catalog, setCatalog] = useState(bundled);
+  const [installed, setInstalled] = useState(false);
+  useEffect(() => {
+    let active = true;
+    void readCache().then(async local => {
+      if (!active) return;
+      setCatalog(local);
+      const latest = await refresh(local);
+      if (active) setCatalog(latest);
+    });
+    if ("serviceWorker" in navigator) {
+      void navigator.serviceWorker.ready.then(() => { if (active) setInstalled(true); });
+    }
+    return () => { active = false; };
+  }, []);
   const [offline, setOffline] = useState(!navigator.onLine);
   useEffect(() => {
     const connection = () => setOffline(!navigator.onLine);
@@ -21,7 +37,7 @@ function App() {
     };
   }, []);
   function navigate(next?: Family) {
-    setFamily(next);
+    setFamily(next ? { input: next, catalog } : undefined);
     window.scrollTo(0, 0);
     document.querySelector("main")?.focus();
   }
@@ -38,13 +54,14 @@ function App() {
       {family ? <button onClick={() => navigate()}>Next family</button> : <span className="private">Private on this device</span>}
     </div></header>
     <main className="wrap" tabIndex={-1}>
-      {offline && <p role="status">Offline. You can keep checking here. Source links need internet.</p>}
-      {!catalog.success || !catalog.data.length
+      {offline && <p role="status">Offline. Using local scheme data. Source links need internet.</p>}
+      {!catalog.schemes.length
         ? <div role="alert"><h1>Schemes unavailable</h1><p>Reload to try again. No results can be shown.</p></div>
-        : family ? <Check initial={family} schemes={catalog.data} />
-        : <Home size={catalog.data.length} start={sample => navigate(sample ?? blank)} />}
+        : family ? <Check initial={family.input} schemes={family.catalog.schemes} />
+        : <Home size={catalog.schemes.length} start={sample => navigate(sample ?? blank)} />}
     </main>
-    <footer className="wrap"><span>Answers stay in memory. Next family clears them.</span>
+    <footer className="wrap">
+      <span>{installed ? "Ready offline" : "Offline access not confirmed"} · {(family?.catalog ?? catalog) === bundled ? "Bundled schemes" : "Updated schemes"} · v{(family?.catalog ?? catalog).revision}</span><span>Answers stay in memory. Next family clears them.</span>
       <span>This is not an official government service.</span></footer>
   </>;
 }

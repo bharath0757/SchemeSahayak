@@ -8,3 +8,4 @@ amplify.local.json
 playwright-report/
 test-results/
 *.log
+src/generated/

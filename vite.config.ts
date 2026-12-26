@@ -1,3 +1,4 @@
+import { VitePWA } from "vite-plugin-pwa";
 import { defineConfig } from "vite";
 
 const endpoint = process.env.AMPLIFY_BACKEND_URL ?? "";
@@ -9,7 +10,27 @@ export default defineConfig({
     "import.meta.env.PUBLIC_ENDPOINT": JSON.stringify(endpoint),
     "import.meta.env.PUBLIC_KEY": JSON.stringify(key),
   },
-  plugins: [{
+  plugins: [VitePWA({
+    injectRegister: "script",
+    registerType: "prompt",
+    manifest: {
+      name: "SchemeSahayak",
+      short_name: "SchemeSahayak",
+      theme_color: "#07594b",
+      background_color: "#fafaf6",
+      display: "standalone",
+      start_url: "/",
+      icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
+    },
+    workbox: {
+      // Never cache requests to the Data API or pages on other origins.
+      globPatterns: ["**/*.{js,css,html,svg,woff2,woff,webmanifest}"],
+      navigateFallback: "index.html",
+      navigateFallbackAllowlist: [/^\/(?:index\.html)?(?:\?.*)?$/],
+      clientsClaim: true,
+      skipWaiting: false,
+    },
+  }), {
     name: "restrict-connections",
     transformIndexHtml(html, context) {
       const origin = endpoint ? new URL(endpoint).origin : "";

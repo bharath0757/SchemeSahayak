@@ -1,3 +1,4 @@
+import { ActionSheet } from "../features/action-sheet/ActionSheet";
 import { useState } from "react";
 import type { Family } from "./catalog";
 import type { Scheme } from "../domain/schema";
@@ -7,6 +8,7 @@ import { relevant } from "../features/questionnaire/questions";
 import { Counts, Results } from "../features/results/Results";
 
 export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[] }) {
+  const [sheet, setSheet] = useState(false);
   const [editing, setEditing] = useState(!initial.name);
   const [answers, setAnswers] = useState(initial.answers);
   const [documents, setDocuments] = useState(initial.documents);
@@ -17,6 +19,11 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
     document.querySelector("main")?.focus();
     window.scrollTo(0, 0);
   }
+  if (sheet) return <ActionSheet results={results} sample={!!initial.name} back={() => {
+    setSheet(false);
+    document.querySelector('main')?.focus();
+    window.scrollTo(0, 0);
+  }} />;
   return <>
     <div className="eyebrow">{initial.name ? "Sample family · " + initial.name : "New family · One applicant"}</div>
     <h1>{editing ? "About this person" : "Scheme results"}</h1>
@@ -27,6 +34,10 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
         <h2>{schemes.length} schemes checked</h2>
         <Counts results={results} />
         <button className="primary" onClick={switchView}>{editing ? "View results" : "Edit answers"}</button>
+        {!editing && <button className="sheet-button" onClick={() => {
+          setSheet(true);
+          window.scrollTo(0, 0);
+        }}>Open action sheet</button>}
       </aside>
       {editing ? <div>
         <Questionnaire answers={active} visible={visible}

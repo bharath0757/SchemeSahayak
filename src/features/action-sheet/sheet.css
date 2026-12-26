@@ -1,0 +1,32 @@
+.tools,.sheet-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tools{margin-bottom:22px}
+.tools .choices button{padding:9px 16px}
+.sheet{background:white;color:#163f35;border:1px solid var(--line);padding:clamp(16px,4vw,46px);max-width:920px;margin:auto;border-radius:16px}
+.sheet:focus{outline:none}
+:lang(te){font-family:"Noto Sans Telugu",system-ui,sans-serif}
+.sheet:lang(te) h1{font:700 1.8rem/1.45 "Noto Sans Telugu",sans-serif;letter-spacing:normal}
+.sheet-title{color:var(--green)}
+.sheet-title b{color:#854602}
+.sheet-row{border-top:1px solid #adc6bd;padding:18px 0;display:grid;grid-template-columns:39% 1fr;gap:18px;overflow-wrap:anywhere}
+.sheet>p{margin-bottom:16px}
+.sheet-row h2{font-size:1.08rem;line-height:1.4;margin-bottom:6px}
+.sheet-row a{display:block;margin-top:6px;font-size:.85em}
+.sheet-row p+p{margin-top:4px}
+@media screen and (max-width:640px){
+ .sheet-row{grid-template-columns:1fr;gap:10px}
+ .tools>*{flex:1 0 100%}
+}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+ body:has(.sheet) :is(header,footer,.tools,main>p){display:none}
+ body:has(.sheet){background:white}
+ main.wrap,.sheet{width:100%;margin:0;padding:0;border:0;max-width:none}
+ .sheet,.sheet p,.sheet a{color:black;font-size:10pt;line-height:1.45}
+ .sheet h1,.sheet:lang(te) h1{font-size:17pt;line-height:1.35;margin:3mm 0}
+ .sheet-row{padding:3mm 0;gap:5mm;break-inside:avoid}
+ .sheet-row h2{font-size:11pt;margin:0 0 1mm}
+ .sheet-row a{font-size:8.5pt}
+ .sheet>p{margin:0 0 2mm}
+ .sheet-row p+p{margin-top:1mm}
+}
+.sheet-button{margin-top:12px}
