@@ -8,7 +8,7 @@
 
 Solo entry by G Bharath for AWS Amplify Your Ideas · **#social-good**
 
-The checker screens one person at a time for new enrolment in five Central schemes. Anyone can try it without an account. It is an independent screening aid. Only the responsible provider can confirm eligibility.
+The checker screens up to eight people independently for new enrolment in five Central schemes. Anyone can try it without an account. It is an independent screening aid. Only the responsible provider can confirm eligibility.
 
 ## Try it in one minute
 
@@ -16,7 +16,7 @@ The checker screens one person at a time for new enrolment in five Central schem
 2. Open **Documents & next steps**. Mark the missing passbook **Ready**. The checklist changes while the eligibility result stays the same.
 3. Choose **Open action sheet**. Switch to Telugu or print an A4 sheet. Telugu is a draft for review.
 4. Go back and **Edit answers**. Enter 72 for age. All five new-enrolment checks now fail. Choose **Not sure** to see what still needs confirmation.
-5. Select **Next family** to clear the session. The farm worker and retired couple offer two more invented examples.
+5. Select **Next family** to clear the session. Try **Three generations** for a family summary. Each member has separate results and documents, and starts on a fresh printed page.
 
 For an offline demonstration, wait for **Ready offline**, disconnect, then reload the same URL. Source links and reporting need connectivity.
 
@@ -155,17 +155,18 @@ flowchart TB
 
 ```mermaid
 flowchart TD
-  A["Open app"] --> B{"Sample or new family?"}
-  B -->|Sample| C["Load invented answers"]
-  B -->|New| D["Answer questions"]
-  C --> E["Check all schemes on device"]
-  D --> E
-  E --> F["View results and reasons"]
-  F --> G["Review missing documents"]
-  G --> H["Show or print action sheet"]
-  F -->|Edit answers| D
-  H --> I["Next family: clear answers"]
-  I --> B
+  A["New or sample family"] --> B["Select or add a numbered member"]
+  B --> C["Answer relevant questions"]
+  C --> D["Check all schemes on device"]
+  D --> E["Member results and documents"]
+  E --> F["Family summary"]
+  F -->|Add or edit| B
+  F -->|Remove and confirm| G["Clear that member"]
+  G --> F
+  F --> H["Print one family sheet"]
+  E --> H
+  H --> I["Next family clears all members"]
+  I --> A
 ```
 
 ## Eligibility decision for each scheme

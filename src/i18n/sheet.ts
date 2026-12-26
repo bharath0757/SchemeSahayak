@@ -1,3 +1,4 @@
+import type { Member } from "../domain/family";
 import type { Rule, Scheme } from "../domain/schema";
 
 type Pair = readonly [string, string];
@@ -46,3 +47,10 @@ export const decisions: Record<string, Pair> = {
   "Need more information": ["Need more information", "మరింత సమాచారం కావాలి"],
   "Not eligible": ["Not eligible", "అర్హత లేదు"],
 };
+
+
+// Draft Telugu labels for owner review.
+export const relationTe = {
+  Self: "స్వయం", Spouse: "జీవిత భాగస్వామి", Parent: "తల్లి లేదా తండ్రి",
+  Child: "సంతానం", Sibling: "తోబుట్టువు", Grandparent: "తాత లేదా అమ్మమ్మ లేదా నానమ్మ", Other: "ఇతరులు",
+} satisfies Record<NonNullable<Member["relation"]>, string>;

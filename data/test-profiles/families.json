@@ -2,65 +2,135 @@
   {
     "name": "Farm worker",
     "hint": "Likely eligible",
-    "answers": {
-      "age": 32,
-      "participatingAccount": true,
-      "autoDebit": true,
-      "hasPmjjby": false,
-      "hasPmsby": false,
-      "indianCitizen": true,
-      "savingsAccount": true,
-      "hasApy": false,
-      "taxpayer": false,
-      "everTaxpayer": false,
-      "socialInsurance": false,
-      "unorganisedWorker": true,
-      "monthlyIncome": 12000,
-      "trader": false
-    },
-    "documents": {
-      "identity": true,
-      "passbook": true,
-      "mobile": true,
-      "lifeForm": true,
-      "accidentForm": true,
-      "apyForm": true
-    }
+    "members": [
+      {
+        "number": 1,
+        "answers": {
+          "age": 32,
+          "participatingAccount": true,
+          "autoDebit": true,
+          "hasPmjjby": false,
+          "hasPmsby": false,
+          "indianCitizen": true,
+          "savingsAccount": true,
+          "hasApy": false,
+          "taxpayer": false,
+          "everTaxpayer": false,
+          "socialInsurance": false,
+          "unorganisedWorker": true,
+          "monthlyIncome": 12000,
+          "trader": false
+        },
+        "documents": {
+          "identity": true,
+          "passbook": true,
+          "mobile": true,
+          "lifeForm": true,
+          "accidentForm": true,
+          "apyForm": true
+        }
+      }
+    ]
   },
   {
     "name": "Shopkeeper",
     "hint": "Missing a document",
-    "answers": {
-      "age": 37,
-      "participatingAccount": true,
-      "autoDebit": true,
-      "hasPmjjby": false,
-      "hasPmsby": false,
-      "indianCitizen": true,
-      "savingsAccount": true,
-      "hasApy": false,
-      "taxpayer": false,
-      "everTaxpayer": false,
-      "socialInsurance": false,
-      "hasPmSym": false,
-      "unorganisedWorker": false,
-      "trader": true,
-      "annualTurnover": 850000
-    },
-    "documents": {
-      "identity": true,
-      "passbook": false,
-      "lifeForm": true,
-      "accidentForm": true,
-      "apyForm": true
-    }
+    "members": [
+      {
+        "number": 1,
+        "answers": {
+          "age": 37,
+          "participatingAccount": true,
+          "autoDebit": true,
+          "hasPmjjby": false,
+          "hasPmsby": false,
+          "indianCitizen": true,
+          "savingsAccount": true,
+          "hasApy": false,
+          "taxpayer": false,
+          "everTaxpayer": false,
+          "socialInsurance": false,
+          "hasPmSym": false,
+          "unorganisedWorker": false,
+          "trader": true,
+          "annualTurnover": 850000
+        },
+        "documents": {
+          "identity": true,
+          "passbook": false,
+          "lifeForm": true,
+          "accidentForm": true,
+          "apyForm": true
+        }
+      }
+    ]
   },
   {
     "name": "Retired couple",
     "hint": "Not eligible",
-    "answers": {
-      "age": 72
-    },
-    "documents": {}
+    "members": [
+      {
+        "number": 1,
+        "answers": {
+          "age": 72
+        },
+        "documents": {}
+      }
+    ]
+  },
+  {
+    "name": "Three generations",
+    "hint": "3 members · Mixed results",
+    "members": [
+      {
+        "number": 1,
+        "answers": {
+          "age": 32,
+          "participatingAccount": true,
+          "autoDebit": true,
+          "hasPmjjby": false,
+          "hasPmsby": false,
+          "indianCitizen": true,
+          "savingsAccount": true,
+          "hasApy": false,
+          "taxpayer": false,
+          "everTaxpayer": false,
+          "socialInsurance": false,
+          "unorganisedWorker": true,
+          "monthlyIncome": 12000,
+          "trader": false
+        },
+        "documents": {
+          "identity": true,
+          "passbook": true,
+          "mobile": true,
+          "lifeForm": true,
+          "accidentForm": true,
+          "apyForm": true
+        },
+        "relation": "Self"
+      },
+      {
+        "number": 2,
+        "relation": "Parent",
+        "answers": {
+          "age": 62,
+          "participatingAccount": true,
+          "autoDebit": true,
+          "hasPmsby": null
+        },
+        "documents": {
+          "passbook": false
+        }
+      },
+      {
+        "number": 3,
+        "relation": "Child",
+        "answers": {
+          "age": 11
+        },
+        "documents": {}
+      }
+    ]
   }
 ]

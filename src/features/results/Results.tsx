@@ -7,8 +7,8 @@ type Result = ReturnType<typeof evaluate>[number];
 type Update = (id: Scheme["documents"][number]["id"], value: boolean | null) => void;
 const order = ["Likely eligible", "Need more information", "Not eligible"];
 
-export function Counts({ results }: { results: Result[] }) {
-  return <div className="counts" role="status" aria-atomic="true">
+export function Counts({ results, live = true }: { results: Result[]; live?: boolean }) {
+  return <div className="counts" role={live ? "status" : undefined} aria-atomic={live || undefined}>
     {order.map((status, i) => <div key={status} className={"tone" + i}>
       <strong>{results.filter(r => r.status === status).length}</strong> {status}
     </div>)}

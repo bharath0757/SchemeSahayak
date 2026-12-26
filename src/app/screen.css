@@ -31,7 +31,7 @@ p,small{color:var(--muted)}
 .intro p{max-width:395px;font-size:1.07rem;margin-bottom:26px}
 .samples{margin-top:38px}
 .samples h2{font-size:1.55rem;letter-spacing:-.035em;margin-bottom:4px}
-.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:21px}
+.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:21px}
 .examples button,.panel,aside{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 6px #123b2c05}
 .examples button{display:flex;align-items:center;gap:16px;text-align:left;padding:24px 20px;transition:border-color .2s,box-shadow .2s}
 .examples button:hover{border-color:#327d6a;box-shadow:0 5px 18px #123b2c12}
@@ -107,3 +107,30 @@ a{color:#07594b;text-underline-offset:3px}
 @media(forced-colors:active){button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-5px}}
 @media(prefers-reduced-motion:reduce){.examples button{transition:none}}
 @media(max-width:380px){.intro{padding-inline:16px}.bar{gap:6px}.brand{font-size:1rem}}
+
+.tone3{background:#dceef8;color:#215670}
+.family-bar,.actions,.member-title,.relation{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.family-bar,.member-title,.relation{justify-content:space-between}
+.family-bar{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+.family-bar .sheet-button,.add{margin:0;background:var(--green);color:white;border-color:var(--green)}
+.family-bar .sheet-button:hover,.add:hover{background:#093f37}
+.relation{padding:14px 18px;background:#e4f2e9;border-radius:14px;margin-bottom:14px;font-weight:600}
+select{font:inherit;color:inherit;padding:8px 12px;background:white;border:1px solid #819b91;border-radius:9px;min-height:46px;max-width:100%}
+.family-totals{margin:24px 0 16px;background:#123f35;color:white;border-radius:18px;padding:22px}
+.family-totals h2,.member-card h2{font-size:1.15rem}
+.family-totals .counts,.member-card .counts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.family-totals .counts{margin:14px 0 0}
+.member-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px;margin-bottom:16px}
+.member-grid .counts div,.family-totals .counts div{display:block;text-align:center;padding:10px 4px;font-size:.85rem}
+.member-grid .actions button{flex:1;padding:9px}
+.member-grid [role=alert]{margin-bottom:12px}
+.remove{color:#912d17;border-color:#d8a69e}
+.member-title .remove{border:0;font-size:.9rem;padding:6px}
+@media(max-width:640px){
+ .family-bar .actions{width:100%;gap:8px}
+ .family-bar button{padding:9px 10px;flex:1;font-size:.94rem}
+ .family-totals{padding:16px}
+ .member-grid .counts div,.family-totals .counts div{font-size:.77rem;overflow-wrap:anywhere}
+ .relation select{width:100%}
+ .relation{scroll-margin-top:155px}
+}

@@ -33,17 +33,18 @@ flowchart TB
 
 ```mermaid
 flowchart TD
-  A["Open app"] --> B{"Sample or new family?"}
-  B -->|Sample| C["Load invented answers"]
-  B -->|New| D["Answer questions"]
-  C --> E["Check all schemes on device"]
-  D --> E
-  E --> F["View results and reasons"]
-  F --> G["Review missing documents"]
-  G --> H["Show or print action sheet"]
-  F -->|Edit answers| D
-  H --> I["Next family: clear answers"]
-  I --> B
+  A["New or sample family"] --> B["Select or add a numbered member"]
+  B --> C["Answer relevant questions"]
+  C --> D["Check all schemes on device"]
+  D --> E["Member results and documents"]
+  E --> F["Family summary"]
+  F -->|Add or edit| B
+  F -->|Remove and confirm| G["Clear that member"]
+  G --> F
+  F --> H["Print one family sheet"]
+  E --> H
+  H --> I["Next family clears all members"]
+  I --> A
 ```
 
 ## Eligibility decision for each scheme
