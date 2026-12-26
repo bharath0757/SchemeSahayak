@@ -13,10 +13,34 @@ I prepared the migration by hand because the CLI was unavailable.
 
 - `aws amplifygen3 app list` returned "The term 'aws' is not recognized".
 - `npm view react version` failed with ENOTFOUND registry.npmjs.org.
-- No AWS identity, plan, region, preview or production environment verified.
-- No live read result yet. Unit fixtures cannot prove server enforcement.
+- These initial shell failures were followed by the successful owner-run deployment below.
 
 References: [configuration](https://docs.aws.amazon.com/amplify/latest/userguide/build-settings-configuration.html),
 [roles](https://docs.aws.amazon.com/amplify/latest/userguide/backend-keys.html),
 [deploy](https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/deploy.html),
 [pricing](https://aws.amazon.com/amplify/pricing/).
+
+## Preview verification, 26 December 2026
+
+Owner PowerShell output, summarized and redacted:
+
+- `aws amplifygen3 app list` returned no apps in the selected account and region.
+- `aws amplifygen3 deploy` created schemesahayak in ap-south-1, preview deployment
+  `31qfsuzdnf`. Migration `20261226040400_public_probe` applied. Build and
+  deployment succeeded in 51 seconds total. Backend READY, health HTTP 200.
+- [Preview](https://preview-ljj4--schemesahayak.amplify.app) responded with HTTP 200.
+- Default sign-in branding remains App. Database security lint was skipped because
+  the local backend image was unavailable. No plan confirmation or production release recorded.
+
+Independent Playwright check in a new browser context:
+
+1. Opened the preview without signing in. HTTP 200, no login wall.
+2. Observed GET /rest/access_probe with only the select parameter, publishable
+   key present, no Authorization or Cookie header. No client-side row filter.
+3. HTTP 200 body was exactly `[{"id":"public-check"}]`. The seeded draft was absent.
+4. The page showed “Only the published test row was returned.”
+
+This verifies anonymous read filtering for the test table only. It does not test
+write restrictions or replace `aws amplifygen3 db lint --env preview`.
+To repeat, set PREVIEW_URL to the preview link above and run `npm run e2e`
+with dependencies and Playwright Chromium installed.
