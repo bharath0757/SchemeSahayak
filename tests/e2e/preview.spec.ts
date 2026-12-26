@@ -31,11 +31,13 @@ test("samples, live changes, documents and reset on a small phone", async ({ pag
   await expect(page.getByRole("group")).toHaveCount(1);
   await page.getByText("View results").click();
   await expect(page.locator(".badge", { hasText: "Not eligible" })).toHaveCount(5);
-  await page.getByText("Next family").click();
+  await page.getByRole("button", { name: "Next family" }).click();
   await page.getByText("Start a new check").click();
   await expect(page.getByRole("textbox", { name: /How old/ })).toHaveValue("");
   await expect(page.locator("[aria-pressed=true]")).toHaveCount(0);
   await expect(page.getByRole("status")).toContainText("5 Need more information");
+  await page.getByText("View results").click();
+  await expect(page.locator(".readiness")).toHaveText(Array(5).fill("Document readiness unconfirmed"));
   expect(requests).toEqual([]);
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
 });
@@ -44,7 +46,7 @@ test("farm worker and retired examples are independent", async ({ page }) => {
   await page.goto("/");
   await page.getByText("Farm worker").click();
   await expect(page.locator(".badge", { hasText: "Likely eligible" })).toHaveCount(4);
-  await page.getByText("Next family").click();
+  await page.getByRole("button", { name: "Next family" }).click();
   await page.getByText("Retired couple").click();
   await expect(page.locator(".badge", { hasText: "Not eligible" })).toHaveCount(5);
   await page.getByText("Edit answers").click();
