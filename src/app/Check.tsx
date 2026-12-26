@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { VisitPlanner } from "../features/visit-planner/VisitPlanner";
 import type { ActionSheet } from "../features/action-sheet/ActionSheet";
 import type { Family } from "./catalog";
 import type { Scheme } from "../domain/schema";
@@ -15,11 +16,31 @@ function focusTop() {
   window.scrollTo(0, 0);
 }
 
+function PlannerButton({ open }: { open: (component: typeof VisitPlanner) => void }) {
+  const [state, setState] = useState<"idle" | "loading" | "failed">("idle");
+  async function load() {
+    setState("loading");
+    try {
+      const { VisitPlanner } = await import("../features/visit-planner/VisitPlanner");
+      open(VisitPlanner);
+    } catch {
+      setState("failed");
+    }
+  }
+  return <>
+    <button className="plan-button" disabled={state === "loading"} onClick={load}>
+      {state === "loading" ? "Loading visit planner…" : "Visit planner"}
+    </button>
+    {state === "failed" && <p role="alert">Could not open the visit planner. Reconnect and try again.</p>}
+  </>;
+}
+
 export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[] }) {
   const [members, setMembers] = useState(initial.members);
   const [selected, setSelected] = useState(initial.members[0]!.number);
   const [view, setView] = useState<View>(!initial.name ? "edit" :
     initial.members.length > 1 ? "summary" : "results");
+  const [Planner, setPlanner] = useState<typeof VisitPlanner>();
   const [Sheet, setSheet] = useState<typeof ActionSheet>();
   const [printState, setPrintState] = useState<"idle" | "loading" | "failed">("idle");
   const checks = checkFamily(schemes, members);
@@ -35,6 +56,7 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
   }
 
   function show(number: number, next: View) {
+    setPlanner(undefined);
     setSelected(number);
     setView(next);
     setPrintState("idle");
@@ -59,7 +81,7 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
     }
   }
 
-  if (Sheet) return <Sheet checks={checks} sample={!!initial.name} fromSummary={summary}
+  if (Sheet) return <Sheet checks={checks} sample={!!initial.name} returnTo={Planner ? "visit planner" : summary ? "family summary" : "results"}
     back={() => { setSheet(undefined); focusTop(); }} />;
 
   const print = <>
@@ -70,6 +92,15 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
     {printState === "failed" && <p role="alert">Could not load the sheet. Reconnect and try again.</p>}
   </>;
 
+  if (Planner) return <Planner checks={checks} sample={!!initial.name}
+    back={() => show(selected, view)} edit={number => show(number, "edit")} sheet={print}
+    update={(number, id, value) => setMembers(members.map(m => m.number === number
+      ? { ...m, documents: { ...m.documents, [id]: value } } : m))} />;
+
+  const planner = <PlannerButton open={component => {
+    setPlanner(() => component);
+    focusTop();
+  }} />;
   return <>
     <div className="family-bar">
       <div className="eyebrow">{initial.name ? "Sample family · " + initial.name : "New family"}
@@ -79,7 +110,7 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
         {members.length < memberLimit
           ? <button className="add" onClick={add}><span aria-hidden="true">＋ </span>Add member</button>
           : <span>Family limit reached</span>}
-        {summary && print}
+        {summary && <>{planner}{print}</>}
       </div>
     </div>
     {summary ? <FamilySummary checks={checks} show={show} remove={number => {
@@ -97,7 +128,7 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
           <button className="primary" onClick={() => show(selected, editing ? "results" : "edit")}>
             {editing ? "View results" : "Edit answers"}
           </button>
-          {!editing && print}
+          {!editing && <>{planner}{print}</>}
         </aside>
         {editing ? <div key={selected}>
           <label className="relation">Relation (optional)

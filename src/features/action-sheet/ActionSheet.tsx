@@ -35,7 +35,8 @@ function Row({ row, te }: { row: Entry; te: boolean }) {
           {list("conditional") && <p>{te ? "వార్షిక టర్నోవర్ ₹40 లక్షలకు మించితే జీఎస్‌టీఐఎన్ తీసుకెళ్లండి." :
             "Bring GSTIN if annual turnover exceeds ₹40 lakh."}</p>}
           {list("ready") && <p><b>{te ? "తీసుకెళ్లండి" : "Bring"}</b> — {list("ready")}</p>}
-          <p>{officeDirections[scheme.office][lang]}</p>
+          <p>{typeof scheme.office === "string" ? officeDirections[scheme.office][lang] :
+            te ? "కార్యాలయం — " + scheme.office.te : "Visit " + scheme.office.en + "."}</p>
         </>}
     </div>
   </section>;
@@ -62,8 +63,8 @@ function MemberPage({ check, sample, te, first }: {
   </div>;
 }
 
-export function ActionSheet({ checks, sample, fromSummary, back }: {
-  checks: MemberCheck[]; sample: boolean; fromSummary: boolean; back: () => void;
+export function ActionSheet({ checks, sample, returnTo, back }: {
+  checks: MemberCheck[]; sample: boolean; returnTo: "visit planner" | "family summary" | "results"; back: () => void;
 }) {
   const [te, setTe] = useState(false);
   const [printing, setPrinting] = useState(false);
@@ -80,7 +81,7 @@ export function ActionSheet({ checks, sample, fromSummary, back }: {
   }
   return <>
     <div className="tools">
-      <button onClick={back}>← {fromSummary ? "Back to family summary" : "Back to results"}</button>
+      <button onClick={back}>← Back to {returnTo}</button>
       <div className="choices" role="group" aria-label="Sheet language">
         <button aria-pressed={!te} onClick={() => setTe(false)}>English</button>
         <button aria-pressed={te} lang="te" onClick={() => setTe(true)}>తెలుగు</button>

@@ -1,0 +1,74 @@
+import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
+const centre = (page: Page) => page.getByRole("region", { name: "Common Service Centre" });
+const bank = (page: Page) => page.getByRole("region", { name: "Bank or post office" });
+
+async function accessible(page: Page) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const report = await new AxeBuilder({ page }).analyze();
+  expect(report.violations.map(v => v.id)).toEqual([]);
+}
+
+test("the planner loads for the first time offline and keeps forms and offices separate", async ({ page, context }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/");
+  await expect(page.getByText(/Ready offline/)).toBeVisible({ timeout: 15000 });
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByText("Shopkeeper", { exact: true }).click();
+  await button(page, "Visit planner").click();
+  await expect(page.getByRole("heading", { name: "Visit planner" })).toBeVisible();
+  await expect(bank(page).locator(".pack-entry")).toHaveCount(3);
+  await expect(bank(page)).toContainText("APY registration form");
+  await expect(bank(page)).toContainText("PMJJBY enrolment and consent form");
+  await expect(bank(page)).toContainText("PMSBY enrolment and consent form");
+  await expect(centre(page)).toContainText("Savings or Jan Dhan account passbook");
+  await expect(centre(page)).not.toContainText("GSTIN");
+  await expect(page.locator(".plan-stats")).toContainText("1 Missing item");
+  await centre(page).getByText("Update checklist").click();
+  const passbook = centre(page).getByRole("group", { name: /passbook/ });
+  await passbook.getByRole("button", { name: "Ready" }).click();
+  await expect(page.locator(".plan-stats")).toContainText("0 Missing items");
+  await accessible(page);
+  await button(page, "Open action sheet").click();
+  await expect(page.locator(".sheet")).not.toContainText("Missing —");
+  await page.getByText(/Back to visit planner/).click();
+  await expect(centre(page).locator(".item-state.ready")).toHaveCount(2);
+  await button(page, "← Back").click();
+  await expect(page.locator(".readiness", { hasText: "Missing — Savings" })).toHaveCount(0);
+  await button(page, "Next family").click();
+  await page.getByText("Shopkeeper", { exact: true }).click();
+  await button(page, "Visit planner").click();
+  await expect(page.locator(".plan-stats")).toContainText("1 Missing item");
+});
+
+test("only likely matches create visits, and confirming an answer updates the plan", async ({ page }) => {
+  await page.goto("/");
+  await page.getByText("Three generations", { exact: true }).click();
+  await button(page, "Visit planner").click();
+  const confirm = page.getByRole("region", { name: "Things to confirm" });
+  await expect(confirm).toContainText("Member 2 · Parent");
+  await expect(confirm).toContainText("Do they already have PMSBY accident insurance?");
+  await expect(bank(page)).not.toContainText("Member 2");
+  await expect(page.locator(".planner")).not.toContainText("Member 3");
+  await accessible(page);
+  await confirm.getByText("Edit answers").click();
+  await page.getByRole("group", { name: /already have PMSBY/ }).getByRole("button", { name: "No", exact: true }).click();
+  await button(page, "View results").click();
+  await button(page, "Visit planner").click();
+  await expect(confirm).toHaveCount(0);
+  await expect(bank(page).locator(".packing")).toHaveCount(2);
+  await expect(bank(page).locator(".visit-steps")).toHaveCount(3);
+  await expect(centre(page)).not.toContainText("Member 2");
+  await expect(bank(page).locator(".packing").last()).toContainText("Check");
+  const pdf = await page.pdf({ preferCSSPageSize: true });
+  expect(pdf.length).toBeGreaterThan(1000);
+  await button(page, "Next family").click();
+  await page.getByText("Retired couple", { exact: true }).click();
+  await button(page, "Visit planner").click();
+  await expect(page.getByText(/No visits to plan yet/)).toBeVisible();
+  await expect(page.locator(".visit")).toHaveCount(0);
+  await expect(confirm).toHaveCount(0);
+});

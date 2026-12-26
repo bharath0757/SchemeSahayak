@@ -11,7 +11,7 @@ export const officeDirections = {
     "Visit a Common Service Centre.",
     "సమీపంలోని ఉమ్మడి సేవా కేంద్రానికి వెళ్లండి.",
   ],
-} satisfies Record<Scheme["office"], Pair>;
+} satisfies Record<Extract<Scheme["office"], string>, Pair>;
 
 export const criteria = {
   age: ["age", "వయస్సు"],

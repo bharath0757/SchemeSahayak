@@ -38,7 +38,7 @@ The form drops questions that cannot affect the remaining checks. It asks about 
 
 The official sources were checked on 26 December 2026. Each [record](data/schemes) includes its version, source, date, criteria, exclusions, items, an office code and next steps. The action sheet uses the office code to choose a bilingual direction. Here, verified means a government source was consulted. It does not mean government endorsement. At age 40 for APY and 70 for PMSBY, confirm the precise cutoff with the provider. Scheme rules can change. The five records and Telugu wording still need owner review. No Andhra Pradesh-specific schemes are included.
 
-The English questionnaire produces English or Telugu action sheets. Offline use requires a successful first load and available browser storage. Clearing site data can remove offline access. Close older tabs to let a waiting service worker update. The pilot has no application submission service, automatic official-data feed, or measured field impact.
+The English questionnaire produces English or Telugu action sheets. The English visit planner groups likely matches by office. Review missing items by member, update the checklist, or print the plan. Unresolved questions appear separately. Offline use requires a successful first load and available browser storage. Clearing site data can remove offline access. Close older tabs to let a waiting service worker update. The pilot has no application submission service, automatic official-data feed, or measured field impact.
 
 ## Run locally
 
@@ -163,7 +163,11 @@ flowchart TD
   F -->|Add or edit| B
   F -->|Remove and confirm| G["Clear that member"]
   G --> F
-  F --> H["Print one family sheet"]
+  F --> V["Visit planner for likely results"]
+  V --> Q["Confirm unresolved questions separately"]
+  Q --> C
+  V --> H["Print visit plan or family sheet"]
+  F --> H
   E --> H
   H --> I["Next family clears all members"]
   I --> A

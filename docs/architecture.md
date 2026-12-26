@@ -41,7 +41,11 @@ flowchart TD
   F -->|Add or edit| B
   F -->|Remove and confirm| G["Clear that member"]
   G --> F
-  F --> H["Print one family sheet"]
+  F --> V["Visit planner for likely results"]
+  V --> Q["Confirm unresolved questions separately"]
+  Q --> C
+  V --> H["Print visit plan or family sheet"]
+  F --> H
   E --> H
   H --> I["Next family clears all members"]
   I --> A

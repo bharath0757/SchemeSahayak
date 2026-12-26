@@ -134,3 +134,7 @@ select{font:inherit;color:inherit;padding:8px 12px;background:white;border:1px s
  .relation select{width:100%}
  .relation{scroll-margin-top:155px}
 }
+
+.plan-button{background:#e4f2e9;border-color:#93bfae;color:var(--green)}
+aside .plan-button{margin-top:12px}
+@media(max-width:640px){.family-bar .actions .sheet-button{flex-basis:100%}}

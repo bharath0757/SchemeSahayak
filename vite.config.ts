@@ -24,13 +24,14 @@ export default defineConfig({
     },
     workbox: {
       // Never cache requests to the Data API or pages on other origins.
-      // Only the checker and print view run offline. An unavailable auth or
+      // The checker, visit planner and print view run offline. An unavailable auth or
       // Data API chunk must not block installation of the whole service worker.
       globPatterns: [
         "**/*.{css,html,svg,woff2,woff,webmanifest}",
         "registerSW.js",
         "assets/index-*.js",
         "assets/ActionSheet-*.js",
+        "assets/VisitPlanner-*.js",
       ],
       navigateFallback: "index.html",
       navigateFallbackAllowlist: [/^\/(?:index\.html)?(?:\?.*)?$/],

@@ -40,7 +40,11 @@ export const schemeSchema = z.strictObject({
   rules: z.array(rule).min(1),
   exclusions: z.array(flag),
   documents: z.array(document).min(1),
-  office: z.enum(["bank-or-post-office", "common-service-centre"]),
+  office: z.union([
+    z.enum(["bank-or-post-office", "common-service-centre"]),
+    // An office named by the reviewed source can supply its own bilingual label.
+    z.strictObject({ en: text, te: text.regex(/[\u0C00-\u0C7F]/) }),
+  ]),
   steps: z.array(text).min(1),
   sourceUrl: source.nullable(),
   additionalSources: z.array(source).optional(),
