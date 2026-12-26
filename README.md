@@ -8,15 +8,15 @@
 
 Solo entry by G Bharath for AWS Amplify Your Ideas · **#social-good**
 
-The checker screens up to eight people independently for new enrolment in five Central schemes. Anyone can try it without an account. It is an independent screening aid. Only the responsible provider can confirm eligibility.
+The Phase 5 preview screens up to eight people independently across seven Central schemes and one Andhra Pradesh scheme. Production remains on the earlier release until approval. Anyone can try it without an account. It is an independent screening aid. Only the responsible provider can confirm eligibility.
 
 ## Try it in one minute
 
 1. Select **Shopkeeper**. Switch to తెలుగు or back to English at any time. Find the trader pension card and read why the applicant likely qualifies.
 2. Open **Documents & next steps**. Mark the missing passbook **Ready**. The checklist changes while the eligibility result stays the same.
 3. Choose **Open action sheet**. Switch to Telugu or print an A4 sheet. Telugu is a draft for review.
-4. Go back and **Edit answers**. Enter 72 for age. All five new-enrolment checks now fail. Choose **Not sure** to see what still needs confirmation.
-5. Select **Next family** to clear the session. Try **Three generations** for a family summary. Each member has separate results and documents, and starts on a fresh printed page.
+4. Go back and **Edit answers**. Enter 72 for age. The five pension and insurance entry checks fail. The senior health check now shows a likely match. Choose **Not sure** to see what still needs confirmation.
+5. Select **Next family** to clear the session. Try **Three generations** for a family summary. Open **Visit planner** to see the parent’s Ayushman enrolment and the child’s school meal and bus travel steps. Each member starts on a fresh printed page.
 
 For an offline demonstration, wait for **Ready offline**, disconnect, then reload the same URL. Source links and reporting need connectivity.
 
@@ -35,10 +35,13 @@ The form drops questions that cannot affect the remaining checks. It asks about 
 - [Atal Pension Yojana](https://pfrda.org.in/en/web/pfrda/schemes/atal-pension-yojana-apy) · [Further guidance 1](https://pfrda.org.in/w/faqs/atal-pension-yojana) · [Further guidance 2](https://pfrda.org.in/documents/33652/676426/APY%2BFAQs.pdf#page=3)
 - [Pradhan Mantri Shram Yogi Maan-dhan](https://labour.gov.in/sites/default/files/pmsym.pdf)
 - [National Pension Scheme for Traders and Self Employed Persons](https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1584837&lang=2&reg=48) · [Further guidance 1](https://www.labour.gov.in/static/uploads/2026/06/4b7ec0e8206aa4860576d6f75b432e97.pdf#page=156)
+- [Ayushman Bharat PM-JAY for senior citizens](https://nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf) · The check covers entry at 70 or older. It does not calculate a household coverage amount or recommend changing an existing health plan.
+- [PM POSHAN, section 1.5](https://pmposhan.education.gov.in/Files/Guidelines/2023/Guidelines%20on%20PM%20POSHAN%20SCHEME.pdf) · Check class, school and attendance. Ask the school about special training centres. The app lists no paperwork for this check.
+- [Stree Shakti](https://apsrtc.ap.gov.in/coverage.php) · The check covers passengers. Confirm that the bus service qualifies before travel. See service restrictions in the planner.
 
-The official sources were checked on 26 December 2026. Each [record](data/schemes) includes its version, source, date, criteria, exclusions, items, an office code and next steps. The action sheet uses the office code to choose a bilingual direction. Here, verified means a government source was consulted. It does not mean government endorsement. At age 40 for APY and 70 for PMSBY, confirm the precise cutoff with the provider. Scheme rules can change. The five records and Telugu wording still need owner review. No Andhra Pradesh-specific schemes are included.
+The official sources were checked on 26 December 2026. Each [record](data/schemes) includes its version, source, date, criteria, exclusions, items, an office code and next steps. The action sheet uses the office code to choose a bilingual direction. Here, verified means a government source was consulted. It does not mean government endorsement. At age 40 for APY and 70 for PMSBY, confirm the precise cutoff with the provider. Scheme rules can change. All eight records and draft Telugu wording need owner review.
 
-Use the language selector to switch between English and draft Telugu during a check. The action sheet starts in the selected language and can be switched separately. The [Telugu review file](src/i18n/te.ts) covers all screens, sample labels and the five bundled scheme records. When a rule changes, the app flags any missing translation and retains the source wording. The visit planner groups likely matches by office. Review missing items by member, update the checklist, or print the plan. Unresolved questions appear separately. Offline use requires a successful first load and available browser storage. Clearing site data can remove offline access. Close older tabs to let a waiting service worker update. The pilot has no application submission service, automatic official-data feed, or measured field impact.
+Use the language selector to switch between English and draft Telugu during a check. The action sheet starts in the selected language and can be switched separately. The [Telugu review file](src/i18n/te.ts) covers all screens, sample labels and the eight bundled scheme records. When a rule changes, the app flags any missing translation and retains the source wording. The visit planner groups likely matches by office. Review missing items by member, update the checklist, or print the plan. Unresolved questions appear separately. Offline use requires a successful first load and available browser storage. Clearing site data can remove offline access. Close older tabs to let a waiting service worker update. The pilot has no application submission service, automatic official-data feed, or measured field impact.
 
 ## Run locally
 
@@ -82,17 +85,18 @@ Vite and React render the checker. Zod checks records and answers at the boundar
 
 ## Measured results
 
-[CI run 51903466768](https://github.com/bharath0757/SchemeSahayak/actions/runs/51903466768) tested the release code. The two configuration-dependent browser tests ran in the SDK build, which also repeated the dialog test.
+[Phase 5 CI run 51967097938](https://github.com/bharath0757/SchemeSahayak/actions/runs/51967097938) tested the eight-scheme preview code. Two tests that require a configured backend were skipped in the first browser run and executed in the SDK run. The SDK run also repeated offline, language and planner checks.
 
 | Check | Result |
 | --- | --- |
-| Lint, strict types, catalog validation, builds and secret scan | Passed |
-| Unit tests and domain coverage | 47 passed, 100% lines, branches, statements and functions |
-| Browser checks | 6 local and 3 SDK runs passed, 8 distinct cases |
-| Five schemes, 100 synthetic evaluations | 0.368 ms at p95 on the CI runner |
-| All JavaScript chunks under dist/assets | 174,957 gzip bytes |
-| Mobile Lighthouse 13.9.1 | Performance 99, accessibility 100 |
-| Largest contentful paint, blocking time, layout shift | 1.7 s, 60 ms, 0 |
+| Lint, strict types, scheme validation, builds and secret scan | Passed |
+| Unit tests and domain coverage | 73 passed, 100% lines, branches, statements and functions |
+| Browser checks | 17 passed in the first build and 13 passed with the SDK, including accessibility checks |
+| Older client | Phase 4 retained five cached schemes after a simulated eight-scheme update and an offline reload |
+| Eight schemes, 100 synthetic evaluations | 1.452 ms at p95 on the CI runner |
+| All JavaScript chunks under dist/assets, including lazy chunks | 190,822 gzip bytes |
+| Mobile Lighthouse 13.9.1 | Performance 100, accessibility 100 |
+| Largest contentful paint, blocking time, layout shift | 1.8 s, 10 ms, 0.015 |
 | PostgreSQL owner isolation and npm audit | Passed, zero reported vulnerabilities |
 
 Lighthouse tested a local build with a dummy backend origin. Scores vary by device and network. Automated checks cannot replace assistive-technology testing or a field trial. See the [offline verification](docs/evidence/phase-4.md) and [live preview report checks](docs/evidence/phase-5.md).
@@ -156,7 +160,7 @@ flowchart TB
 ```mermaid
 flowchart TD
   A["New or sample family"] --> B["Select or add a numbered member"]
-  B --> C["Answer relevant questions"]
+  B --> C["Answer relevant questions as each prerequisite is met"]
   C --> D["Check all schemes on device"]
   D --> E["Member results, age reminders and documents"]
   E --> F["Family summary and entry age reminders"]
@@ -186,7 +190,7 @@ flowchart TD
   M --> D
 ```
 
-For eligible or unresolved checks, the app shows an entry age reminder at the scheme’s maximum or one completed year below it. It keeps special cutoff instructions at the maximum. Unknown ages, missing age rules and failed checks produce no reminder. It does not estimate a deadline or change eligibility.
+For eligible or unresolved checks, the app shows an entry age reminder at the scheme’s maximum or one completed year below it. It keeps special cutoff instructions at the maximum. Unknown ages, checks without an upper entry age and failed checks produce no reminder. It does not estimate a deadline or change eligibility.
 
 ## Data publishing
 
@@ -223,4 +227,4 @@ flowchart TD
 
 The app does not wait for the network to begin a check. A service worker caches the app shell on first load. Cache Storage also holds validated public catalog releases. Neither cache holds a volunteer's answers. Reports require a connection and are never queued.
 
-The publishing diagram describes the review process. The build generates a snapshot from JSON. A database release is a separate, manually authored migration. The pilot ships five bundled records. The public catalog table was created empty. A release must have the same IDs, a higher revision and higher versions for changed records. New IDs require code, translation, print and database allowlist changes.
+The publishing diagram describes the review process. The build generates a snapshot from JSON. A database release is a separate, manually authored migration. Snapshot v3 bundles eight records. The public catalog table was created empty. A release must have the same IDs, a higher revision and higher versions for changed records. New IDs require code, translation, print and database allowlist changes. The new migration extends the rule report constraint without publishing a catalog. CI runs the Phase 4 app against a simulated eight-record update and verifies that it can still reopen its compatible five-record cache offline.

@@ -3,7 +3,7 @@
 Use GitHub private vulnerability reporting if enabled. Never include credentials,
 family details or personal identifiers in a public issue.
 
-The screening UI loads scheme records and fictional examples with the app. It never sends answers to the backend. Next family unmounts the form and checklist. Official links open with no referrer. The browser uses the Gen 3 publishable key. Only server-side grants and row policies determine data access.
+The screening UI loads scheme records and fictional examples with the app. It never sends answers to the backend. Next family unmounts the form and checklist. The school and AP passenger questions use fixed choices. Only after an affirmative AP domicile answer does the passenger group question appear. It records a single yes, no or unknown answer in memory. Changing that prerequisite clears the dependent answer. ID readiness is a checklist choice. No ID number or file is collected. Treat printed results as private because a scheme match may reveal personal information. Official links open with no referrer. The browser uses the Gen 3 publishable key. Only server-side grants and row policies determine data access.
 Row security must hide the draft. Verify from a clean browser context before release.
 Do not add secrets, administrative keys or request traces to evidence.
 

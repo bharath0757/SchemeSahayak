@@ -2,13 +2,13 @@
 
 **Solo entry · G Bharath · Social Good · #social-good**
 
-Target completion on 14 January 2027. The [official competition rules](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas?tab=rules) give a deadline of 15 January 2027 at 11:59 PM Pacific time, which is 16 January at 1:29 PM in India. Recheck the rules before submission. Only the participant can confirm eligibility, originality and the right to publish every item.
+Freeze features on 8 January 2027. Target completion on 14 January 2027. The [official competition rules](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas?tab=rules) give a deadline of 15 January 2027 at 11:59 PM Pacific time, which is 16 January at 1:29 PM in India. Recheck the rules before submission. Only the participant can confirm eligibility, originality and the right to publish every item.
 
 ## Copy for the project form
 
 **Title** — SchemeSahayak
 
-**Short description** — A village or ward volunteer can screen one family member against five Central schemes, explain what remains uncertain and hand over a checklist in English or Telugu. A missing document never changes the eligibility decision. After the first successful load, the checker can reopen offline. Family answers stay in memory.
+**Short description** — A village or ward volunteer can screen up to eight family members across eight Central and AP schemes, explain what remains uncertain and hand over a checklist in English or Telugu. A missing document never changes the eligibility decision. After the first successful load, the checker can reopen offline. Family answers stay in memory.
 
 | Submission item | Status or link |
 | --- | --- |
@@ -20,7 +20,7 @@ Target completion on 14 January 2027. The [official competition rules](https://b
 | [Article draft](builder-article.md) | Add the watch link, review and publish on AWS Builder Center |
 | Running cost | USD 0/month at the published Basic price. Confirm the account plan and actual project costs before publication. |
 
-## Review the five schemes
+## Review the eight schemes
 
 Use [the source list](../README.md#data-and-limitations) and the JSON together. For each, check enrolment scope, dates, all criteria and exclusions, required items, official URL, next steps and Telugu scheme name. A tick here is an owner review, separate from the recorded source check.
 
@@ -29,7 +29,10 @@ Use [the source list](../README.md#data-and-limitations) and the JSON together. 
 - [ ] APY — confirm the birthday cutoff, single account and former taxpayer rule.
 - [ ] PM-SYM — check personal monthly income, worker category and social insurance exclusions.
 - [ ] Trader pension — check turnover boundaries, the conditional GSTIN item and PM-SYM exclusion.
-- [ ] Review [Telugu labels](../src/i18n/sheet.ts) and [sheet text](../src/features/action-sheet/ActionSheet.tsx) with a fluent reader. Check the distinction between missing and unknown items, then inspect an A4 print.
+- [ ] Ayushman Bharat 70+ — verify recorded age, e-KYC and cautions about other health plans.
+- [ ] PM POSHAN — check Balvatika, class, eligible school categories and attendance.
+- [ ] Stree Shakti — check AP domicile, passenger groups, proof of ID and bus restrictions.
+- [ ] Review [Telugu labels](../src/i18n/te.ts) and [sheet text](../src/features/action-sheet/ActionSheet.tsx) with a fluent reader. Check the distinction between missing and unknown items, then inspect an A4 print.
 - [ ] If a correction is needed, update the source record, check date and versions. Rerun tests and preview before seeking fresh production approval. Do not publish an unreviewed database release.
 
 ## Demo and article

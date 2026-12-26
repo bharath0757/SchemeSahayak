@@ -1,6 +1,6 @@
 # SchemeSahayak demo recording
 
-Target 2 minutes 35 seconds. Record only the app viewport, using the fictional shopkeeper. Collect a clean take before adding narration. Leave the screen still for a few seconds after each change so viewers can read it.
+Target 2 minutes 35 seconds. Record only the app viewport, using the fictional Shopkeeper and Three generations examples. Collect a clean take before adding narration. Leave the screen still for a few seconds after each change so viewers can read it.
 
 ## Narration and screen actions
 
@@ -14,17 +14,17 @@ Target 2 minutes 35 seconds. Record only the app viewport, using the fictional s
 
 ### 0:44–1:10 · Edit answers, select Not sure for age, then enter 72
 
-“When the volunteer doesn’t know the person’s age, the app explains what information is missing. Now I’ll change the age to 72. All five new-enrolment checks fail. Each result explains which rule decided it. The person can confirm the details with the official provider.”
+“When the volunteer doesn’t know the person’s age, the app explains what information is missing. Now I’ll change the age to 72. The trader pension no longer matches, and the senior health scheme now looks likely. Each result explains which rule decided it. The person can confirm the details with the official provider.”
 
 ### 1:10–1:40 · Choose Next family and wait for Ready offline
 
-“I’ll clear this session. The answers only lived in this tab. Now I’m disconnecting and reloading the page. I can still open a sample and check five schemes without signing in. The app has a local copy of the rules.”
+“I’ll clear this session. The answers only lived in this tab. Now I’m disconnecting and reloading the page. I can still open a sample and check eight schemes without signing in. The app has a local copy of the rules.”
 
-Disconnect outside the recorded viewport. Reload the same URL. Choose Shopkeeper again so the original missing passbook returns.
+Disconnect outside the recorded viewport. Reload the same URL. Choose Three generations. Open Visit planner and point to the school and bus service for the child.
 
-### 1:40–2:04 · Open action sheet and switch to Telugu
+### 1:40–2:04 · Open the family action sheet and switch to Telugu
 
-“This is the page a volunteer can give the family. It shows what to collect and where to go. The Telugu draft works offline too. I can print one sheet, even when the source websites are unreachable.”
+“The parent can check health enrolment. The child has school meal and bus travel steps. Each person gets a page. The Telugu draft works offline too. I can print one sheet, even when the source websites are unreachable.”
 
 Show both sheets in the app. Avoid recording the operating system print interface.
 
@@ -42,7 +42,7 @@ SchemeSahayak | An offline welfare checker for village volunteers
 
 ```text
 #AWSAmplifyCompetition
-SchemeSahayak helps a village or ward volunteer check five Central schemes, explain a decision and print the next steps in English or Telugu. The demonstration uses invented examples. This is an independent screening tool.
+SchemeSahayak helps a village or ward volunteer check eight Central and AP schemes, explain a decision and print the next steps in English or Telugu. The demonstration uses invented examples. This is an independent screening tool.
 
 Category #social-good
 App https://schemesahayak.amplify.app

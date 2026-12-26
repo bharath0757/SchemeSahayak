@@ -34,7 +34,7 @@ flowchart TB
 ```mermaid
 flowchart TD
   A["New or sample family"] --> B["Select or add a numbered member"]
-  B --> C["Answer relevant questions"]
+  B --> C["Answer relevant questions as each prerequisite is met"]
   C --> D["Check all schemes on device"]
   D --> E["Member results, age reminders and documents"]
   E --> F["Family summary and entry age reminders"]
@@ -64,7 +64,7 @@ flowchart TD
   M --> D
 ```
 
-For eligible or unresolved checks, the app shows an entry age reminder at the scheme’s maximum or one completed year below it. It keeps special cutoff instructions at the maximum. Unknown ages, missing age rules and failed checks produce no reminder. It does not estimate a deadline or change eligibility.
+For eligible or unresolved checks, the app shows an entry age reminder at the scheme’s maximum or one completed year below it. It keeps special cutoff instructions at the maximum. Unknown ages, checks without an upper entry age and failed checks produce no reminder. It does not estimate a deadline or change eligibility.
 
 ## Data publishing
 
@@ -101,4 +101,4 @@ flowchart TD
 
 The service worker precaches the Telugu dictionary and font. The interface loads its dictionary on demand, and switching language leaves the family and rule snapshot in place. The app does not wait for the network to begin a check. A service worker caches the app shell on first load. Cache Storage also holds validated public catalog releases. Neither cache holds a volunteer's answers. Reports require a connection and are never queued.
 
-The publishing diagram describes the review process. The build generates a snapshot from JSON. A database release is a separate, manually authored migration. The pilot ships five bundled records. The public catalog table was created empty. A release must have the same IDs, a higher revision and higher versions for changed records. New IDs require code, translation, print and database allowlist changes.
+The publishing diagram describes the review process. The build generates a snapshot from JSON. A database release is a separate, manually authored migration. Snapshot v3 bundles eight records. The public catalog table was created empty. A release must have the same IDs, a higher revision and higher versions for changed records. New IDs require code, translation, print and database allowlist changes. The new migration extends the rule report constraint without publishing a catalog. CI runs the Phase 4 app against a simulated eight-record update and verifies that it can still reopen its compatible five-record cache offline.
