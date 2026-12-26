@@ -20,6 +20,11 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
+      - name: Verify SDK bundling with dummy settings
+        run: npm run build
+        env:
+          AMPLIFY_BACKEND_URL: https://example.invalid
+          AMPLIFY_BACKEND_PUBLISHABLE_KEY: placeholder
       - run: npm audit --audit-level=high
   secrets:
     runs-on: ubuntu-latest
