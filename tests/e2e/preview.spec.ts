@@ -56,7 +56,11 @@ test("farm worker and retired examples are independent", async ({ page }) => {
 
 test("new applicant can answer by keyboard and review missing information", async ({ page }) => {
   await page.goto("/");
+  // Navigation can finish before React commits the first interactive frame.
+  const start = page.getByRole("button", { name: "Start a new check" });
+  await expect(start).toBeVisible();
   await page.keyboard.press("Tab");
+  await expect(start).toBeFocused();
   await page.keyboard.press("Enter");
   const age = page.getByRole("textbox", { name: /How old/ });
   await age.fill("131");
