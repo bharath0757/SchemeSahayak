@@ -1,0 +1,9 @@
+{
+  "name": "schemesahayak",
+  "deploy": {
+    "install": "npm install",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  "backend": {}
+}
