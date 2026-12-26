@@ -11,7 +11,7 @@ export const en = {
   sourceCodes: "Scan a code to visit an official source. Links need internet.",
   qrFor: "QR code for {source}",
   shareTitle: "Checklist to share",
-  reviewText: "Review checklist",
+  reviewText: "Review and share checklist",
   shareHint: "Only member numbers, likely matches, destinations and items are included. Check with the family before sharing or copying.",
   shareList: "Share checklist",
   copyList: "Copy checklist",

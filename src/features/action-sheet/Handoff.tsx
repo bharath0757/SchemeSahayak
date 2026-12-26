@@ -40,7 +40,7 @@ export function Handoff({ checks, t, sample }: { checks: MemberCheck[]; t: Messa
         <button disabled={busy} onClick={() => void deliver("copy")}>{t.copyList}</button>
       </div>
       <div role="status">{status}</div>
-      <textarea aria-label={t.shareTitle} readOnly rows={7} value={text} onFocus={e => e.target.select()} />
+      <textarea autoComplete="off" spellCheck={false} aria-label={t.shareTitle} readOnly rows={7} value={text} onFocus={e => e.target.select()} />
     </details>
     {locale(t) === "te" && <ReadAloud lines={lines.filter(Boolean)} t={t} />}
   </div>;

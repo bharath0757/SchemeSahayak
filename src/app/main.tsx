@@ -21,6 +21,11 @@ function App() {
     void readCache().then(async local => {
       if (!active) return;
       setCatalog(local);
+      // Let the first interactive screen settle before loading the optional SDK.
+      if ("requestIdleCallback" in window) {
+        await new Promise<void>(resolve => window.requestIdleCallback(() => resolve(), { timeout: 1000 }));
+      }
+      if (!active) return;
       const latest = await refresh(local);
       if (active) setCatalog(latest);
     });

@@ -35,7 +35,7 @@ jobs:
           AMPLIFY_BACKEND_URL: https://example.invalid
           AMPLIFY_BACKEND_PUBLISHABLE_KEY: placeholder
       - name: Test offline use and simulated API flows with the SDK configured
-        run: npm run e2e -- catalog-refresh.spec.ts reporting.spec.ts offline.spec.ts planner.spec.ts age-window.spec.ts language.spec.ts broader.spec.ts
+        run: npm run e2e -- catalog-refresh.spec.ts reporting.spec.ts offline.spec.ts planner.spec.ts age-window.spec.ts language.spec.ts broader.spec.ts handoff.spec.ts
         env:
           TEST_PUBLIC_CATALOG: "1"
       - name: Serve the Phase 4 app against the expanded catalog

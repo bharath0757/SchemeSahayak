@@ -39,12 +39,12 @@
 .sheet-button{margin-top:12px}
 
 .source-codes{display:flex;align-items:flex-start;justify-content:flex-end;gap:6px;flex-wrap:wrap}
-.source-codes a{margin:0;text-align:center;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:4px 4px 9px}
+.source-codes a{margin:0;min-width:0;text-align:center;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:4px 4px 9px}
 .source-codes svg{display:block;width:132px;max-width:100%;height:auto;margin:auto}
 .source-codes span{display:block;font-size:.85rem}
 .sheet-row small{color:var(--muted);margin-top:4px}
 .handoff{display:flex;align-items:flex-start;flex-wrap:wrap;justify-content:space-between;gap:12px;background:#e4f2e9;padding:16px 20px;border-radius:16px;margin:0 auto 18px;max-width:1080px}
-.handoff details{flex:1 1 320px;min-width:0}
+.handoff details{margin:0;border:0;flex:1 1 320px;min-width:0}
 .handoff summary{padding:10px 0}
 .handoff textarea{width:100%;padding:12px;font:inherit;color:inherit;font-size:.94rem;line-height:1.55;background:white;border:1px solid #819b91;border-radius:10px;resize:vertical}
 .handoff .actions{margin:14px 0}
