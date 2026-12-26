@@ -1,78 +1,76 @@
+import { useMessages, useLanguageChoice, locale, decision, teluguName } from "../../i18n/language";
+import type { Messages } from "../../i18n/en";
 import { entryMessage } from "../../i18n/age";
 import type { MemberCheck } from "../../domain/family";
 import { useEffect, useRef, useState } from "react";
 import type { evaluate } from "../../domain/evaluate";
-import { criteria, decisions, items, officeDirections, relationTe, entryMessageTe } from "../../i18n/sheet";
-import "@fontsource/noto-sans-telugu/telugu-400.css";
 import "./sheet.css";
 
 type Entry = ReturnType<typeof evaluate>[number];
 
-function Row({ row, te }: { row: Entry; te: boolean }) {
+function Row({ row, t }: { row: Entry; t: Messages }) {
   const { status, scheme, checklist, ageWindow } = row;
   const reasons = row.reasons.filter(r => r.outcome !== "confirm");
-  const translated = te && ageWindow ? entryMessageTe(ageWindow) : undefined;
-  const lang = te ? 1 : 0;
+  const lang = locale(t);
   const failed = status === "Not eligible";
   const unsure = status === "Need more information";
   const list = (state: string) => checklist.filter(c => c.state === state)
-    .map(c => items[c.item.id][lang]).join(", ");
+    .map(c => t.items[c.item.id]).join(", ");
   return <section className="sheet-row">
     <div>
-      <h2>{te ? scheme.names.te : scheme.names.en}</h2>
-      <strong>{decisions[status]?.[lang]}</strong>
+      <h2>{scheme.names[lang]}</h2>
+      <strong>{decision(t, status)}</strong>
       {scheme.sourceUrl && <a href={scheme.sourceUrl} target="_blank" rel="noreferrer">
         {new URL(scheme.sourceUrl).hostname} · {scheme.lastChecked}
       </a>}
     </div>
     <div>
       {row.warning && <p>{row.warning}</p>}
-      {ageWindow && <p className="sheet-age" lang={translated ? "te" : "en"}>
-        {translated ?? entryMessage(ageWindow)}
+      {ageWindow && <p className="sheet-age" lang={lang}>
+        {entryMessage(ageWindow, t)}
       </p>}
       {(failed || unsure) && reasons.length > 0 && <p>
-        <b>{failed ? (te ? "అర్హతకు అడ్డంకి" : "Not met") : (te ? "నిర్ధారించండి" : "Confirm")}</b>
-        {" — "}{reasons.map(r => criteria[r.field][lang]).join(", ")}
+        <b>{failed ? t.notMet : t.verify}</b>
+        {" — "}{reasons.map(r => t.criteria[r.field]).join(", ")}
       </p>}
-      {failed ? <p>{te ? "సమాధానాలను మళ్లీ తనిఖీ చేయండి." : "Review the answers before applying."}</p>
+      {failed ? <p>{t.reviewSheet}</p>
         : <>
-          {list("missing") && <p><b>{te ? "సేకరించండి" : "Missing"}</b> — {list("missing")}</p>}
-          {list("unknown") && <p><b>{te ? "తనిఖీ చేయండి" : "Check"}</b> — {list("unknown")}</p>}
-          {list("conditional") && <p>{te ? "వార్షిక టర్నోవర్ ₹40 లక్షలకు మించితే జీఎస్‌టీఐఎన్ తీసుకెళ్లండి." :
-            "Bring GSTIN if annual turnover exceeds ₹40 lakh."}</p>}
-          {list("ready") && <p><b>{te ? "తీసుకెళ్లండి" : "Bring"}</b> — {list("ready")}</p>}
-          <p>{typeof scheme.office === "string" ? officeDirections[scheme.office][lang] :
-            te ? "కార్యాలయం — " + scheme.office.te : "Visit " + scheme.office.en + "."}</p>
+          {list("missing") && <p><b>{t.gather}</b> — {list("missing")}</p>}
+          {list("unknown") && <p><b>{t.check}</b> — {list("unknown")}</p>}
+          {list("conditional") && <p>{t.gst}</p>}
+          {list("ready") && <p><b>{t.take}</b> — {list("ready")}</p>}
+          <p>{typeof scheme.office === "string" ? t.directions[scheme.office] :
+            t.visit.replace("{office}", scheme.office[lang])}</p>
         </>}
     </div>
   </section>;
 }
 
-function MemberPage({ check, sample, te, first }: {
-  check: MemberCheck; sample: boolean; te: boolean; first: boolean;
+function MemberPage({ check, sample, t, first }: {
+  check: MemberCheck; sample: boolean; t: Messages; first: boolean;
 }) {
   const { number, relation, results } = check;
   const Title = first ? "h1" : "h2";
   return <div className="member-page">
     <div className="sheet-title">
-      <strong>SchemeSahayak · {te ? "పథకాల కోసం తదుపరి చర్యలు" : "Family action sheet"}</strong>
-      {sample && <b>{te ? "నమూనా కుటుంబం" : "Sample family"}</b>}
+      <strong>{t.brand} · {t.sheetTitle}</strong>
+      {sample && <b>{t.sample}</b>}
     </div>
-    <Title>{te ? "సభ్యుడు" : "Member"} {number}
-      {relation && " · " + (te ? relationTe[relation] : relation)}</Title>
-    {te && <p>తెలుగు అనువాదం సమీక్షలో ఉంది. <span lang="en">Telugu draft for review.</span></p>}
-    <p>{te ? "ఇది అధికారిక ప్రభుత్వ సేవ కాదు. దరఖాస్తు చేసే ముందు అర్హతను నిర్ధారించుకోండి." :
-      "This is not an official government service. Confirm eligibility before applying."}</p>
-    {results.map(row => <Row key={row.scheme.id} row={row} te={te} />)}
-    <p>{te ? "తేదీలు అధికారిక సమాచారాన్ని చివరిసారి తనిఖీ చేసిన రోజును సూచిస్తాయి." :
-      "Dates show when official sources were last checked. Document readiness does not determine eligibility."}</p>
+    <Title>{t.member} {number}
+      {relation && " · " + t.relations[relation]}</Title>
+    {locale(t) === "te" && <p>{t.draft}</p>}
+    <p>{t.sheetNote}</p>
+    {results.map(row => <Row key={row.scheme.id} row={row} t={t} />)}
+    <p>{t.dates}</p>
   </div>;
 }
 
 export function ActionSheet({ checks, sample, returnTo, back }: {
   checks: MemberCheck[]; sample: boolean; returnTo: "visit planner" | "family summary" | "results"; back: () => void;
 }) {
-  const [te, setTe] = useState(false);
+  const ui = useMessages();
+  const { messages: t, select, state } = useLanguageChoice(ui);
+  const te = locale(t) === "te";
   const [printing, setPrinting] = useState(false);
   const paper = useRef<HTMLElement>(null);
   useEffect(() => { paper.current?.focus(); }, []);
@@ -87,18 +85,20 @@ export function ActionSheet({ checks, sample, returnTo, back }: {
   }
   return <>
     <div className="tools">
-      <button onClick={back}>← Back to {returnTo}</button>
-      <div className="choices" role="group" aria-label="Sheet language">
-        <button aria-pressed={!te} onClick={() => setTe(false)}>English</button>
-        <button aria-pressed={te} lang="te" onClick={() => setTe(true)}>తెలుగు</button>
+      <button onClick={back}>{returnTo === "visit planner" ? ui.backPlanner :
+        returnTo === "family summary" ? ui.backSummary : ui.backResults}</button>
+      <div className="choices" role="group" aria-label={ui.sheetLang}>
+        <button lang="en" aria-pressed={!te} disabled={state === "loading"} onClick={() => void select("en")}>English</button>
+        <button aria-pressed={te} lang="te" disabled={state === "loading"} onClick={() => void select("te")}>{teluguName}</button>
       </div>
-      <button className="primary" disabled={printing} onClick={print}>
-        {te ? "ముద్రించండి / PDF" : "Print / Save PDF"}
+      <button className="primary" disabled={printing || state === "loading"} lang={locale(t)} onClick={print}>
+        {state === "loading" ? ui.wait : t.print}
       </button>
     </div>
+    {state === "failed" && <p role="alert">{ui.languageError}</p>}
     <article ref={paper} className="sheet" tabIndex={-1} lang={te ? "te" : "en"}>
       {checks.map((check, i) => <MemberPage key={check.number} check={check}
-        sample={sample} te={te} first={i === 0} />)}
+        sample={sample} t={t} first={i === 0} />)}
     </article>
   </>;
 }

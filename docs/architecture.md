@@ -5,7 +5,7 @@
 ```mermaid
 flowchart TB
   subgraph Device["Volunteer’s phone (PWA)"]
-    UI["React screens"]
+    UI["React screens in English or draft Telugu"]
     ENG["Rules engine (src/domain)"]
     SVC["Services (src/services)"]
     CACHE[("Device cache")]
@@ -99,6 +99,6 @@ flowchart TD
   I --> J["Keep those rules until Next family"]
 ```
 
-The app does not wait for the network to begin a check. A service worker caches the app shell on first load. Cache Storage also holds validated public catalog releases. Neither cache holds a volunteer's answers. Reports require a connection and are never queued.
+The service worker precaches the Telugu dictionary and font. The interface loads its dictionary on demand, and switching language leaves the family and rule snapshot in place. The app does not wait for the network to begin a check. A service worker caches the app shell on first load. Cache Storage also holds validated public catalog releases. Neither cache holds a volunteer's answers. Reports require a connection and are never queued.
 
 The publishing diagram describes the review process. The build generates a snapshot from JSON. A database release is a separate, manually authored migration. The pilot ships five bundled records. The public catalog table was created empty. A release must have the same IDs, a higher revision and higher versions for changed records. New IDs require code, translation, print and database allowlist changes.

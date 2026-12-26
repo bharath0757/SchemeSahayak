@@ -12,7 +12,7 @@ The checker screens up to eight people independently for new enrolment in five C
 
 ## Try it in one minute
 
-1. Select **Shopkeeper**. Find the trader pension card and read why the applicant likely qualifies.
+1. Select **Shopkeeper**. Switch to తెలుగు or back to English at any time. Find the trader pension card and read why the applicant likely qualifies.
 2. Open **Documents & next steps**. Mark the missing passbook **Ready**. The checklist changes while the eligibility result stays the same.
 3. Choose **Open action sheet**. Switch to Telugu or print an A4 sheet. Telugu is a draft for review.
 4. Go back and **Edit answers**. Enter 72 for age. All five new-enrolment checks now fail. Choose **Not sure** to see what still needs confirmation.
@@ -38,7 +38,7 @@ The form drops questions that cannot affect the remaining checks. It asks about 
 
 The official sources were checked on 26 December 2026. Each [record](data/schemes) includes its version, source, date, criteria, exclusions, items, an office code and next steps. The action sheet uses the office code to choose a bilingual direction. Here, verified means a government source was consulted. It does not mean government endorsement. At age 40 for APY and 70 for PMSBY, confirm the precise cutoff with the provider. Scheme rules can change. The five records and Telugu wording still need owner review. No Andhra Pradesh-specific schemes are included.
 
-The English questionnaire produces English or Telugu action sheets. The English visit planner groups likely matches by office. Review missing items by member, update the checklist, or print the plan. Unresolved questions appear separately. Offline use requires a successful first load and available browser storage. Clearing site data can remove offline access. Close older tabs to let a waiting service worker update. The pilot has no application submission service, automatic official-data feed, or measured field impact.
+Use the language selector to switch between English and draft Telugu during a check. The action sheet starts in the selected language and can be switched separately. The [Telugu review file](src/i18n/te.ts) covers all screens, sample labels and the five bundled scheme records. When a rule changes, the app flags any missing translation and retains the source wording. The visit planner groups likely matches by office. Review missing items by member, update the checklist, or print the plan. Unresolved questions appear separately. Offline use requires a successful first load and available browser storage. Clearing site data can remove offline access. Close older tabs to let a waiting service worker update. The pilot has no application submission service, automatic official-data feed, or measured field impact.
 
 ## Run locally
 

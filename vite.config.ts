@@ -32,6 +32,7 @@ export default defineConfig({
         "assets/index-*.js",
         "assets/ActionSheet-*.js",
         "assets/VisitPlanner-*.js",
+        "assets/te-*.js",
       ],
       navigateFallback: "index.html",
       navigateFallbackAllowlist: [/^\/(?:index\.html)?(?:\?.*)?$/],

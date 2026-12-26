@@ -1,3 +1,4 @@
+import { useMessages, locale, translate } from "../../i18n/language";
 import { AgeNotice } from "../../shared/AgeNotice";
 import { useState, type ReactNode } from "react";
 import { memberLabel } from "../../app/FamilySummary";
@@ -5,37 +6,33 @@ import type { MemberCheck } from "../../domain/family";
 import type { Scheme } from "../../domain/schema";
 import { planVisits, type VisitPlan } from "../../domain/visits";
 import { Choices } from "../../shared/Choices";
-import { labels } from "../questionnaire/questions";
 import "./planner.css";
 
 type Stop = VisitPlan["stops"][number];
 type Update = (number: number, id: Scheme["documents"][number]["id"], value: boolean | null) => void;
 
-const officeNames = {
-  "bank-or-post-office": "Bank or post office",
-  "common-service-centre": "Common Service Centre",
-} satisfies Record<Extract<Scheme["office"], string>, string>;
 
 function PackingList({ person, update }: { person: Stop["people"][number]; update: Update }) {
+  const t = useMessages();
   const [editing, setEditing] = useState(false);
   return <div className="packing">
     <div className="plan-line">
-      <h4>{memberLabel(person)}</h4>
+      <h4>{memberLabel(person, t)}</h4>
       <button aria-expanded={editing} onClick={() => setEditing(!editing)}>
-        {editing ? "Done" : "Update checklist"}
+        {editing ? t.done : t.update}
       </button>
     </div>
     <ul className="pack-items">
       {person.items.map(({ item, state }, i) => <li key={item.id + "-" + i}>
         <div className="pack-entry">
           <span className={"item-state " + state}>
-            {state === "missing" ? "Missing" : state === "ready" ? "Ready" : "Check"}
+            {state === "missing" ? t.missing : state === "ready" ? t.ready : t.check}
           </span>
-          <span>{item.label}</span>
+          <span>{translate(t, item.label)}</span>
         </div>
-        {state === "conditional" ? <p>Confirm whether this item is required.</p> :
+        {state === "conditional" ? <p>{t.required}</p> :
           editing && <fieldset>
-            <legend>{item.label}</legend>
+            <legend>{translate(t, item.label)}</legend>
             <Choices documents value={state === "ready" ? true : state === "missing" ? false : null}
               change={value => update(person.number, item.id, value)} />
           </fieldset>}
@@ -45,7 +42,8 @@ function PackingList({ person, update }: { person: Stop["people"][number]; updat
 }
 
 function Office({ stop, update }: { stop: Stop; update: Update }) {
-  const name = typeof stop.office === "string" ? officeNames[stop.office] : stop.office.en;
+  const t = useMessages();
+  const name = typeof stop.office === "string" ? (stop.office === "bank-or-post-office" ? t.bank : t.centre) : stop.office[locale(t)];
   return <section className="panel visit" aria-label={name}>
     <h2>
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -57,20 +55,20 @@ function Office({ stop, update }: { stop: Stop; update: Update }) {
     </h2>
     <div className="visit-columns">
       <div>
-        <h3>What to bring</h3>
+        <h3>{t.bring}</h3>
         {stop.people.map(person => <PackingList key={person.number} person={person} update={update} />)}
       </div>
       <div>
-        <h3>At the office</h3>
+        <h3>{t.atOffice}</h3>
         {stop.applications.map(({ scheme, people, warning }) => <div key={scheme.id} className="visit-steps">
-          <h4>{scheme.names.en}</h4>
-          <p>{people.map(memberLabel).join(", ")}</p>
+          <h4>{scheme.names[locale(t)]}</h4>
+          <p>{people.map(p => memberLabel(p, t)).join(", ")}</p>
           {people.map(person => <AgeNotice key={person.number} notice={person.ageWindow}
-            label={people.length > 1 ? memberLabel(person) : undefined} />)}
-          {warning && <p role="alert">{warning}</p>}
-          <ol>{scheme.steps.map((step, i) => <li key={i}>{step}</li>)}</ol>
+            label={people.length > 1 ? memberLabel(person, t) : undefined} />)}
+          {warning && <p role="alert">{t.demo}</p>}
+          <ol>{scheme.steps.map((step, i) => <li key={i}>{translate(t, step)}</li>)}</ol>
           {scheme.sourceUrl && <a href={scheme.sourceUrl} target="_blank" rel="noopener noreferrer"
-            aria-label={"Official source for " + scheme.names.en}>Official source ↗</a>}
+            aria-label={t.sourceOf.replace("{name}", scheme.names[locale(t)])}>{t.official} ↗</a>}
         </div>)}
       </div>
     </div>
@@ -80,20 +78,21 @@ function Office({ stop, update }: { stop: Stop; update: Update }) {
 function Confirmations({ entries, edit }: {
   entries: VisitPlan["confirmations"]; edit: (number: number) => void;
 }) {
-  return <section className="panel confirm-plan" aria-label="Things to confirm">
-    <h2>Things to confirm</h2>
-    <p>These checks need more information before you plan a visit.</p>
+  const t = useMessages();
+  return <section className="panel confirm-plan" aria-label={t.confirm}>
+    <h2>{t.confirm}</h2>
+    <p>{t.confirmHint}</p>
     {entries.map(person => <div className="confirm-person" key={person.number}>
       <div className="plan-line">
-        <h3>{memberLabel(person)}</h3>
-        <button onClick={() => edit(person.number)}>Edit answers</button>
+        <h3>{memberLabel(person, t)}</h3>
+        <button onClick={() => edit(person.number)}>{t.edit}</button>
       </div>
       {person.questions.map(({ scheme, reasons, warning, ageWindow }) => <div className="question-set" key={scheme.id}>
-        <h4>{scheme.names.en}</h4>
-        {warning && <p role="alert">{warning}</p>}
+        <h4>{scheme.names[locale(t)]}</h4>
+        {warning && <p role="alert">{t.demo}</p>}
         <AgeNotice notice={ageWindow} />
         {reasons.some(r => r.outcome === "unknown") && <ul>
-          {reasons.map(r => r.outcome === "unknown" && <li key={r.field}>{labels[r.field]}</li>)}
+          {reasons.map(r => r.outcome === "unknown" && <li key={r.field}>{t.questions[r.field]}</li>)}
         </ul>}
       </div>)}
     </div>)}
@@ -104,31 +103,32 @@ export function VisitPlanner({ checks, sample, back, edit, update, sheet }: {
   checks: MemberCheck[]; sample: boolean; back: () => void;
   edit: (number: number) => void; update: Update; sheet: ReactNode;
 }) {
+  const t = useMessages();
   const { stops, confirmations, missing } = planVisits(checks);
   const unresolved = confirmations.reduce((count, entry) => count + entry.questions.length, 0);
   return <div className="planner">
     <div className="plan-line plan-tools">
-      <button onClick={back}>← Back</button>
+      <button onClick={back}>{t.back}</button>
       <div className="actions">
-        <button onClick={() => window.print()}>Print visit plan</button>
+        <button onClick={() => window.print()}>{t.printPlan}</button>
         {sheet}
       </div>
     </div>
-    <div className="eyebrow">{sample ? "Sample family" : "Family"} · {checks.length}
-      {checks.length === 1 ? " member" : " members"}</div>
-    <h1>Visit planner</h1>
-    <p>Visits include only likely eligible results. Confirm the branch or centre before travelling.</p>
+    <div className="eyebrow">{sample ? t.sample : t.family} · {checks.length}
+      {" "}{checks.length === 1 ? t.oneMember : t.manyMembers}</div>
+    <h1>{t.planner}</h1>
+    <p>{t.visitHint}</p>
     <div className="plan-stats" role="status" aria-atomic="true">
-      <span><strong>{stops.length}</strong> {stops.length === 1 ? "Office type" : "Office types"}</span>
-      <span><strong>{missing}</strong> {missing === 1 ? "Missing item" : "Missing items"}</span>
-      <span><strong>{unresolved}</strong> To confirm</span>
+      <span><strong>{stops.length}</strong> {stops.length === 1 ? t.officeType : t.officeTypes}</span>
+      <span><strong>{missing}</strong> {missing === 1 ? t.missingOne : t.missingMany}</span>
+      <span><strong>{unresolved}</strong> {t.toConfirm}</span>
     </div>
     {!stops.length && <p className="panel empty-plan">
-      No visits to plan yet. {unresolved ? "Review the questions below." :
-        "No member has a likely eligible result. Go back to review the decisions."}
+      {t.noVisits} {unresolved ? t.reviewBelow :
+        t.emptyPlan}
     </p>}
     {stops.map(stop => <Office key={JSON.stringify(stop.office)} stop={stop} update={update} />)}
     {!!unresolved && <Confirmations entries={confirmations} edit={edit} />}
-    <p className="plan-note">This is not an official government service. Confirm eligibility with the provider.</p>
+    <p className="plan-note">{t.planNote}</p>
   </div>;
 }

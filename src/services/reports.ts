@@ -2,16 +2,12 @@ import { z } from "zod";
 import { openClient } from "./client";
 import { bundled } from "./catalog";
 
-export const issues = {
-  outdated: "The rule is outdated",
-  source_mismatch: "The rule differs from the official source",
-  unclear: "The rule is unclear",
-};
+export const issues = ["outdated", "source_mismatch", "unclear"] as const;
 
 export const reportSchema = z.strictObject({
   scheme_id: z.string(),
   rule_key: z.string(),
-  issue: z.enum(["outdated", "source_mismatch", "unclear"]),
+  issue: z.enum(issues),
 }).refine(r => bundled.schemes.some(s => s.id === r.scheme_id &&
   [...s.rules, ...s.exclusions].some(rule => rule.field === r.rule_key)), "Unknown rule");
 

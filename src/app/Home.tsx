@@ -1,3 +1,4 @@
+import { useMessages, translate } from "../i18n/language";
 import { examples, type Family } from "./catalog";
 
 function SymbolArt({ index }: { index: number }) {
@@ -14,27 +15,28 @@ function SymbolArt({ index }: { index: number }) {
 }
 
 export function Home({ start, size }: { start: (family?: Family) => void; size: number }) {
+  const t = useMessages();
   return <>
     <section className="hero">
       <div className="intro">
-        <div className="eyebrow">Volunteer toolkit · {size} Central schemes</div>
-        <h1>Find schemes for<br/>the whole family.</h1>
-        <p>Check up to 8 people, see which documents are missing and print one family action sheet.</p>
-        <button className="primary" onClick={() => start()}>Start a new check <span aria-hidden="true">→</span></button>
+        <div className="eyebrow">{t.toolkit} · {size} {t.central}</div>
+        <h1>{t.hero1}<br/>{t.hero2}</h1>
+        <p>{t.intro}</p>
+        <button className="primary" onClick={() => start()}>{t.start} <span aria-hidden="true">→</span></button>
       </div>
       <img src="/village.svg" alt="" width="620" height="420" fetchPriority="high" />
     </section>
     <section className="samples">
-      <h2>Try a sample family</h2>
-      <p>Explore an invented example. Change an answer to see how the results change.</p>
+      <h2>{t.trySample}</h2>
+      <p>{t.sampleHint}</p>
       <div className="examples">
         {examples.success ? examples.data.map((sample, i) =>
           <button key={sample.name} onClick={() => start(sample)}>
             <span className={"icon tone" + i}><SymbolArt index={i} /></span>
-            <span><strong>{sample.name}</strong><small>{sample.hint}</small></span>
+            <span><strong>{translate(t, sample.name)}</strong><small>{translate(t, sample.hint)}</small></span>
             <span className="arrow" aria-hidden="true">↗</span>
           </button>
-        ) : <p role="alert">Samples are unavailable. Start a new check instead.</p>}
+        ) : <p role="alert">{t.noSamples}</p>}
       </div>
     </section>
   </>;

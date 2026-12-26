@@ -1,3 +1,4 @@
+import { useMessages, translate, locale } from "../i18n/language";
 import { useState } from "react";
 import type { VisitPlanner } from "../features/visit-planner/VisitPlanner";
 import type { ActionSheet } from "../features/action-sheet/ActionSheet";
@@ -17,6 +18,7 @@ function focusTop() {
 }
 
 function PlannerButton({ open }: { open: (component: typeof VisitPlanner) => void }) {
+  const t = useMessages();
   const [state, setState] = useState<"idle" | "loading" | "failed">("idle");
   async function load() {
     setState("loading");
@@ -29,13 +31,14 @@ function PlannerButton({ open }: { open: (component: typeof VisitPlanner) => voi
   }
   return <>
     <button className="plan-button" disabled={state === "loading"} onClick={load}>
-      {state === "loading" ? "Loading visit planner…" : "Visit planner"}
+      {state === "loading" ? t.planLoading : t.planner}
     </button>
-    {state === "failed" && <p role="alert">Could not open the visit planner. Reconnect and try again.</p>}
+    {state === "failed" && <p role="alert">{t.planError}</p>}
   </>;
 }
 
 export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[] }) {
+  const t = useMessages();
   const [members, setMembers] = useState(initial.members);
   const [selected, setSelected] = useState(initial.members[0]!.number);
   const [view, setView] = useState<View>(!initial.name ? "edit" :
@@ -81,15 +84,15 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
     }
   }
 
-  if (Sheet) return <Sheet checks={checks} sample={!!initial.name} returnTo={Planner ? "visit planner" : summary ? "family summary" : "results"}
+  if (Sheet) return <Sheet key={locale(t)} checks={checks} sample={!!initial.name} returnTo={Planner ? "visit planner" : summary ? "family summary" : "results"}
     back={() => { setSheet(undefined); focusTop(); }} />;
 
   const print = <>
     <button className="sheet-button" disabled={printState === "loading"} onClick={openSheet}>
-      {printState === "loading" ? "Loading action sheet…" :
-        members.length > 1 ? "Open family action sheet" : "Open action sheet"}
+      {printState === "loading" ? t.sheetLoading :
+        members.length > 1 ? t.familySheet : t.openSheet}
     </button>
-    {printState === "failed" && <p role="alert">Could not load the sheet. Reconnect and try again.</p>}
+    {printState === "failed" && <p role="alert">{t.sheetError}</p>}
   </>;
 
   if (Planner) return <Planner checks={checks} sample={!!initial.name}
@@ -103,13 +106,13 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
   }} />;
   return <>
     <div className="family-bar">
-      <div className="eyebrow">{initial.name ? "Sample family · " + initial.name : "New family"}
-        {" · "}{members.length} of {memberLimit} members</div>
+      <div className="eyebrow">{initial.name ? t.sample + " · " + translate(t, initial.name) : t.newFamily}
+        {" · "}{t.limit.replace("{n}", String(members.length)).replace("{max}", String(memberLimit))}</div>
       <div className="actions">
-        {!summary && <button onClick={() => show(selected, "summary")}>Family summary</button>}
+        {!summary && <button onClick={() => show(selected, "summary")}>{t.summary}</button>}
         {members.length < memberLimit
-          ? <button className="add" onClick={add}><span aria-hidden="true">＋ </span>Add member</button>
-          : <span>Family limit reached</span>}
+          ? <button className="add" onClick={add}><span aria-hidden="true">＋ </span>{t.add}</button>
+          : <span>{t.full}</span>}
         {summary && <>{planner}{print}</>}
       </div>
     </div>
@@ -118,26 +121,26 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
       setMembers(next);
       show(next[0]!.number, "summary");
     }} /> : <>
-      <h1>{memberLabel(person)}</h1>
-      <p>{editing ? "Skip anything unknown. Never enter names or account numbers." :
-        "For new enrolment only. Confirm with the provider before applying."}</p>
+      <h1>{memberLabel(person, t)}</h1>
+      <p>{editing ? t.skip :
+        t.enrol}</p>
       <div className="workspace">
         <aside>
-          <h2>{schemes.length} schemes checked</h2>
+          <h2>{schemes.length} {t.checked}</h2>
           <Counts results={results} />
           <button className="primary" onClick={() => show(selected, editing ? "results" : "edit")}>
-            {editing ? "View results" : "Edit answers"}
+            {editing ? t.results : t.edit}
           </button>
           {!editing && <>{planner}{print}</>}
         </aside>
         {editing ? <div key={selected}>
-          <label className="relation">Relation (optional)
+          <label className="relation">{t.relation}
             <select autoComplete="off" value={person.relation ?? ""} onChange={e => {
               const value = e.target.value;
               update({ relation: value ? relationSchema.parse(value) : undefined });
             }}>
-              <option value="">Unspecified</option>
-              {relationSchema.options.map(item => <option key={item}>{item}</option>)}
+              <option value="">{t.unspecified}</option>
+              {relationSchema.options.map(item => <option key={item} value={item}>{t.relations[item]}</option>)}
             </select>
           </label>
           <Questionnaire answers={active} visible={visible}
@@ -146,7 +149,7 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
               if (field === "taxpayer") delete next.everTaxpayer;
               update({ answers: relevant(schemes, next).active });
             }} />
-          <button className="primary bottom" onClick={() => show(selected, "results")}>See all results →</button>
+          <button className="primary bottom" onClick={() => show(selected, "results")}>{t.all}</button>
         </div> : <Results key={selected} results={results}
           update={(id, v) => update({ documents: { ...person.documents, [id]: v } })} />}
       </div>

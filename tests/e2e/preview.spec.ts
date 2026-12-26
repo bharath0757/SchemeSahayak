@@ -60,6 +60,8 @@ test("new applicant can answer by keyboard and review missing information", asyn
   const start = page.getByRole("button", { name: "Start a new check" });
   await expect(start).toBeVisible();
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("combobox", { name: "Language" })).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(start).toBeFocused();
   await page.keyboard.press("Enter");
   const age = page.getByRole("textbox", { name: /How old/ });

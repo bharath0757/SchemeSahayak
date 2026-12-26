@@ -1,3 +1,5 @@
+import { LanguageProvider, LanguageSwitch, useMessages } from "../i18n/language";
+import "@fontsource/noto-sans-telugu/telugu-400.css";
 import { Reports } from "../features/rule-reports/Reports";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -8,6 +10,7 @@ import { bundled, readCache, refresh, type Release } from "../services/catalog";
 import "./screen.css";
 
 function App() {
+  const t = useMessages();
   const [family, setFamily] = useState<{ input: Family; catalog: Release }>();
   const [catalog, setCatalog] = useState(bundled);
   const [installed, setInstalled] = useState(false);
@@ -50,14 +53,15 @@ function App() {
           <path d="M8 17L18 8L28 17M11 17V27H25V17" stroke="white" strokeWidth="2.3" strokeLinejoin="round" strokeLinecap="round"/>
           <path d="M14 19L17 22L23 15" stroke="#f7c75b" strokeWidth="2.5" strokeLinecap="round"/>
         </svg>
-        SchemeSahayak
+        {t.brand}
       </div>
-      {family ? <button onClick={() => navigate()}>Next family</button> : <span className="private">Private on this device</span>}
+      <LanguageSwitch />
+      {family ? <button onClick={() => navigate()}>{t.next}</button> : <span className="private">{t.privacy}</span>}
     </div></header>
     <main className="wrap" tabIndex={-1}>
-      {offline && <p role="status">Offline. Using local scheme data. Source links need internet.</p>}
+      {offline && <p role="status">{t.offline}</p>}
       {!catalog.schemes.length
-        ? <div role="alert"><h1>Schemes unavailable</h1><p>Reload to try again. No results can be shown.</p></div>
+        ? <div role="alert"><h1>{t.unavailable}</h1><p>{t.reload}</p></div>
         : family ? <Check initial={family.input} schemes={family.catalog.schemes} />
         : <>
             <Home size={catalog.schemes.length} start={sample => navigate(sample ?? blank)} />
@@ -65,9 +69,9 @@ function App() {
           </>}
     </main>
     <footer className="wrap">
-      <span>{installed ? "Ready offline" : "Offline access not confirmed"} · {(family?.catalog ?? catalog) === bundled ? "Bundled schemes" : "Updated schemes"} · v{(family?.catalog ?? catalog).revision}</span><span>Answers stay in memory. Next family clears them.</span>
-      <span>This is not an official government service.</span></footer>
+      <span>{installed ? t.readyOffline : t.waitingOffline} · {(family?.catalog ?? catalog) === bundled ? t.bundled : t.updated} · v{(family?.catalog ?? catalog).revision}</span><span>{t.memory}</span>
+      <span>{t.independent}</span></footer>
   </>;
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(<LanguageProvider><App /></LanguageProvider>);

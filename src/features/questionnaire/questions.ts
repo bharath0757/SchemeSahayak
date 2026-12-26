@@ -1,24 +1,8 @@
+import { en } from "../../i18n/en";
 import type { Answers, Rule, Scheme } from "../../domain/schema";
 import { decide } from "../../domain/evaluate";
 
-export const labels = {
-  age: "How old is this person in completed years?",
-  unorganisedWorker: "Do they work in the unorganised sector?",
-  monthlyIncome: "What is their monthly income in rupees?",
-  trader: "Are they a shopkeeper, retail trader or self-employed?",
-  annualTurnover: "What is their annual business turnover in rupees?",
-  socialInsurance: "Are they covered by EPFO, ESIC or NPS?",
-  taxpayer: "Do they currently pay income tax?",
-  everTaxpayer: "Have they ever paid income tax?",
-  indianCitizen: "Are they an Indian citizen?",
-  savingsAccount: "Do they have a bank or post office savings account?",
-  hasApy: "Are they already enrolled in Atal Pension Yojana?",
-  hasPmSym: "Are they already enrolled in PM-SYM?",
-  participatingAccount: "Do they have an individual account at a participating bank or post office?",
-  autoDebit: "Would they agree to automatic insurance premium deductions?",
-  hasPmjjby: "Do they already have PMJJBY life insurance?",
-  hasPmsby: "Do they already have PMSBY accident insurance?",
-} satisfies Record<Rule["field"], string>;
+const labels = en.questions satisfies Record<Rule["field"], string>;
 
 export type Field = keyof typeof labels;
 

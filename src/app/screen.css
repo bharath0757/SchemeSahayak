@@ -148,3 +148,31 @@ aside .plan-button{margin-top:12px}
 @media print{
  .age-notice{break-inside:avoid;background:white;color:black;border-left:2pt solid;padding:2mm}
 }
+
+.language{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.language select{font-size:.95rem;padding:7px 10px;border-color:#97b7aa}
+.language small{margin:0;font-size:.8rem;color:#714400}
+:lang(te){font-family:"Noto Sans Telugu",system-ui,sans-serif;letter-spacing:normal}
+html[lang=te] body{line-height:1.65;overflow-wrap:anywhere}
+html[lang=te] :is(h1,h2,h3,h4,.brand,.eyebrow,.hero h1,.visit h2,.counts strong,.plan-stats strong){
+ font-family:"Noto Sans Telugu",system-ui,sans-serif;letter-spacing:normal;line-height:1.45}
+html[lang=te] .hero h1{font-size:clamp(1.55rem,3.3vw,2.55rem)}
+html[lang=te] .brand{font-size:1.08rem}
+html[lang=te] .choices button{min-width:0;overflow-wrap:anywhere}
+html[lang=te] .item-state{min-width:0;max-width:42%}
+html[lang=te] .member-grid button{font-size:.94rem}
+html[lang=te] .pack-entry{align-items:flex-start}
+@media(max-width:960px){
+ html[lang=te] .private{display:none}
+ .language small{max-width:180px}
+}
+@media(max-width:680px){
+ html[lang=te] .language{display:contents}
+ .language small{order:3;max-width:none;font-size:.78rem}
+ .bar .language select{margin-left:auto}
+ html[lang=te] .workspace:has(.bottom)>aside{position:static}
+ html[lang=te] .family-bar .actions button{flex:1 1 130px}
+ html[lang=te] .family-bar .actions .sheet-button{flex-basis:100%}
+ html[lang=te] .counts{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media print{body:has(.planner) .language{display:none}}
