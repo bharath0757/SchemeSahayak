@@ -1,7 +1,16 @@
 # SchemeSahayak
 
 A volunteer-facing welfare screening project for AWS Amplify Your Ideas (#social-good).
-The [live skeleton](https://schemesahayak.amplify.app) tests anonymous data access. The eligibility engine runs in tests. The volunteer form is pending.
+Phase 3 adds an English questionnaire and results for one applicant at a time.
+The [production deployment](https://schemesahayak.amplify.app) was last verified with the Phase 1 probe.
+The checker reads validated local records and makes no Data API calls.
+
+## One-minute walkthrough
+
+Choose Shopkeeper. Open the trader pension checklist and mark the missing passbook ready.
+Eligibility stays the same. Edit the age to 72 and review the five age decisions.
+Choose Next family and start a new check with blank answers. Unknown answers are allowed.
+The three examples are fictional. No volunteer login is required.
 
 ## Phase 2 screening
 
@@ -36,7 +45,7 @@ Without a backend the page says public access is untested. Check again repeats t
 
 Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`,
 `npx playwright install chromium`, `npm run e2e` and `npm audit --audit-level=high`.
-The live test requires PREVIEW_URL. The local browser check uses axe.
+Browser tests use local preview by default. Set PREVIEW_URL to test a deployed Phase 3 build.
 [Phase 2 CI](https://github.com/bharath0757/SchemeSahayak/actions/runs/51898437936)
 validated five records and passed 42 unit tests with 100% domain coverage
 (statements, branches, functions and lines). Five-scheme evaluation took
@@ -61,7 +70,7 @@ targets preview. Use only the returned URL as PREVIEW_URL and rerun e2e.
 Production requires owner approval. No integrations or paid plan.
 See the preview result in the evidence log. Running cost is unmeasured.
 
-React UI lives in src/app. Only src/services uses the AWS Gen 3 browser SDK.
+React UI lives in src/app and src/features. The historical access probe in src/services uses the AWS Gen 3 browser SDK.
 The SDK is required for the publishable-key query. Zod validates its response.
 The SQL migration adds two synthetic rows. RLS must hide the draft without client filtering.
 See [security](SECURITY.md) and the [MIT license](LICENSE).

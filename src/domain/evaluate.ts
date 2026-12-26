@@ -1,7 +1,7 @@
 import { answersSchema, catalogSchema, readinessSchema } from "./schema.ts";
 import type { Answers, Rule, Scheme } from "./schema.ts";
 
-function decide(rule: Rule, answers: Answers, excluded: boolean) {
+export function decide(rule: Rule, answers: Answers, excluded: boolean) {
   const value = answers[rule.field];
   if (value == null) return "unknown";
   if (typeof value === "boolean") return value === excluded ? "fail" : "pass";

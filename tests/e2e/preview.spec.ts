@@ -1,28 +1,69 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("public preview opens without a login", async ({ page }) => {
+async function accessible(page: Page) {
+  const report = await new AxeBuilder({ page }).analyze();
+  expect(report.violations.map(v => [v.id, v.nodes.map(n => n.target)])).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+}
+
+test("samples, live changes, documents and reset on a small phone", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.getByRole("status")).not.toContainText("Checking", { timeout: 15000 });
-  if (!process.env.PREVIEW_URL) {
-    await expect(page.getByRole("status")).toContainText("untested");
-  }
-  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await accessible(page);
+  const requests: string[] = [];
+  page.on("request", request => {
+    if (request.url() !== new URL("/village.svg", page.url()).href) requests.push(request.resourceType());
+  });
+  await page.getByRole("button", { name: /Shopkeeper/ }).click();
+  const pension = page.getByRole("article").filter({ hasText: "National Pension Scheme for Traders" });
+  await expect(pension).toContainText("Likely eligible");
+  await expect(pension).toContainText("Missing — Savings");
+  await pension.locator("summary").click();
+  await pension.getByRole("group", { name: /passbook/ }).getByText("Ready", { exact: true }).click();
+  await expect(pension).toContainText("All listed items ready");
+  await expect(pension.getByText("Official source", { exact: false })).toHaveAttribute("href", /^https:/);
+  await accessible(page);
+  await page.getByText("Edit answers").click();
+  await accessible(page);
+  await page.getByRole("textbox", { name: /How old/ }).fill("72");
+  await expect(page.getByRole("status")).toContainText("5 Not eligible");
+  await expect(page.getByRole("group")).toHaveCount(1);
+  await page.getByText("View results").click();
+  await expect(page.locator(".badge", { hasText: "Not eligible" })).toHaveCount(5);
+  await page.getByText("Next family").click();
+  await page.getByText("Start a new check").click();
+  await expect(page.getByRole("textbox", { name: /How old/ })).toHaveValue("");
+  await expect(page.locator("[aria-pressed=true]")).toHaveCount(0);
+  await expect(page.getByRole("status")).toContainText("5 Need more information");
+  expect(requests).toEqual([]);
+  expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
 });
 
-test("fresh visitor sees only the published row", async ({ page }) => {
-  test.skip(!process.env.PREVIEW_URL, "Requires a live preview");
-  const response = page.waitForResponse((res) =>
-    new URL(res.url()).pathname.endsWith("/rest/access_probe") && res.request().method() === "GET"
-  );
+test("farm worker and retired examples are independent", async ({ page }) => {
   await page.goto("/");
-  const res = await response;
-  const headers = await res.request().allHeaders();
-  expect(Boolean(headers.apikey)).toBe(true);
-  expect(Boolean(headers.authorization || headers.cookie)).toBe(false);
-  expect([...new URL(res.url()).searchParams.keys()]).toEqual(["select"]);
-  expect(res.status()).toBe(200);
-  expect(await res.json()).toEqual([{ id: "public-check" }]);
-  await expect(page.getByRole("status")).toContainText("Only the published");
+  await page.getByText("Farm worker").click();
+  await expect(page.locator(".badge", { hasText: "Likely eligible" })).toHaveCount(4);
+  await page.getByText("Next family").click();
+  await page.getByText("Retired couple").click();
+  await expect(page.locator(".badge", { hasText: "Not eligible" })).toHaveCount(5);
+  await page.getByText("Edit answers").click();
+  await page.getByText("Not sure").click();
+  await expect(page.getByRole("status")).toContainText("5 Need more information");
+});
+
+test("new applicant can answer by keyboard and review missing information", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  const age = page.getByRole("textbox", { name: /How old/ });
+  await age.fill("131");
+  await expect(page.getByRole("alert")).toBeVisible();
+  await age.fill("45");
+  await page.getByRole("group", { name: /participating bank/ }).getByText("No", { exact: true }).click();
+  await expect(page.getByRole("status")).toContainText("5 Not eligible");
+  await page.getByRole("group", { name: /participating bank/ }).getByText("Not sure").click();
+  await page.getByText("View results").click();
+  await expect(page.locator(".badge", { hasText: "Need more information" })).toHaveCount(2);
+  await expect(page.getByText(/Check this answer/).first()).toBeVisible();
 });
