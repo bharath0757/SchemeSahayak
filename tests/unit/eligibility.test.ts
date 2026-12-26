@@ -22,7 +22,10 @@ for (const scheme of catalog) {
     for (const rule of [...scheme.rules, ...scheme.exclusions]) {
       const field = rule.field;
       test(field + " passes, fails and handles uncertainty", () => {
-        const check = (value: unknown) => run({ [field]: value });
+        const check = (value: unknown) => run({
+          [field]: value,
+          ...(field === "taxpayer" ? { everTaxpayer: value === true ? true : null } : {}),
+        });
         expect(check(profile[field]).status).toBe(likely);
         for (const value of [null, undefined]) {
           expect(check(value).status).toBe(need);
@@ -97,4 +100,25 @@ test("reject malformed or duplicate data before evaluating", () => {
 test("demo data carries the mandatory warning", () => {
   const demo = { ...first, status: "demo", sourceUrl: null, lastChecked: null };
   expect(evaluate([demo], {})[0]?.warning).toBe("Demo data: may be outdated, do not rely on it");
+});
+
+test("only ask the second tax question when needed", () => {
+  const current = evaluate(catalog, { taxpayer: true });
+  expect(current.find(r => r.scheme.id === "apy")?.status).toBe(no);
+  const never = evaluate(catalog, { ...profile, taxpayer: null });
+  expect(never.find(r => r.scheme.id === "pm-sym")?.status).toBe(likely);
+  const former = evaluate(catalog, { ...profile, everTaxpayer: true });
+  expect(former.find(r => r.scheme.id === "apy")?.status).toBe(no);
+  expect(former.find(r => r.scheme.id === "pm-sym")?.status).toBe(likely);
+});
+
+test("measure five-scheme checks without recording inputs", () => {
+  const durations = Array.from({ length: 100 }, () => {
+    const start = performance.now();
+    evaluate(catalog, profile);
+    return performance.now() - start;
+  }).sort((a, b) => a - b);
+  const p95 = durations[94]!;
+  console.info("Five-scheme p95 (ms):", p95.toFixed(3));
+  expect(p95).toBeLessThan(100);
 });

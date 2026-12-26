@@ -31,6 +31,9 @@ function assess(scheme: Scheme, answers: Answers) {
 export function evaluate(catalog: unknown, input: unknown, documents: unknown = {}) {
   const schemes = catalogSchema.parse(catalog);
   const answers = answersSchema.parse(input);
+  // Zod returns a fresh object, so inference cannot mutate the family's input.
+  if (answers.taxpayer === true) answers.everTaxpayer = true;
+  if (answers.everTaxpayer === false) answers.taxpayer = false;
   const ready = readinessSchema.parse(documents);
   return schemes.map(scheme => {
     const decision = assess(scheme, answers);
