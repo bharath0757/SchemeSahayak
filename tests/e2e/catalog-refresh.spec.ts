@@ -33,5 +33,5 @@ test("a catalog update is saved for the next family and survives an outage", asy
   await page.reload();
   await expect(page.locator("footer")).toContainText("Updated schemes");
   await page.getByText("Farm worker", { exact: true }).click();
-  await expect(page.locator(".badge")).toHaveCount(5);
+  await expect(page.locator(".badge")).toHaveCount(8);
 });

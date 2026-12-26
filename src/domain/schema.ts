@@ -4,10 +4,11 @@ const text = z.string().trim().min(1).max(400);
 const flags = z.enum([
   "participatingAccount", "autoDebit", "indianCitizen", "savingsAccount",
   "trader", "unorganisedWorker", "hasPmjjby", "hasPmsby", "hasApy",
+  "mealStage", "mealSchool", "attendsSchool", "apDomicile", "streePassenger",
   "socialInsurance", "taxpayer", "everTaxpayer", "hasPmSym",
 ]);
 const items = z.enum([
-  "lifeForm", "accidentForm", "apyForm", "identity", "passbook", "mobile", "gst",
+  "lifeForm", "accidentForm", "apyForm", "identity", "passbook", "mobile", "gst", "healthId", "travelId",
 ]);
 const money = z.number().min(0).max(Number.MAX_SAFE_INTEGER);
 const age = z.int().min(0).max(130);
@@ -15,9 +16,9 @@ const flag = z.strictObject({ field: flags, reason: text });
 const rule = z.union([
   flag,
   z.strictObject({
-    field: z.literal("age"), min: age, max: age, reason: text,
+    field: z.literal("age"), min: age, max: age.optional(), reason: text,
     confirmAtMax: text.optional(),
-  }).refine(r => r.min < r.max, "Invalid age range"),
+  }).refine(r => r.max === undefined ? !r.confirmAtMax : r.min < r.max, "Invalid age range"),
   z.strictObject({
     field: z.enum(["monthlyIncome", "annualTurnover"]), max: money, reason: text,
   }),
@@ -39,7 +40,7 @@ export const schemeSchema = z.strictObject({
   status: z.enum(["verified", "demo"]),
   rules: z.array(rule).min(1),
   exclusions: z.array(flag),
-  documents: z.array(document).min(1),
+  documents: z.array(document),
   office: z.union([
     z.enum(["bank-or-post-office", "common-service-centre"]),
     // An office named by the reviewed source can supply its own bilingual label.
@@ -53,6 +54,7 @@ export const schemeSchema = z.strictObject({
 }).refine(s => s.status === "demo" || (s.sourceUrl !== null && s.lastChecked !== null),
   "Verified records require a source and check date")
   .refine(s => unique([...s.rules, ...s.exclusions].map(r => r.field)), "Duplicate rule")
+  .refine(s => s.documents.length > 0 || s.id === "pm-poshan", "Missing document list")
   .refine(s => unique(s.documents.map(d => d.id)), "Duplicate document")
   .refine(s => s.documents.every(d => d.aboveTurnover === undefined) ||
     s.rules.some(r => r.field === "annualTurnover"), "Missing turnover rule");

@@ -1,10 +1,13 @@
 import { describe, expect, test } from "vitest";
 import { loadCatalog } from "../../scripts/catalog.ts";
-import profile from "../../data/test-profiles/eligible.json";
+import type { Answers } from "../../src/domain/schema.ts";
+import fixture from "../../data/test-profiles/eligible.json";
 import { evaluate } from "../../src/domain/evaluate.ts";
 import { catalogSchema, schemeSchema } from "../../src/domain/schema.ts";
 
-const catalog = loadCatalog();
+const profile: Answers = fixture;
+const all = loadCatalog();
+const catalog = all.filter(s => s.rules.some(r => r.field === "age" && r.max !== undefined));
 const likely = "Likely eligible";
 const need = "Need more information";
 const no = "Not eligible";
@@ -31,7 +34,7 @@ for (const scheme of catalog) {
           expect(check(value).status).toBe(need);
           expect(check(value).reasons[0]?.field).toBe(field);
         }
-        const fail = check("max" in rule ? rule.max + 1 : !profile[field]);
+        const fail = check("max" in rule ? rule.max! + 1 : !profile[field]);
         expect(fail.status).toBe(no);
         expect(fail.reasons[0]?.reason).toBe(rule.reason);
         if (rule.field === "age") {
@@ -39,7 +42,7 @@ for (const scheme of catalog) {
           expect(check(18).status).toBe(likely);
           const max = { apy: 40, "pm-sym": 40, pmjjby: 50, pmsby: 70, "traders-pension": 40 };
           expect(rule.max).toBe(max[scheme.id as keyof typeof max]);
-          expect(check(rule.max - 1).status).toBe(likely);
+          expect(check(rule.max! - 1).status).toBe(likely);
           const confirm = ["apy", "pmsby"].includes(scheme.id);
           expect(check(rule.max).status).toBe(confirm ? need : likely);
           if (confirm) expect(check(rule.max).reasons[0]?.reason).toBe(rule.confirmAtMax);
@@ -112,13 +115,13 @@ test("only ask the second tax question when needed", () => {
   expect(former.find(r => r.scheme.id === "pm-sym")?.status).toBe(likely);
 });
 
-test("measure five-scheme checks without recording inputs", () => {
+test("measure eight-scheme checks without recording inputs", () => {
   const durations = Array.from({ length: 100 }, () => {
     const start = performance.now();
-    evaluate(catalog, profile);
+    evaluate(all, profile);
     return performance.now() - start;
   }).sort((a, b) => a - b);
   const p95 = durations[94]!;
-  console.info("Five-scheme p95 (ms):", p95.toFixed(3));
+  console.info("Eight-scheme p95 (ms):", p95.toFixed(3));
   expect(p95).toBeLessThan(100);
 });

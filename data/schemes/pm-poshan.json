@@ -1,0 +1,36 @@
+{
+  "id": "pm-poshan",
+  "names": {
+    "en": "PM POSHAN · School meals",
+    "te": "పీఎం పోషణ్ · పాఠశాల భోజనం"
+  },
+  "teluguReviewRequired": true,
+  "level": "central",
+  "status": "verified",
+  "office": {
+    "en": "School",
+    "te": "పాఠశాల"
+  },
+  "rules": [
+    {
+      "field": "mealStage",
+      "reason": "The child must be enrolled in Balvatika (before Class 1) or Classes 1–8."
+    },
+    {
+      "field": "mealSchool",
+      "reason": "The school must be government or government-aided. NCLP schools are covered for Classes 1–5."
+    },
+    {
+      "field": "attendsSchool",
+      "reason": "The child must attend school to receive the meal."
+    }
+  ],
+  "exclusions": [],
+  "documents": [],
+  "steps": [
+    "Ask the school about the cooked meal on school days and confirm the child's enrolment and attendance."
+  ],
+  "sourceUrl": "https://pmposhan.education.gov.in/Files/Guidelines/2023/Guidelines%20on%20PM%20POSHAN%20SCHEME.pdf",
+  "lastChecked": "2026-12-26",
+  "version": 1
+}

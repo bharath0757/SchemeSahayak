@@ -7,12 +7,12 @@ import { planVisits } from "../../src/domain/visits.ts";
 import { entryMessage } from "../../src/i18n/age.ts";
 import { entryMessageTe } from "../../src/i18n/sheet.ts";
 
-const catalog = loadCatalog();
+const catalog = loadCatalog().filter(s => s.rules.some(r => r.field === "age" && r.max !== undefined));
 
 for (const scheme of catalog) {
   describe(scheme.id + " entry window", () => {
     const ageRule = scheme.rules.find(r => r.field === "age")!;
-    const limit = ageRule.max;
+    const limit = ageRule.max!;
     const run = (age: number | null | undefined, changes = {}) =>
       evaluate([scheme], { ...profile, age, ...changes })[0]!;
 

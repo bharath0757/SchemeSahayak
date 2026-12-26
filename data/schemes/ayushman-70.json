@@ -1,0 +1,39 @@
+{
+  "id": "ayushman-70",
+  "names": {
+    "en": "Ayushman Bharat PM-JAY · Vay Vandana 70+",
+    "te": "ఆయుష్మాన్ భారత్ పీఎం-జే · వయ వందన 70+"
+  },
+  "teluguReviewRequired": true,
+  "level": "central",
+  "status": "verified",
+  "office": {
+    "en": "Ayushman portal or app",
+    "te": "ఆయుష్మాన్ పోర్టల్ లేదా యాప్"
+  },
+  "rules": [
+    {
+      "field": "age",
+      "min": 70,
+      "reason": "The recorded age must be at least 70. There is no income test."
+    },
+    {
+      "field": "indianCitizen",
+      "reason": "Indian citizenship is required."
+    }
+  ],
+  "exclusions": [],
+  "documents": [
+    {
+      "id": "healthId",
+      "label": "Aadhaar for official e-KYC only"
+    }
+  ],
+  "steps": [
+    "Verify the age recorded on Aadhaar. Use the official Ayushman App or beneficiary.nha.gov.in for enrolment and e-KYC.",
+    "Confirm family coverage and existing government health benefits before switching. Some choices cannot be reversed."
+  ],
+  "sourceUrl": "https://nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf",
+  "lastChecked": "2026-12-26",
+  "version": 1
+}

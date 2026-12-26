@@ -9,10 +9,11 @@ create role volunteer_two in role authenticated;
 
 set local role volunteer_one;
 insert into public.rule_reports (scheme_id, rule_key, issue)
-  values ('apy','age','unclear');
+  values ('apy','age','unclear'), ('ayushman-70','age','unclear'),
+    ('pm-poshan','mealSchool','source_mismatch'), ('stree-shakti','streePassenger','outdated');
 do $$
 begin
-  if (select count(*) from public.rule_reports where owner_id = current_user) <> 1 then
+  if (select count(*) from public.rule_reports where owner_id = current_user) <> 4 then
     raise exception 'Owner cannot read the inserted report';
   end if;
   begin
@@ -25,6 +26,12 @@ begin
     insert into public.rule_reports (scheme_id, rule_key, issue)
       values ('apy','age','free text');
     raise exception 'Unexpected issue accepted';
+  exception when check_violation then null;
+  end;
+  begin
+    insert into public.rule_reports (scheme_id, rule_key, issue)
+      values ('pm-poshan','streePassenger','unclear');
+    raise exception 'Mismatched scheme and rule accepted';
   exception when check_violation then null;
   end;
   if has_table_privilege(current_user, 'public.rule_reports', 'UPDATE')

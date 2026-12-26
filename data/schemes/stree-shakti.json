@@ -1,0 +1,38 @@
+{
+  "id": "stree-shakti",
+  "names": {
+    "en": "Stree Shakti · APSRTC free travel",
+    "te": "స్త్రీ శక్తి · ఏపీఎస్‌ఆర్టీసీ ఉచిత ప్రయాణం"
+  },
+  "teluguReviewRequired": true,
+  "level": "andhra-pradesh",
+  "status": "verified",
+  "office": {
+    "en": "APSRTC bus service",
+    "te": "ఏపీఎస్‌ఆర్టీసీ బస్సు సేవ"
+  },
+  "rules": [
+    {
+      "field": "apDomicile",
+      "reason": "Andhra Pradesh domicile is required."
+    },
+    {
+      "field": "streePassenger",
+      "reason": "APSRTC covers girls, women and transgender citizens on eligible services."
+    }
+  ],
+  "exclusions": [],
+  "documents": [
+    {
+      "id": "travelId",
+      "label": "Valid ID proof for travel"
+    }
+  ],
+  "steps": [
+    "Carry valid ID. Check for Pallevelugu, Ultra Pallevelugu, City Ordinary, Metro Express or Express service.",
+    "Non-stop, interstate, contract carriage, chartered services and package tours are excluded. Enclave routes are allowed."
+  ],
+  "sourceUrl": "https://apsrtc.ap.gov.in/coverage.php",
+  "lastChecked": "2026-12-26",
+  "version": 1
+}

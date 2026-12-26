@@ -1,6 +1,6 @@
 import { en } from "../../i18n/en";
 import type { Answers, Rule, Scheme } from "../../domain/schema";
-import { decide } from "../../domain/evaluate";
+import { canAsk, decide } from "../../domain/evaluate";
 
 const labels = en.questions satisfies Record<Rule["field"], string>;
 
@@ -12,6 +12,7 @@ export function relevant(schemes: Scheme[], answers: Answers) {
   const visible: Field[] = [];
   const active: Answers = {};
   for (const field of Object.keys(labels) as Field[]) {
+    if (!canAsk(field, active)) continue;
     if (field === "everTaxpayer" && active.taxpayer === true) continue;
     if (!possible.some(s => [...s.rules, ...s.exclusions].some(r => r.field === field))) continue;
     visible.push(field);

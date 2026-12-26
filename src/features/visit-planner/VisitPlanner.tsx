@@ -55,8 +55,10 @@ function Office({ stop, update }: { stop: Stop; update: Update }) {
     </h2>
     <div className="visit-columns">
       <div>
-        <h3>{t.bring}</h3>
-        {stop.people.map(person => <PackingList key={person.number} person={person} update={update} />)}
+        <h3>{stop.people.some(p => p.items.length) ? t.bring : t.confirmSchool}</h3>
+        {stop.people.map(person => person.items.length
+          ? <PackingList key={person.number} person={person} update={update} />
+          : <p key={person.number}>{memberLabel(person, t)}</p>)}
       </div>
       <div>
         <h3>{t.atOffice}</h3>

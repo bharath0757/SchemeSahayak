@@ -13,7 +13,7 @@ test("family size is bounded and member numbers are stable", () => {
   const restored = addMember(fewer);
   expect(restored.at(-1)).toEqual({ number: 2, answers: {}, documents: {} });
   expect(removeMember(members.slice(0, 1), 1)).toHaveLength(1);
-  expect(checkFamily(bundled.schemes, members).flatMap(m => m.results)).toHaveLength(40);
+  expect(checkFamily(bundled.schemes, members).flatMap(m => m.results)).toHaveLength(64);
   for (const invalid of [[], [...members, members[0]], [members[0], members[0]],
     [{ ...members[0], relation: "free text" }], [{ ...members[0], name: "person" }],
     [{ ...members[0], number: 0 }], [{ ...members[0], number: 9 }]]) {
@@ -37,8 +37,9 @@ test("three generations include all outcomes with separate on-device checks", ()
   if (!examples.success) throw examples.error;
   const multi = examples.data.find(example => example.members.length === 3)!;
   const results = checkFamily(bundled.schemes, multi.members);
-  expect(results.map(m => m.results.length)).toEqual([5,5,5]);
+  expect(results.map(m => m.results.length)).toEqual([8,8,8]);
   expect(results[0]!.results.filter(r => r.status === "Likely eligible")).toHaveLength(4);
   expect(results[1]!.results.some(r => r.status === "Need more information")).toBe(true);
-  expect(results[2]!.results.every(r => r.status === "Not eligible")).toBe(true);
+  expect(results[2]!.results.filter(r => r.status === "Likely eligible").map(r => r.scheme.id))
+    .toEqual(["pm-poshan", "stree-shakti"]);
 });

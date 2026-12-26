@@ -5,7 +5,7 @@ export function decide(rule: Rule, answers: Answers, excluded: boolean) {
   const value = answers[rule.field];
   if (value == null) return "unknown";
   if (typeof value === "boolean") return value === excluded ? "fail" : "pass";
-  if ("max" in rule && value > rule.max) return "fail";
+  if ("max" in rule && rule.max !== undefined && value > rule.max) return "fail";
   if (rule.field === "age") {
     if (value < rule.min) return "fail";
     if (value === rule.max && rule.confirmAtMax) return "confirm";
@@ -23,9 +23,16 @@ function entryWindow(scheme: Scheme, age: Answers["age"]): AgeWindow | null {
   const rule = scheme.rules.find(r => r.field === "age");
   // Called only after failed checks have been ruled out. Completed years
   // distinguish two age bands here, but cannot tell us the time remaining.
-  if (!rule || age == null || age < rule.max - 1) return null;
+  if (rule?.max === undefined || age == null || age < rule.max - 1) return null;
   const atLimit = age === rule.max;
   return { limit: rule.max, atLimit, confirmation: atLimit ? rule.confirmAtMax : undefined };
+}
+
+export function canAsk(field: Rule["field"], answers: Answers) {
+  if (field === "streePassenger") return answers.apDomicile === true;
+  if (field === "mealSchool") return answers.mealStage === true;
+  if (field === "attendsSchool") return answers.mealStage === true && answers.mealSchool === true;
+  return true;
 }
 
 function assess(scheme: Scheme, answers: Answers) {
@@ -38,7 +45,7 @@ function assess(scheme: Scheme, answers: Answers) {
   const failed = checks.filter(c => c.outcome === "fail");
   const unresolved = checks.filter(c => c.outcome === "unknown" || c.outcome === "confirm");
   if (failed.length) return { status: "Not eligible", reasons: failed, checks };
-  if (unresolved.length) return { status: "Need more information", reasons: unresolved, checks };
+  if (unresolved.length) return { status: "Need more information", reasons: unresolved.filter(r => canAsk(r.field, answers)), checks };
   return { status: "Likely eligible", reasons: checks, checks };
 }
 

@@ -19,7 +19,9 @@
           "socialInsurance": false,
           "unorganisedWorker": true,
           "monthlyIncome": 12000,
-          "trader": false
+          "trader": false,
+          "mealStage": false,
+          "apDomicile": false
         },
         "documents": {
           "identity": true,
@@ -53,7 +55,9 @@
           "hasPmSym": false,
           "unorganisedWorker": false,
           "trader": true,
-          "annualTurnover": 850000
+          "annualTurnover": 850000,
+          "mealStage": false,
+          "apDomicile": false
         },
         "documents": {
           "identity": true,
@@ -72,7 +76,10 @@
       {
         "number": 1,
         "answers": {
-          "age": 72
+          "age": 72,
+          "mealStage": false,
+          "apDomicile": false,
+          "indianCitizen": false
         },
         "documents": {}
       }
@@ -98,7 +105,10 @@
           "socialInsurance": false,
           "unorganisedWorker": true,
           "monthlyIncome": 12000,
-          "trader": false
+          "trader": false,
+          "mealStage": false,
+          "apDomicile": true,
+          "streePassenger": false
         },
         "documents": {
           "identity": true,
@@ -114,22 +124,30 @@
         "number": 2,
         "relation": "Parent",
         "answers": {
-          "age": 62,
-          "participatingAccount": true,
-          "autoDebit": true,
-          "hasPmsby": null
+          "age": 72,
+          "indianCitizen": true,
+          "mealStage": false,
+          "apDomicile": true,
+          "streePassenger": null
         },
         "documents": {
-          "passbook": false
+          "healthId": true
         }
       },
       {
         "number": 3,
         "relation": "Child",
         "answers": {
-          "age": 11
+          "age": 11,
+          "mealStage": true,
+          "mealSchool": true,
+          "attendsSchool": true,
+          "apDomicile": true,
+          "streePassenger": true
         },
-        "documents": {}
+        "documents": {
+          "travelId": true
+        }
       }
     ]
   }

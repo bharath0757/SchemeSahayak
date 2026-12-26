@@ -74,6 +74,6 @@ test("family summary, confirmations and reporting dialog are translated", async 
   await expect(page.locator(".member-card")).toHaveCount(3);
   await layout(page);
   await click(page, te.planner);
-  await expect(page.locator(".confirm-plan")).toContainText(te.questions.hasPmsby);
+  await expect(page.locator(".confirm-plan")).toContainText(te.questions.streePassenger);
   await expect(page.locator("main")).not.toContainText(te.translationPending);
 });

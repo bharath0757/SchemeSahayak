@@ -25,7 +25,7 @@ function Row({ row, t }: { row: Entry; t: Messages }) {
       </a>}
     </div>
     <div>
-      {row.warning && <p>{row.warning}</p>}
+      {row.warning && <p>{t.demo}</p>}
       {ageWindow && <p className="sheet-age" lang={lang}>
         {entryMessage(ageWindow, t)}
       </p>}
@@ -40,7 +40,7 @@ function Row({ row, t }: { row: Entry; t: Messages }) {
           {list("conditional") && <p>{t.gst}</p>}
           {list("ready") && <p><b>{t.take}</b> — {list("ready")}</p>}
           <p>{typeof scheme.office === "string" ? t.directions[scheme.office] :
-            t.visit.replace("{office}", scheme.office[lang])}</p>
+            scheme.office[lang]}</p>
         </>}
     </div>
   </section>;

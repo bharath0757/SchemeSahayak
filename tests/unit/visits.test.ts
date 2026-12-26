@@ -13,13 +13,11 @@ const schemes = bundled.schemes;
 
 test("a family gets only likely visits, with uncertain results kept apart", () => {
   const plan = planVisits(checkFamily(schemes, sample("Three generations")));
-  expect(plan.stops).toHaveLength(2);
-  expect(plan.stops.flatMap(s => s.applications)).toHaveLength(4);
-  for (const stop of plan.stops) {
-    expect(stop.people.map(p => p.number)).toEqual([1]);
-  }
+  expect(plan.stops).toHaveLength(5);
+  expect(plan.stops.flatMap(s => s.applications)).toHaveLength(7);
+  expect(plan.stops.flatMap(s => s.people.map(p => p.number)).sort()).toEqual([1,1,2,3,3]);
   expect(plan.confirmations.map(c => c.number)).toEqual([2]);
-  expect(plan.confirmations[0]!.questions[0]!.reasons[0]!.field).toBe("hasPmsby");
+  expect(plan.confirmations[0]!.questions[0]!.reasons[0]!.field).toBe("streePassenger");
   expect(plan.missing).toBe(0);
   expect(planVisits(checkFamily(schemes, sample("Retired couple"))))
     .toEqual({ stops: [], confirmations: [], missing: 0 });

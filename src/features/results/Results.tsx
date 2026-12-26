@@ -47,12 +47,12 @@ function Card({ result, update }: { result: Result; update: Update }) {
     {otherReasons.length > 0 && <ul>{otherReasons.map(r => <li key={r.field}>
       {r.outcome === "unknown" ? t.checkAnswer + " — " + t.questions[r.field] : translate(t, r.reason!)}
     </li>)}</ul>}
-    {!failed && <p className="readiness" role="status">{missing.length
+    {!failed && result.checklist.length > 0 && <p className="readiness" role="status">{missing.length
       ? t.missing + " — " + missing.map(d => translate(t, d.label)).join(", ")
       : unknown ? t.unconfirmed : t.allReady}</p>}
     <details>
       <summary>{failed ? t.decisionSources : t.nextSteps}</summary>
-      {!failed && <Checklist result={result} update={update} />}
+      {!failed && result.checklist.length > 0 && <Checklist result={result} update={update} />}
       <h3>{t.step}</h3>
       {failed ? <p>{t.review}</p>
         : <>

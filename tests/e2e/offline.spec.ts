@@ -17,7 +17,7 @@ test("installed app reloads offline and produces a bilingual checklist", async (
   await page.getByText("Open action sheet").click();
   const sheet = page.locator(".sheet");
   await expect(sheet).toContainText("Missing — savings or Jan Dhan passbook");
-  await expect(sheet.locator("section")).toHaveCount(5);
+  await expect(sheet.locator("section")).toHaveCount(8);
   await expect(sheet.getByText("Visit a Common Service Centre.", { exact: true })).toHaveCount(1);
   await expect(sheet.getByText("Visit the participating bank or post office.", { exact: true })).toHaveCount(3);
   await onePage(page);
@@ -68,5 +68,5 @@ test("corrupt cache falls back to the original release", async ({ page }) => {
   await page.reload();
   await expect(page.getByText(/Bundled schemes/)).toBeVisible();
   await page.getByText("Retired couple").click();
-  await expect(page.locator(".badge")).toHaveCount(5);
+  await expect(page.locator(".badge")).toHaveCount(8);
 });

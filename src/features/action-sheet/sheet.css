@@ -28,12 +28,12 @@
  body:has(.sheet) :is(header,footer,.tools,main>p){display:none}
  body:has(.sheet){background:white}
  main.wrap,.sheet{width:100%;margin:0;padding:0;border:0;max-width:none}
- .sheet,.sheet p,.sheet a{color:black;font-size:10pt;line-height:1.45}
+ .sheet,.sheet p,.sheet a{color:black;font-size:9.5pt;line-height:1.32}
  .sheet .member-page>:is(h1,h2),.sheet:lang(te) .member-page>:is(h1,h2){font-size:17pt;line-height:1.35;margin:3mm 0}
- .sheet-row{padding:2.5mm 0;gap:5mm;break-inside:avoid}
- .sheet-row h2{font-size:11pt;margin:0 0 1mm}
- .sheet-row a{font-size:8.5pt}
+ .sheet-row{padding:1.5mm 0;gap:5mm;break-inside:avoid}
+ .sheet-row h2{font-size:10pt;margin:0}
+ .sheet-row a{font-size:8.5pt;margin-top:0}
  .member-page>p{margin:0 0 2mm}
- .sheet-row p+p{margin-top:1mm}
+ .sheet-row p+p{margin-top:.5mm}
 }
 .sheet-button{margin-top:12px}

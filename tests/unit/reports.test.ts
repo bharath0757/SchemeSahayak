@@ -57,7 +57,7 @@ test("no session, failed writes and malformed replies never appear successful", 
 });
 
 test("database allowlist covers all shipped rule pairs", () => {
-  const sql = readFileSync("migrations/20261226060000_rule_reports.sql", "utf8");
+  const sql = readFileSync("migrations/20261226090000_expand_report_rules.sql", "utf8");
   for (const s of bundled.schemes) {
     const line = sql.split("\n").find(l => l.includes("scheme_id = '" + s.id + "'"));
     for (const r of [...s.rules, ...s.exclusions]) {
