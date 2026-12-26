@@ -1,7 +1,7 @@
 # SchemeSahayak
 
 A volunteer-facing welfare screening project for AWS Amplify Your Ideas (#social-good).
-The current preview tests anonymous data access. The eligibility engine runs in tests. The volunteer form is pending.
+The [live skeleton](https://schemesahayak.amplify.app) tests anonymous data access. The eligibility engine runs in tests. The volunteer form is pending.
 
 ## Phase 2 screening
 
@@ -37,6 +37,15 @@ Without a backend the page says public access is untested. Check again repeats t
 Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`,
 `npx playwright install chromium`, `npm run e2e` and `npm audit --audit-level=high`.
 The live test requires PREVIEW_URL. The local browser check uses axe.
+[Phase 2 CI](https://github.com/bharath0757/SchemeSahayak/actions/runs/51898437936)
+validated five records and passed 42 unit tests with 100% domain coverage
+(statements, branches, functions and lines). Five-scheme evaluation took
+0.429 ms at the 95th percentile across 100 synthetic runs on the CI runner.
+This is not a phone benchmark. One local-mode Playwright/axe test passed.
+The URL-dependent test was skipped in CI. See the separate
+[production browser check](docs/evidence/production.md).
+Audit reported zero vulnerabilities in this run.
+
 The first [CI run](https://github.com/bharath0757/SchemeSahayak/actions/runs/51894892470)
 passed lint, types, two unit tests, build and one browser test. The live test was skipped.
 The local-mode JS bundle was 88.05 kB gzip. This excludes the live SDK chunk.
@@ -46,7 +55,7 @@ Audit flagged GHSA-q747-mqgr-4gh7, prompting a better-auth override to 1.7.16.
 
 See [skill evidence](docs/evidence/phase-1.md). Confirm Basic in AWS before deploying.
 Run `aws amplifygen3 app list` and check for a name collision with
-`aws amplifygen3 app get --app schemesahayak`. Stop if the name is already in use.
+`aws amplifygen3 app get --app schemesahayak`. The existing app is schemesahayak in ap-south-1. Verify the account and region before deploying.
 With a verified free account and available capacity, `aws amplifygen3 deploy`
 targets preview. Use only the returned URL as PREVIEW_URL and rerun e2e.
 Production requires owner approval. No integrations or paid plan.
