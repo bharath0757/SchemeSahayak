@@ -43,7 +43,7 @@
   "overrides": {
     "better-auth": "1.7.16",
     "workbox-build": {
-      "glob": "14.0.2"
+      "glob": "^14.0.6"
     }
   }
 }

@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
-import snapshot from "../../src/generated/snapshot.json";
+import { readFileSync } from "node:fs";
+import type { Release } from "../../src/services/catalog";
 
 test("a catalog update is saved for the next family and survives an outage", async ({ page }) => {
   test.skip(process.env.TEST_PUBLIC_CATALOG !== "1" || !!process.env.PREVIEW_URL,
     "Uses the second CI build with a dummy endpoint only");
-  const data = structuredClone(snapshot);
+  const data: Release = JSON.parse(readFileSync("src/generated/snapshot.json", "utf8"));
   data.revision += 1;
   for (const scheme of data.schemes) scheme.version += 1;
   let release!: () => void;
