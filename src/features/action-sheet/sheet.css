@@ -1,18 +1,18 @@
 .tools,.sheet-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .tools{margin-bottom:22px}
 .tools .choices button{padding:9px 16px}
-.sheet{background:white;color:#163f35;border:1px solid var(--line);padding:clamp(16px,4vw,46px);max-width:920px;margin:auto;border-radius:16px}
+.sheet{background:white;color:#163f35;border:1px solid var(--line);padding:clamp(16px,4vw,46px);max-width:1080px;margin:auto;border-radius:16px}
 .sheet:focus{outline:none}
 :lang(te){font-family:"Noto Sans Telugu",system-ui,sans-serif}
 .sheet:lang(te) :is(h1,.member-page>h2){font:700 1.8rem/1.45 "Noto Sans Telugu",sans-serif;letter-spacing:normal}
 .sheet-title{color:var(--green)}
 .sheet-title b{color:#854602}
-.sheet-row{border-top:1px solid #adc6bd;padding:18px 0;display:grid;grid-template-columns:39% 1fr;gap:18px;overflow-wrap:anywhere}
+.sheet-row{border-top:1px solid #adc6bd;padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 144px;gap:18px;overflow-wrap:anywhere}
 .member-page>p{margin-bottom:16px}
 .sheet-row h2{font-size:1.08rem;line-height:1.4;margin-bottom:6px}
 .sheet-row a{display:block;margin-top:6px;font-size:.85em}
 .sheet-row p+p{margin-top:4px}
-@media screen and (max-width:640px){
+@media screen and (max-width:740px){
  .sheet-row{grid-template-columns:1fr;gap:10px}
  .tools>*{flex:1 0 100%}
 }
@@ -30,10 +30,38 @@
  main.wrap,.sheet{width:100%;margin:0;padding:0;border:0;max-width:none}
  .sheet,.sheet p,.sheet a{color:black;font-size:9.5pt;line-height:1.32}
  .sheet .member-page>:is(h1,h2),.sheet:lang(te) .member-page>:is(h1,h2){font-size:17pt;line-height:1.35;margin:3mm 0}
- .sheet-row{padding:1.5mm 0;gap:5mm;break-inside:avoid}
- .sheet-row h2{font-size:10pt;margin:0}
+ .sheet-row{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto;padding:1mm 0;gap:3mm;break-inside:avoid}
+ .sheet-row h2{font-size:10pt;line-height:1.25;margin:0}
  .sheet-row a{font-size:8.5pt;margin-top:0}
  .member-page>p{margin:0 0 2mm}
  .sheet-row p+p{margin-top:.5mm}
 }
 .sheet-button{margin-top:12px}
+
+.source-codes{display:flex;align-items:flex-start;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.source-codes a{margin:0;text-align:center;max-width:100%;border:1px solid var(--line);border-radius:10px;padding:4px 4px 9px}
+.source-codes svg{display:block;width:132px;max-width:100%;height:auto;margin:auto}
+.source-codes span{display:block;font-size:.85rem}
+.sheet-row small{color:var(--muted);margin-top:4px}
+.handoff{display:flex;align-items:flex-start;flex-wrap:wrap;justify-content:space-between;gap:12px;background:#e4f2e9;padding:16px 20px;border-radius:16px;margin:0 auto 18px;max-width:1080px}
+.handoff details{flex:1 1 320px;min-width:0}
+.handoff summary{padding:10px 0}
+.handoff textarea{width:100%;padding:12px;font:inherit;color:inherit;font-size:.94rem;line-height:1.55;background:white;border:1px solid #819b91;border-radius:10px;resize:vertical}
+.handoff .actions{margin:14px 0}
+.handoff [role=status]:not(:empty){margin-bottom:10px;font-weight:600}
+@media screen and (min-width:741px){
+ .source-codes:has(a+a){grid-column:1/-1;justify-content:flex-start}
+ .sheet-row:has(.source-codes a+a)>div:nth-child(2){grid-column:2/-1}
+}
+@media screen and (max-width:740px){
+ .source-codes{justify-content:flex-start}
+ .source-codes a{width:min(100%,144px)}
+}
+@media print{
+ .handoff{display:none}
+ .sheet-row small{font-size:8.5pt;margin:0}
+ .source-codes{flex-wrap:nowrap;gap:0}
+ .source-codes a{padding:0;border:none}
+ .source-codes span{display:none}
+ .source-codes svg{width:23mm;height:23mm;max-width:none}
+}

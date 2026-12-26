@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@aws-amplifygen3/backend-client-js": "1.0.0",
+    "qrcode.react": "4.2.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "zod": "^4.0.0",
@@ -32,6 +33,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "eslint": "^10.0.0",
+    "jsqr": "1.4.0",
     "prettier": "^3.0.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.0.0",

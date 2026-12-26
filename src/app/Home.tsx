@@ -14,7 +14,7 @@ function SymbolArt({ index }: { index: number }) {
   </svg>;
 }
 
-export function Home({ start, size }: { start: (family?: Family) => void; size: number }) {
+export function Home({ start, size, rules }: { rules: () => void; start: (family?: Family) => void; size: number }) {
   const t = useMessages();
   return <>
     <section className="hero">
@@ -22,7 +22,15 @@ export function Home({ start, size }: { start: (family?: Family) => void; size: 
         <div className="eyebrow">{t.toolkit} · {size} {t.central}</div>
         <h1>{t.hero1}<br/>{t.hero2}</h1>
         <p>{t.intro}</p>
-        <button className="primary" onClick={() => start()}>{t.start} <span aria-hidden="true">→</span></button>
+        <div className="actions">
+          <button className="primary" onClick={() => start()}>{t.start} <span aria-hidden="true">→</span></button>
+          <button className="rules-open" onClick={rules}>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" />
+            </svg>
+            {t.rulesTitle}
+          </button>
+        </div>
       </div>
       <img src="/village.svg" alt="" width="620" height="420" fetchPriority="high" />
     </section>

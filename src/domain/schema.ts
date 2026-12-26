@@ -30,7 +30,9 @@ const source = z.url({ protocol: /^https$/, hostname: /^(?:[a-z0-9-]+\.)+(?:gov|
   .refine(value => {
     const url = new URL(value);
     return !url.username && !url.password && !url.port;
-  }, "Invalid government source");
+  }, "Invalid government source")
+  // Keep even non-ASCII URLs within QR byte-mode capacity at level M.
+  .refine(value => new TextEncoder().encode(value).length <= 1800, "Source URL is too long");
 const unique = (values: string[]) => new Set(values).size === values.length;
 export const schemeSchema = z.strictObject({
   id: z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/),

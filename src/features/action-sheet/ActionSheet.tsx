@@ -1,3 +1,6 @@
+import { QRCodeSVG } from "qrcode.react";
+import { sourceLinks } from "../../shared/sourceLinks";
+import { Handoff } from "./Handoff";
 import { useMessages, useLanguageChoice, locale, decision, teluguName } from "../../i18n/language";
 import type { Messages } from "../../i18n/en";
 import { entryMessage } from "../../i18n/age";
@@ -20,9 +23,7 @@ function Row({ row, t }: { row: Entry; t: Messages }) {
     <div>
       <h2>{scheme.names[lang]}</h2>
       <strong>{decision(t, status)}</strong>
-      {scheme.sourceUrl && <a href={scheme.sourceUrl} target="_blank" rel="noreferrer">
-        {new URL(scheme.sourceUrl).hostname} · {scheme.lastChecked}
-      </a>}
+      <small>{t.lastChecked} {scheme.lastChecked ?? "—"}</small>
     </div>
     <div>
       {row.warning && <p>{t.demo}</p>}
@@ -43,6 +44,15 @@ function Row({ row, t }: { row: Entry; t: Messages }) {
             scheme.office[lang]}</p>
         </>}
     </div>
+    <div className="source-codes">
+      {sourceLinks(scheme, t).map(({ url, label }) =>
+        <a key={url} href={url} target="_blank" rel="noopener noreferrer"
+          aria-label={label + " · " + scheme.names[lang] + " · " + new URL(url).hostname}>
+          <QRCodeSVG value={url} level="M" marginSize={4} size={132}
+            title={t.qrFor.replace("{source}", label)} />
+          <span>{label}</span>
+        </a>)}
+    </div>
   </section>;
 }
 
@@ -61,7 +71,7 @@ function MemberPage({ check, sample, t, first }: {
     {locale(t) === "te" && <p>{t.draft}</p>}
     <p>{t.sheetNote}</p>
     {results.map(row => <Row key={row.scheme.id} row={row} t={t} />)}
-    <p>{t.dates}</p>
+    <p>{t.dates} {t.sourceCodes}</p>
   </div>;
 }
 
@@ -96,6 +106,7 @@ export function ActionSheet({ checks, sample, returnTo, back }: {
       </button>
     </div>
     {state === "failed" && <p role="alert">{ui.languageError}</p>}
+    <Handoff key={locale(t)} checks={checks} t={t} sample={sample} />
     <article ref={paper} className="sheet" tabIndex={-1} lang={te ? "te" : "en"}>
       {checks.map((check, i) => <MemberPage key={check.number} check={check}
         sample={sample} t={t} first={i === 0} />)}

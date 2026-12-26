@@ -176,3 +176,16 @@ html[lang=te] .pack-entry{align-items:flex-start}
  html[lang=te] .counts{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media print{body:has(.planner) .language{display:none}}
+
+.rules-open{display:flex;align-items:center;justify-content:center;gap:8px;min-height:55px;background:#ffffffbf;color:var(--green)}
+.rules-page{max-width:840px;margin:auto;overflow-wrap:anywhere}
+.rules-page h1{margin-top:26px}
+.rule-origin,.rule-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.rule-origin{justify-content:space-between;background:#e4f2e9;border-radius:14px;padding:15px 20px;margin:24px 0}
+.rule-record{margin-bottom:12px;padding:0 20px}
+.rule-record summary{padding:18px 0}
+.rule-record small{font-weight:400;margin-top:5px;color:var(--muted)}
+.rule-record h2{font:700 1rem/1.5 system-ui,sans-serif;letter-spacing:normal}
+.rule-record ul{margin:6px 0 18px;padding-left:22px}
+.rule-links{font-size:.91rem;border-top:1px solid var(--line);padding:16px 0}
+@media(max-width:500px){.intro .actions button{width:100%}.rules-open{min-height:46px}}

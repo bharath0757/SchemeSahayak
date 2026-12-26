@@ -4,6 +4,7 @@ import { Reports } from "../features/rule-reports/Reports";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { blank, type Family } from "./catalog";
+import { SchemeRules } from "./SchemeRules";
 import { Home } from "./Home";
 import { Check } from "./Check";
 import { bundled, readCache, refresh, type Release } from "../services/catalog";
@@ -11,6 +12,7 @@ import "./screen.css";
 
 function App() {
   const t = useMessages();
+  const [rules, setRules] = useState(false);
   const [family, setFamily] = useState<{ input: Family; catalog: Release }>();
   const [catalog, setCatalog] = useState(bundled);
   const [installed, setInstalled] = useState(false);
@@ -41,6 +43,7 @@ function App() {
     };
   }, []);
   function navigate(next?: Family) {
+    setRules(false);
     setFamily(next ? { input: next, catalog } : undefined);
     window.scrollTo(0, 0);
     document.querySelector("main")?.focus();
@@ -62,9 +65,14 @@ function App() {
       {offline && <p role="status">{t.offline}</p>}
       {!catalog.schemes.length
         ? <div role="alert"><h1>{t.unavailable}</h1><p>{t.reload}</p></div>
+        : rules ? <SchemeRules release={catalog} downloaded={catalog !== bundled} back={() => navigate()} />
         : family ? <Check initial={family.input} schemes={family.catalog.schemes} />
         : <>
-            <Home size={catalog.schemes.length} start={sample => navigate(sample ?? blank)} />
+            <Home rules={() => {
+              setRules(true);
+              window.scrollTo(0, 0);
+              document.querySelector("main")?.focus();
+            }} size={catalog.schemes.length} start={sample => navigate(sample ?? blank)} />
             <Reports schemes={catalog.schemes} offline={offline} />
           </>}
     </main>

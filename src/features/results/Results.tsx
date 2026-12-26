@@ -1,3 +1,4 @@
+import { sourceLinks } from "../../shared/sourceLinks";
 import { useMessages, locale, decision, translate } from "../../i18n/language";
 import { AgeNotice } from "../../shared/AgeNotice";
 import type { evaluate } from "../../domain/evaluate";
@@ -38,7 +39,7 @@ function Card({ result, update }: { result: Result; update: Update }) {
   const otherReasons = reasons.filter(reason => reason.outcome !== "confirm");
   const failed = status === "Not eligible";
   const unknown = result.checklist.some(c => c.state === "unknown" || c.state === "conditional");
-  const sources = [...(scheme.sourceUrl ? [scheme.sourceUrl] : []), ...(scheme.additionalSources ?? [])];
+  const sources = sourceLinks(scheme, t);
   return <article className="panel result">
     <span className={"badge tone" + order.indexOf(status)}>{decision(t, status)}</span>
     <h2>{scheme.names[locale(t)]}</h2>
@@ -60,8 +61,8 @@ function Card({ result, update }: { result: Result; update: Update }) {
             <ol>{scheme.steps.map(step => <li key={step}>{translate(t, step)}</li>)}</ol>
           </>}
       <div className="sources">
-        {sources.map((url, i) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">
-          {i ? t.guide + " " + i : t.official} ↗
+        {sources.map(({ url, label }) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+          {label} ↗
         </a>)}
         <span>{t.lastChecked} {scheme.lastChecked ?? "—"}</span>
       </div>
