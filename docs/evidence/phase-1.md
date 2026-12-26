@@ -44,3 +44,14 @@ This verifies anonymous read filtering for the test table only. It does not test
 write restrictions or replace `aws amplifygen3 db lint --env preview`.
 To repeat, set PREVIEW_URL to the preview link above and run `npm run e2e`
 with dependencies and Playwright Chromium installed.
+
+## Preview database lint, 26 December 2026
+
+Owner PowerShell transcript, summarized after the separate lint run:
+
+- `aws amplifygen3 db lint --env preview` verified local backend image 1.2.1.
+- Catalog and security checks ran. Output was `(0 rows)` at the default reporting level.
+- The CLI skipped PL/pgSQL function checks because plpgsql_check was unavailable.
+  Migration 20261226040400_public_probe defines no functions.
+
+This resolves the skipped database security lint from the preview deployment.
