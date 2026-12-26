@@ -5,5 +5,10 @@
     "build": "npm run build",
     "output_directory": "dist"
   },
-  "backend": {}
+  "backend": {
+    "auth": {
+      "appName": "SchemeSahayak",
+      "emailAndPassword": { "enabled": true, "minPasswordLength": 12 }
+    }
+  }
 }

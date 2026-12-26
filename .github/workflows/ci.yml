@@ -7,10 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
       - run: npm install
@@ -35,14 +35,16 @@ jobs:
           AMPLIFY_BACKEND_URL: https://example.invalid
           AMPLIFY_BACKEND_PUBLISHABLE_KEY: placeholder
       - name: Test catalog refresh against a simulated public API
-        run: npm run e2e -- catalog-refresh.spec.ts
+        run: npm run e2e -- catalog-refresh.spec.ts reporting.spec.ts
         env:
           TEST_PUBLIC_CATALOG: "1"
+      - name: Measure built app with mobile Lighthouse
+        run: node scripts/performance.mjs
 
   secrets:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
       - run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.24.2 git --redact /repo

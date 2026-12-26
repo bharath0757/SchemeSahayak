@@ -21,12 +21,12 @@ button:hover,summary:hover{background:#eff7ef}
 .primary:hover,button[aria-pressed=true]:hover{background:#093f37}
 .primary span{font-size:1.5rem;line-height:1}
 .hero{background:#e4f2e9;position:relative;isolation:isolate;overflow:hidden;border-radius:26px}
-.hero img{position:absolute;bottom:0;right:0;width:56%;z-index:-1}
+.hero img{height:auto;position:absolute;bottom:0;right:0;width:56%;z-index:-1}
 .intro{width:53%;padding:clamp(32px,4vw,58px)}
 .eyebrow{text-transform:uppercase;letter-spacing:.115em;font-size:.76rem;color:#166451;font-weight:750}
 h1,h2,h3,small,strong{display:block}
 h1{font:600 clamp(2rem,4vw,3rem)/1.07 Georgia,serif;letter-spacing:-.045em;margin:12px 0 16px}
-.hero h1{font-size:clamp(2.3rem,4.75vw,3.8rem);margin-top:20px}
+.hero h1{font-size:clamp(2rem,4.1vw,3.25rem);margin-top:20px}
 p,small{color:var(--muted)}
 .intro p{max-width:395px;font-size:1.07rem;margin-bottom:26px}
 .samples{margin-top:38px}
@@ -80,7 +80,7 @@ a{color:#07594b;text-underline-offset:3px}
  .bar button{padding:7px 10px;font-size:.92rem}.private{display:none}
  main.wrap{margin:22px auto 30px}
  .intro{width:100%;padding:26px 22px 0}
- .hero h1{font-size:clamp(2rem,8.8vw,3rem);margin:12px 0}
+ .hero h1{font-size:clamp(1.65rem,7.8vw,3rem);margin:12px 0}
  .hero img{display:block;position:relative;width:100%;margin:-3% 0 0 auto;max-width:470px}
  .intro p{font-size:1rem;margin-bottom:18px}
  .examples,.workspace{display:block}
@@ -103,3 +103,7 @@ a{color:#07594b;text-underline-offset:3px}
  fieldset,fieldset button,fieldset input{scroll-margin-top:150px}
 }
 @media(max-height:540px){.workspace:has(.bottom)>aside{position:static}}
+
+@media(forced-colors:active){button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-5px}}
+@media(prefers-reduced-motion:reduce){.examples button{transition:none}}
+@media(max-width:380px){.intro{padding-inline:16px}.bar{gap:6px}.brand{font-size:1rem}}

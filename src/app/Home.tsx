@@ -21,7 +21,7 @@ export function Home({ start, size }: { start: (family?: Family) => void; size: 
         <p>Check who may qualify, see which documents are missing and plan the next visit.</p>
         <button className="primary" onClick={() => start()}>Start a new check <span aria-hidden="true">→</span></button>
       </div>
-      <img src="/village.svg" alt="" />
+      <img src="/village.svg" alt="" width="620" height="420" fetchPriority="high" />
     </section>
     <section className="samples">
       <h2>Try a sample family</h2>

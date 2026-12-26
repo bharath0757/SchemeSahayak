@@ -1,3 +1,4 @@
+import { Reports } from "../features/rule-reports/Reports";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { blank, type Family } from "./catalog";
@@ -58,7 +59,10 @@ function App() {
       {!catalog.schemes.length
         ? <div role="alert"><h1>Schemes unavailable</h1><p>Reload to try again. No results can be shown.</p></div>
         : family ? <Check initial={family.input} schemes={family.catalog.schemes} />
-        : <Home size={catalog.schemes.length} start={sample => navigate(sample ?? blank)} />}
+        : <>
+            <Home size={catalog.schemes.length} start={sample => navigate(sample ?? blank)} />
+            <Reports schemes={catalog.schemes} offline={offline} />
+          </>}
     </main>
     <footer className="wrap">
       <span>{installed ? "Ready offline" : "Offline access not confirmed"} · {(family?.catalog ?? catalog) === bundled ? "Bundled schemes" : "Updated schemes"} · v{(family?.catalog ?? catalog).revision}</span><span>Answers stay in memory. Next family clears them.</span>

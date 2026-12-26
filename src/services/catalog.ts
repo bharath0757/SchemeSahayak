@@ -1,3 +1,4 @@
+import { configured, openClient } from "./client";
 import { z } from "zod";
 import { catalogSchema } from "../domain/schema";
 import snapshot from "../generated/snapshot.json";
@@ -34,12 +35,9 @@ export async function readCache() {
 }
 
 export async function refresh(current: Release) {
-  const endpoint = import.meta.env.PUBLIC_ENDPOINT;
-  const key = import.meta.env.PUBLIC_KEY;
-  if (!navigator.onLine || !endpoint || !key) return current;
+  if (!navigator.onLine || !configured) return current;
   try {
-    const { createClient } = await import("@aws-amplifygen3/backend-client-js");
-    const client = createClient(endpoint, key);
+    const client = await openClient();
     const { data, error } = await client.from("scheme_catalog").select("revision,schemes");
     if (error || !Array.isArray(data) || data.length !== 1) return current;
     const next = accept(current, data[0]);

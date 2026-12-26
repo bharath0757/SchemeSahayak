@@ -1,0 +1,15 @@
+.report-entry,.dialog-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.report-entry{margin-top:30px;padding:20px 0;border-top:1px solid var(--line)}
+.report-entry p,.reports p{font-size:.95rem}
+.reports{color:inherit;width:min(92vw,520px);max-height:90dvh;border:none;border-radius:20px;padding:clamp(18px,4vw,30px)}
+.reports::backdrop{background:#092e29aa}
+.reports h2{font-size:1.32rem;letter-spacing:-.03em}
+.reports form{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:22px}
+.reports label{font-weight:600}
+.reports input,.reports select{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400}
+.reports select{background:white;color:inherit;border:1px solid #819b91;border-radius:10px;min-height:48px;padding:10px}
+.reports button:disabled{color:#354f48;background:#e1ebe6;cursor:not-allowed}
+.reports p{margin-top:12px}
+.reports li{overflow-wrap:anywhere}
+body:has(dialog[open]){overflow:hidden}
+@media print{body:has(.reports) #root{display:none}}
