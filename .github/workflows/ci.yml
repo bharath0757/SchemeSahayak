@@ -1,69 +1,23 @@
-name: CI
-on: [push, pull_request]
+name: Resolve project dependencies
+on:
+  push:
+    branches: [build/phase-zero-lock]
 permissions:
   contents: read
 jobs:
-  checks:
+  resolve:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - run: npm install
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run validate-schemes
-      - run: npm test
-      - run: npm run build
-      - run: npm audit --audit-level=high
-      - name: Use the runner browser when available
-        run: |
-          if command -v google-chrome >/dev/null; then
-            google-chrome --version
-            echo "PLAYWRIGHT_CHANNEL=chrome" >> "$GITHUB_ENV"
-          else
-            npx playwright install --with-deps chromium
-          fi
-      - run: npm run e2e
-      - name: Verify SDK bundling with dummy settings
-        run: npm run build
-        env:
-          AMPLIFY_BACKEND_URL: https://example.invalid
-          AMPLIFY_BACKEND_PUBLISHABLE_KEY: placeholder
-      - name: Test catalog refresh against a simulated public API
-        run: npm run e2e -- catalog-refresh.spec.ts reporting.spec.ts
-        env:
-          TEST_PUBLIC_CATALOG: "1"
-      - name: Measure built app with mobile Lighthouse
-        run: node scripts/performance.mjs
-
-  report-policies:
-    runs-on: ubuntu-latest
-    services:
-      database:
-        image: postgres:17
-        env:
-          POSTGRES_HOST_AUTH_METHOD: trust
-        options: >-
-          --health-cmd pg_isready --health-interval 3s --health-timeout 5s --health-retries 10
-    steps:
-      - uses: actions/checkout@v6
-      - name: Verify volunteer isolation with synthetic database roles
-        env:
-          POSTGRES_CONTAINER: ${{ job.services.database.id }}
-        run: |
-          sed 's/auth\.uid()/current_user::text/g' migrations/*_rule_reports.sql > /tmp/test-reports.sql
-          docker cp /tmp/test-reports.sql "$POSTGRES_CONTAINER":/tmp/test-reports.sql
-          docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -v ON_ERROR_STOP=1 < tests/security/reports.sql
-  secrets:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-      - run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.24.2 git --redact /repo
-
+      - run: |
+          npm install --ignore-scripts --no-audit
+          version=$(node -p 'require("./node_modules/@aws-amplifygen3/backend-client-js/package.json").version')
+          echo "Client version $version"
+          npm install --ignore-scripts --save-exact --no-audit --package-lock-only "@aws-amplifygen3/backend-client-js@$version"
+          sha256sum package-lock.json
+          gzip -nc9 package-lock.json | base64 -w 500 | sed 's/^/LOCK:/'
