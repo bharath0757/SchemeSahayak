@@ -19,7 +19,15 @@ jobs:
       - run: npm run validate-schemes
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - run: npm audit --audit-level=high
+      - name: Use the runner browser when available
+        run: |
+          if command -v google-chrome >/dev/null; then
+            google-chrome --version
+            echo "PLAYWRIGHT_CHANNEL=chrome" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
       - run: npm run e2e
       - name: Verify SDK bundling with dummy settings
         run: npm run build
@@ -30,7 +38,7 @@ jobs:
         run: npm run e2e -- catalog-refresh.spec.ts
         env:
           TEST_PUBLIC_CATALOG: "1"
-      - run: npm audit --audit-level=high
+
   secrets:
     runs-on: ubuntu-latest
     steps:
