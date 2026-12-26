@@ -1,0 +1,46 @@
+{
+  "id": "pmsby",
+  "names": {
+    "en": "Pradhan Mantri Suraksha Bima Yojana",
+    "te": "ప్రధాన మంత్రి సురక్ష బీమా యోజన"
+  },
+  "teluguReviewRequired": true,
+  "level": "central",
+  "status": "verified",
+  "rules": [
+    {
+      "field": "age",
+      "min": 18,
+      "max": 70,
+      "reason": "New applicants must be aged 18–70.",
+      "confirmAtMax": "At 70, ask the provider to confirm the cover end date. The FAQ also ends cover at this age."
+    },
+    {
+      "field": "participatingAccount",
+      "reason": "An individual account at a participating bank or post office is required."
+    },
+    {
+      "field": "autoDebit",
+      "reason": "Enrolment requires consent to automatic premium deductions."
+    }
+  ],
+  "exclusions": [
+    {
+      "field": "hasPmsby",
+      "reason": "Only one PMSBY enrolment per person is allowed."
+    }
+  ],
+  "documents": [
+    {
+      "id": "accidentForm",
+      "label": "PMSBY enrolment and consent form"
+    }
+  ],
+  "steps": [
+    "Ask your participating bank or post office for the enrolment form.",
+    "Check the premium and cover dates before signing the debit authorisation."
+  ],
+  "sourceUrl": "https://jansuraksha.gov.in/Files/PMSBY/English/FAQ.pdf",
+  "lastChecked": "2026-12-26",
+  "version": 1
+}

@@ -1,7 +1,33 @@
 # SchemeSahayak
 
 A volunteer-facing welfare screening project for AWS Amplify Your Ideas (#social-good).
-The current preview tests anonymous data access. It has no eligibility rules or family form yet.
+The current preview tests anonymous data access. The eligibility engine runs in tests. The volunteer form is pending.
+
+## Phase 2 screening
+
+Run `npm run validate-schemes` to check the five Central records and `npm test`
+to run the rules, boundary cases and V8 coverage. The Vitest coverage provider
+enforces 90% for domain lines, statements, functions and branches.
+
+Use `evaluate(catalog, answers, readiness)` from src/domain/evaluate.ts for
+one prospective applicant at a time. Inputs are validated in memory. Omitted or
+null answers mean unknown. Failed requirements and triggered exclusions outrank
+uncertainty. A checklist response of false means missing. Unknown readiness
+is separate. The engine returns reasons, sources, steps and a demo warning.
+The synthetic test profile is not a household record.
+
+### Official sources for review
+
+- [Pradhan Mantri Jeevan Jyoti Bima Yojana](https://financialservices.gov.in/pmjjby)
+- [Pradhan Mantri Suraksha Bima Yojana](https://jansuraksha.gov.in/Files/PMSBY/English/FAQ.pdf)
+- [Atal Pension Yojana](https://pfrda.org.in/en/web/pfrda/schemes/atal-pension-yojana-apy) · [Further guidance 1](https://pfrda.org.in/w/faqs/atal-pension-yojana) · [Further guidance 2](https://pfrda.org.in/documents/33652/676426/APY%2BFAQs.pdf#page=3)
+- [Pradhan Mantri Shram Yogi Maan-dhan](https://labour.gov.in/sites/default/files/pmsym.pdf)
+- [National Pension Scheme for Traders and Self Employed Persons](https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1584837&lang=2&reg=48) · [Further guidance 1](https://www.labour.gov.in/static/uploads/2026/06/4b7ec0e8206aa4860576d6f75b432e97.pdf#page=156)
+
+Checked 26 December 2026 for new enrolment only. These checks are preliminary.
+APY at 40 and PMSBY at 70 need provider confirmation because whole years
+cannot establish the exact cutoff. See data/schemes for all criteria.
+Telugu names await owner review. No real scheme has been published to Postgres.
 
 ## Try the scaffold
 
@@ -23,8 +49,8 @@ Run `aws amplifygen3 app list` and check for a name collision with
 `aws amplifygen3 app get --app schemesahayak`. Stop if the name is already in use.
 With a verified free account and available capacity, `aws amplifygen3 deploy`
 targets preview. Use only the returned URL as PREVIEW_URL and rerun e2e.
-No production release without owner approval. No integrations or paid plan.
-No deployment or running cost has been measured.
+Production requires owner approval. No integrations or paid plan.
+See the preview result in the evidence log. Running cost is unmeasured.
 
 React UI lives in src/app. Only src/services uses the AWS Gen 3 browser SDK.
 The SDK is required for the publishable-key query. Zod validates its response.
@@ -124,3 +150,4 @@ flowchart TD
   G -->|No| H["Use bundled snapshot"]
   H --> F
 ```
+

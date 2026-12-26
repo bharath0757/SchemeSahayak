@@ -1,0 +1,66 @@
+{
+  "id": "traders-pension",
+  "names": {
+    "en": "National Pension Scheme for Traders and Self Employed Persons",
+    "te": "వ్యాపారులు మరియు స్వయం ఉపాధి పొందేవారి జాతీయ పెన్షన్ పథకం"
+  },
+  "teluguReviewRequired": true,
+  "level": "central",
+  "status": "verified",
+  "rules": [
+    {
+      "field": "age",
+      "min": 18,
+      "max": 40,
+      "reason": "New applicants must be aged 18–40."
+    },
+    {
+      "field": "trader",
+      "reason": "The applicant must be a shopkeeper, retail trader or self-employed person."
+    },
+    {
+      "field": "annualTurnover",
+      "max": 15000000,
+      "reason": "Annual turnover must not exceed ₹1.5 crore."
+    }
+  ],
+  "exclusions": [
+    {
+      "field": "socialInsurance",
+      "reason": "EPFO, ESIC or NPS membership excludes new applicants."
+    },
+    {
+      "field": "taxpayer",
+      "reason": "Current income-tax payers cannot enrol."
+    },
+    {
+      "field": "hasPmSym",
+      "reason": "PM-SYM members cannot join this scheme."
+    }
+  ],
+  "documents": [
+    {
+      "id": "identity",
+      "label": "Aadhaar card for the enrolment centre"
+    },
+    {
+      "id": "passbook",
+      "label": "Savings or Jan Dhan account passbook"
+    },
+    {
+      "id": "gst",
+      "label": "GSTIN for enrolment",
+      "aboveTurnover": 4000000
+    }
+  ],
+  "steps": [
+    "Visit a Common Service Centre with the listed items.",
+    "Ask the operator to check your contribution and help you enrol by self-certification."
+  ],
+  "sourceUrl": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1584837&lang=2&reg=48",
+  "lastChecked": "2026-12-26",
+  "version": 1,
+  "additionalSources": [
+    "https://www.labour.gov.in/static/uploads/2026/06/4b7ec0e8206aa4860576d6f75b432e97.pdf#page=156"
+  ]
+}

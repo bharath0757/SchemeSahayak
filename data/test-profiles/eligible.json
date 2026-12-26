@@ -1,0 +1,18 @@
+{
+  "age": 30,
+  "monthlyIncome": 15000,
+  "annualTurnover": 4000000,
+  "participatingAccount": true,
+  "autoDebit": true,
+  "indianCitizen": true,
+  "savingsAccount": true,
+  "trader": true,
+  "unorganisedWorker": true,
+  "hasPmjjby": false,
+  "hasPmsby": false,
+  "hasApy": false,
+  "socialInsurance": false,
+  "taxpayer": false,
+  "everTaxpayer": false,
+  "hasPmSym": false
+}

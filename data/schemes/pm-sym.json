@@ -1,0 +1,58 @@
+{
+  "id": "pm-sym",
+  "names": {
+    "en": "Pradhan Mantri Shram Yogi Maan-dhan",
+    "te": "ప్రధాన మంత్రి శ్రమ యోగి మాన్‌ధన్"
+  },
+  "teluguReviewRequired": true,
+  "level": "central",
+  "status": "verified",
+  "rules": [
+    {
+      "field": "age",
+      "min": 18,
+      "max": 40,
+      "reason": "New applicants must be aged 18–40."
+    },
+    {
+      "field": "unorganisedWorker",
+      "reason": "The applicant must work in the unorganised sector."
+    },
+    {
+      "field": "monthlyIncome",
+      "max": 15000,
+      "reason": "Personal monthly income must be ₹15,000 or less."
+    }
+  ],
+  "exclusions": [
+    {
+      "field": "socialInsurance",
+      "reason": "EPFO, ESIC or NPS membership excludes new applicants."
+    },
+    {
+      "field": "taxpayer",
+      "reason": "Current income-tax payers cannot enrol."
+    }
+  ],
+  "documents": [
+    {
+      "id": "identity",
+      "label": "Aadhaar card for the enrolment centre"
+    },
+    {
+      "id": "passbook",
+      "label": "Savings or Jan Dhan account passbook"
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile phone for enrolment"
+    }
+  ],
+  "steps": [
+    "Visit a Common Service Centre with the listed items.",
+    "Ask the operator to check your contribution and help you enrol by self-certification."
+  ],
+  "sourceUrl": "https://labour.gov.in/sites/default/files/pmsym.pdf",
+  "lastChecked": "2026-12-26",
+  "version": 1
+}

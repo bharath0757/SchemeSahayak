@@ -1,0 +1,54 @@
+{
+  "id": "apy",
+  "names": {
+    "en": "Atal Pension Yojana",
+    "te": "అటల్ పెన్షన్ యోజన"
+  },
+  "teluguReviewRequired": true,
+  "level": "central",
+  "status": "verified",
+  "rules": [
+    {
+      "field": "age",
+      "min": 18,
+      "max": 40,
+      "reason": "New applicants must be aged 18–40.",
+      "confirmAtMax": "At 40, verify the joining day with the provider. APY accepts entry through the 40th birthday only."
+    },
+    {
+      "field": "indianCitizen",
+      "reason": "Indian citizenship is required."
+    },
+    {
+      "field": "savingsAccount",
+      "reason": "A bank or post office savings account is required."
+    }
+  ],
+  "exclusions": [
+    {
+      "field": "everTaxpayer",
+      "reason": "Current and former income-tax payers cannot newly join APY."
+    },
+    {
+      "field": "hasApy",
+      "reason": "Only one APY account is allowed."
+    }
+  ],
+  "documents": [
+    {
+      "id": "apyForm",
+      "label": "APY registration form"
+    }
+  ],
+  "steps": [
+    "Collect and complete the APY form at your bank or post office.",
+    "Submit it at that branch or post office."
+  ],
+  "sourceUrl": "https://pfrda.org.in/en/web/pfrda/schemes/atal-pension-yojana-apy",
+  "lastChecked": "2026-12-26",
+  "version": 1,
+  "additionalSources": [
+    "https://pfrda.org.in/w/faqs/atal-pension-yojana",
+    "https://pfrda.org.in/documents/33652/676426/APY%2BFAQs.pdf#page=3"
+  ]
+}
