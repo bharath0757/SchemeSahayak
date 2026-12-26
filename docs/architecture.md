@@ -1,7 +1,5 @@
 # SchemeSahayak architecture
 
-Phase 1 implements only the public access probe. The diagrams below are the design for the full app. No family records belong in Amplify.
-
 ## System architecture
 
 ```mermaid
@@ -22,11 +20,12 @@ flowchart TB
   HOST -->|serves the app| UI
   UI -->|answers, in memory only| ENG
   ENG -->|results| UI
-  SVC -->|scheme rules| ENG
+  SVC -->|validated rules| UI
   SVC <--> CACHE
   SNAP -->|fallback| SVC
   SVC <-->|public schemes and rule reports| API
-  UI -->|optional sign-in via services| AUTH
+  UI -->|optional reporting| SVC
+  SVC -->|volunteer sign-in| AUTH
   API <--> DB
 ```
 
@@ -42,7 +41,7 @@ flowchart TD
   E --> F["View results and reasons"]
   F --> G["Review missing documents"]
   G --> H["Show or print action sheet"]
-  F -->|Change an answer| E
+  F -->|Edit answers| D
   H --> I["Next family: clear answers"]
   I --> B
 ```
@@ -53,7 +52,7 @@ flowchart TD
 flowchart TD
   A["Evaluate all rules and exclusions"] --> B{"Any rule fails or exclusion applies?"}
   B -->|Yes| N["Not eligible: show which"]
-  B -->|No| C{"Any needed answer unknown?"}
+  B -->|No| C{"Unknown answer or cutoff to confirm?"}
   C -->|Yes| M["Need more information"]
   C -->|No| L["Likely eligible"]
   L --> D["List missing documents separately"]
@@ -63,11 +62,11 @@ flowchart TD
 ## Data publishing
 
 ```mermaid
-flowchart LR
+flowchart TD
   S["Official source"] --> J["Scheme JSON"]
   J --> R["My review"]
-  R --> V["Validate and test"]
-  V --> M["SQL migration"]
+  R --> V["Validate and test a reviewed release"]
+  V --> M["SQL migration for database releases"]
   V --> B["Bundled snapshot"]
   M --> P["Deploy to preview"]
   B --> P
@@ -80,14 +79,19 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  A["App starts"] --> B{"Backend reachable?"}
-  B -->|Yes| C{"Valid newer data?"}
-  C -->|Yes| D["Save to device cache"]
-  C -->|No| E["Use cached data"]
-  B -->|No| E
-  D --> F["Run checks"]
-  E --> G{"Cache available?"}
-  G -->|Yes| F
-  G -->|No| H["Use bundled snapshot"]
-  H --> F
+  A["Start from bundled snapshot"] --> B{"Valid newer cached release?"}
+  B -->|Yes| C["Use cached release"]
+  B -->|No| D["Keep bundled release"]
+  C --> E{"Newer valid public release online?"}
+  D --> E
+  E -->|Yes| F["Update in memory and try to cache"]
+  E -->|No| G["Keep last good release"]
+  G --> H["Use for next check"]
+  F --> H
+  A --> I["Family starts with current rules"]
+  I --> J["Keep those rules until Next family"]
 ```
+
+The app does not wait for the network to begin a check. A service worker caches the app shell on first load. Cache Storage also holds validated public catalog releases. Neither cache holds a volunteer's answers. Reports require a connection and are never queued.
+
+The publishing diagram describes the review process. The build generates a snapshot from JSON. A database release is a separate, manually authored migration. The pilot ships five bundled records. The public catalog table was created empty. A release must have the same IDs, a higher revision and higher versions for changed records. New IDs require code, translation, print and database allowlist changes.

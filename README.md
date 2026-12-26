@@ -1,89 +1,34 @@
 # SchemeSahayak
 
-A volunteer-facing welfare screening project for AWS Amplify Your Ideas (#social-good).
-Phase 3 adds an English questionnaire and results for one applicant at a time.
-The [production deployment](https://schemesahayak.amplify.app) was last verified with the Phase 1 probe.
-The Phase 4 checker runs on-device. A public catalog read at startup can refresh the five schemes.
-No family answers are sent. A check keeps the same catalog until Next family.
+**A family can meet a pension scheme’s rules and still be missing a passbook.** SchemeSahayak helps a village or ward volunteer explain both facts and give the family a short list of things to do next.
 
-## Optional rule reporting
+[Try the checker](https://schemesahayak.amplify.app) · [Submission guide](docs/submission.md) · [Security](SECURITY.md) · [Test evidence](docs/evidence/phase-5.md)
 
-After clearing a family, choose Report a wrong rule on the home screen.
-Sign in or create a volunteer account with an email and a 12–128 character
-password. Choose a scheme, rule and issue. Review the official source before
-submitting. My reports shows your submissions. Sign out when done.
+[Production checks](docs/evidence/phase-6.md) · [Architecture](docs/architecture.md) · [Preview](https://preview-ljj4--schemesahayak.amplify.app)
 
-Reporting requires an online Gen 3 backend with the report migration.
-The screening flow does not require an account. Local builds without a configured
-backend show the reporting availability message. See [security notes](SECURITY.md).
+Solo entry by G Bharath for AWS Amplify Your Ideas · **#social-good**
 
-## Phase 5 measurements
+The checker screens one person at a time for new enrolment in five Central schemes. Anyone can try it without an account. It is an independent screening aid. Only the responsible provider can confirm eligibility.
 
-[CI run 51902989098](https://github.com/bharath0757/SchemeSahayak/actions/runs/51902989098)
-passed 47 unit tests and measured 100% domain coverage. Six browser tests
-passed in the local build. The SDK build ran the two configuration-dependent
-tests and repeated the dialog accessibility test. No live AWS accounts were used.
+## Try it in one minute
 
-Lighthouse 13.9.1 measured 99 performance and 100 accessibility on the
-local SDK-enabled home page using a dummy backend origin. Largest contentful
-paint was 2.0 s, total blocking time 10 ms and layout shift 0. All JS chunks
-in dist/assets together measured 174,957 gzip bytes. Five-scheme evaluation
-was 0.527 ms at p95 in the synthetic CI run. Results vary by network and device.
+1. Select **Shopkeeper**. Find the trader pension card and read why the applicant likely qualifies.
+2. Open **Documents & next steps**. Mark the missing passbook **Ready**. The checklist changes while the eligibility result stays the same.
+3. Choose **Open action sheet**. Switch to Telugu or print an A4 sheet. Telugu is a draft for review.
+4. Go back and **Edit answers**. Enter 72 for age. All five new-enrolment checks now fail. Choose **Not sure** to see what still needs confirmation.
+5. Select **Next family** to clear the session. The farm worker and retired couple offer two more invented examples.
 
-CI runs `node scripts/performance.mjs` after the SDK build. It uses the
-Lighthouse 13 CLI as a test tool and fails below 90 in either category.
-The checks supplement manual keyboard, language and assistive technology review.
+For an offline demonstration, wait for **Ready offline**, disconnect, then reload the same URL. Source links and reporting need connectivity.
 
-## Offline use and action sheets
+## What decides a result?
 
-Run `npm run build` then `npm run preview`. Open the app online and wait for
-Ready offline before disconnecting. Reload the same URL and try a sample.
-The service worker requires HTTPS or localhost. Clearing site data or browser
-eviction can remove offline access. Close all tabs to activate a waiting update.
-Links to official sources require connectivity.
+The TypeScript engine checks requirements and exclusions locally. A failing rule or applicable exclusion takes precedence over missing answers. Otherwise an unknown answer or ambiguous cutoff produces **Need more information**. Only a complete pass yields **Likely eligible**. The result includes the deciding rules. A missing, uncertain or conditional document never changes a decision.
 
-From results, select Open action sheet, choose English or Telugu, and print
-on A4 portrait at default scale. The Telugu sheet is a draft for owner review.
-The questionnaire remains English. Only a user-initiated print or saved PDF
-should leave the device. Handle printed sheets as private material.
+The form drops questions that cannot affect the remaining checks. It asks about account eligibility where required without requesting account numbers. It never asks for a family member's name, phone number, Aadhaar number or bank credentials. Answers and checklists stay in memory and are cleared by Next family or a reload. Printed sheets and saved PDFs remain under the volunteer's control.
 
-Vite PWA precaches first-party assets including the locally packaged Noto Sans
-Telugu font, added for offline script support. Node 24 runs the snapshot builder
-before development, tests, type checking and builds. The migration adds a read-only
-public catalog with no initial rows. After review, publish a complete release
-in a separate migration with a higher revision and bump each changed record’s
-version. The browser retains the last valid release in Cache Storage, falls back
-to bundled JSON and ignores incomplete, stale and incompatible updates.
-The current printable layout supports the five bundled IDs. Expanding the set
-requires translation and pagination review.
+**Report a wrong rule** is available on the home screen. Volunteers can create an account, sign in, select a scheme, rule and issue, and view their own reports. A fixed-choice form prevents free-text family details. A report cannot edit a rule. Review is manual.
 
-[Phase 4 checks](https://github.com/bharath0757/SchemeSahayak/actions/runs/51900640432)
-passed 43 unit tests and five Chromium tests. Offline tests generated single-page
-A4 PDFs for the shopkeeper and unanswered profiles in both languages. The SDK-enabled
-entry chunk was 103.16 kB gzip, excluding deferred chunks and fonts. Review Telugu
-with a native reader before distribution. These are CI checks, not a live deployment.
-
-## One-minute walkthrough
-
-Choose Shopkeeper. Open the trader pension checklist and mark the missing passbook ready.
-Eligibility stays the same. Edit the age to 72 and review the five age decisions.
-Choose Next family and start a new check with blank answers. Unknown answers are allowed.
-The three examples are fictional. No volunteer login is required.
-
-## Phase 2 screening
-
-Run `npm run validate-schemes` to check the five Central records and `npm test`
-to run the rules, boundary cases and V8 coverage. The Vitest coverage provider
-enforces 90% for domain lines, statements, functions and branches.
-
-Use `evaluate(catalog, answers, readiness)` from src/domain/evaluate.ts for
-one prospective applicant at a time. Inputs are validated in memory. Omitted or
-null answers mean unknown. Failed requirements and triggered exclusions outrank
-uncertainty. A checklist response of false means missing. Unknown readiness
-is separate. The engine returns reasons, sources, steps and a demo warning.
-The synthetic test profile is not a household record.
-
-### Official sources for review
+## Data and limitations
 
 - [Pradhan Mantri Jeevan Jyoti Bima Yojana](https://financialservices.gov.in/pmjjby)
 - [Pradhan Mantri Suraksha Bima Yojana](https://jansuraksha.gov.in/Files/PMSBY/English/FAQ.pdf)
@@ -91,51 +36,91 @@ The synthetic test profile is not a household record.
 - [Pradhan Mantri Shram Yogi Maan-dhan](https://labour.gov.in/sites/default/files/pmsym.pdf)
 - [National Pension Scheme for Traders and Self Employed Persons](https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1584837&lang=2&reg=48) · [Further guidance 1](https://www.labour.gov.in/static/uploads/2026/06/4b7ec0e8206aa4860576d6f75b432e97.pdf#page=156)
 
-Checked 26 December 2026 for new enrolment only. These checks are preliminary.
-APY at 40 and PMSBY at 70 need provider confirmation because whole years
-cannot establish the exact cutoff. See data/schemes for all criteria.
-Telugu names await owner review. No real scheme has been published to Postgres.
+The official sources were checked on 26 December 2026. Each [record](data/schemes) includes its version, source, date, criteria, exclusions, items and next steps. Here, verified means a government source was consulted. It does not mean government endorsement. At age 40 for APY and 70 for PMSBY, confirm the precise cutoff with the provider. Scheme rules can change. The five records and Telugu wording still need owner review. No Andhra Pradesh-specific schemes are included.
 
-## Try the scaffold
+The English questionnaire produces English or Telugu action sheets. Offline use requires a successful first load and available browser storage. Clearing site data can remove offline access. Close older tabs to let a waiting service worker update. The pilot has no application submission service, automatic official-data feed, or measured field impact.
 
-Use Node 24 and npm. Run `npm install`, then `npm run dev`. Open the printed URL.
-Without a backend the page says public access is untested. Check again repeats the test.
+## Run locally
 
-Run `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`,
-`npx playwright install chromium`, `npm run e2e` and `npm audit --audit-level=high`.
-Browser tests use local preview by default. Set PREVIEW_URL to test a deployed Phase 3 build.
-[Phase 2 CI](https://github.com/bharath0757/SchemeSahayak/actions/runs/51898437936)
-validated five records and passed 42 unit tests with 100% domain coverage
-(statements, branches, functions and lines). Five-scheme evaluation took
-0.429 ms at the 95th percentile across 100 synthetic runs on the CI runner.
-This is not a phone benchmark. One local-mode Playwright/axe test passed.
-The URL-dependent test was skipped in CI. See the separate
-[production browser check](docs/evidence/production.md).
-Audit reported zero vulnerabilities in this run.
+Use Node.js 24 and npm. For a new checkout, inspect the package scripts and dependencies before installation.
 
-The first [CI run](https://github.com/bharath0757/SchemeSahayak/actions/runs/51894892470)
-passed lint, types, two unit tests, build and one browser test. The live test was skipped.
-The local-mode JS bundle was 88.05 kB gzip. This excludes the live SDK chunk.
-Audit flagged GHSA-q747-mqgr-4gh7, prompting a better-auth override to 1.7.16.
+```sh
+git clone https://github.com/bharath0757/SchemeSahayak.git
+cd SchemeSahayak
+npm install
+npm run dev
+```
 
-## Preview gate
+Open the URL printed by Vite. Local screening needs no AWS credentials. Reporting requires a configured backend. Use the built version for the service worker.
 
-See [skill evidence](docs/evidence/phase-1.md). Confirm Basic in AWS before deploying.
-Run `aws amplifygen3 app list` and check for a name collision with
-`aws amplifygen3 app get --app schemesahayak`. The existing app is schemesahayak in ap-south-1. Verify the account and region before deploying.
-With a verified free account and available capacity, `aws amplifygen3 deploy`
-targets preview. Use only the returned URL as PREVIEW_URL and rerun e2e.
-Production requires owner approval. No integrations or paid plan.
-See the preview result in the evidence log. Running cost is unmeasured.
+```sh
+npm run lint
+npm run typecheck
+npm run validate-schemes
+npm test
+npm run build
+npx playwright install chromium
+npm run e2e
+npm audit --audit-level=high
+```
 
-React UI lives in src/app and src/features. The historical access probe in src/services uses the AWS Gen 3 browser SDK.
-The SDK is required for the publishable-key query. Zod validates its response.
-The SQL migration adds two synthetic rows. RLS must hide the draft without client filtering.
-See [security](SECURITY.md) and the [MIT license](LICENSE).
+Run `npm run preview` separately for a manual check. Playwright starts its own local preview unless `PREVIEW_URL` is set. Use an isolated test browser. `npm run build-snapshot` validates JSON and generates the bundled snapshot. Development, type checks, tests and builds run it automatically.
 
-## Planned architecture
+## How the project is organised
 
-Phase 1 implements only the public access probe. The diagrams below are the design for the full app. No family records belong in Amplify.
+| Path | Responsibility |
+| --- | --- |
+| [src/app](src/app), [src/features](src/features), [src/shared](src/shared) | React screens, adaptive questions, results, printing and reports |
+| [src/domain](src/domain) | Pure TypeScript decisions and strict Zod schemas |
+| [src/services](src/services) | Gen 3 SDK, session lifecycle and public catalog fallback |
+| [src/i18n](src/i18n) | Action-sheet translations |
+| [data](data), [scripts](scripts) | Scheme sources, fictional examples, snapshot generation and performance checks |
+| [migrations](migrations) | Postgres schema, grants and row-level policies |
+| [tests](tests), [CI](.github/workflows/ci.yml) | Vitest, Playwright, axe, PostgreSQL isolation, Lighthouse, Gitleaks and npm audit |
+
+Vite and React render the checker. Zod checks records and answers at the boundary. Deterministic rules make decisions reproducible and explainable offline. The PWA plugin and a locally packaged Noto Sans Telugu font support printing without network calls. The app uses no generative AI, advertising or third-party analytics.
+
+## Measured results
+
+[CI run 51903466768](https://github.com/bharath0757/SchemeSahayak/actions/runs/51903466768) tested the release code. The two configuration-dependent browser tests ran in the SDK build, which also repeated the dialog test.
+
+| Check | Result |
+| --- | --- |
+| Lint, strict types, catalog validation, builds and secret scan | Passed |
+| Unit tests and domain coverage | 47 passed, 100% lines, branches, statements and functions |
+| Browser checks | 6 local and 3 SDK runs passed, 8 distinct cases |
+| Five schemes, 100 synthetic evaluations | 0.368 ms at p95 on the CI runner |
+| All JavaScript chunks under dist/assets | 174,957 gzip bytes |
+| Mobile Lighthouse 13.9.1 | Performance 99, accessibility 100 |
+| Largest contentful paint, blocking time, layout shift | 1.7 s, 60 ms, 0 |
+| PostgreSQL owner isolation and npm audit | Passed, zero reported vulnerabilities |
+
+Lighthouse tested a local build with a dummy backend origin. Scores vary by device and network. Automated checks cannot replace assistive-technology testing or a field trial. See the [offline verification](docs/evidence/phase-4.md) and [live preview report checks](docs/evidence/phase-5.md).
+
+## Amplify deployment and running cost
+
+The installed AWS Agent Toolkit **aws-amplify** skill guided Gen 3 configuration, SQL migrations, the publishable-key SDK client and preview verification. [Installation and usage evidence](docs/evidence/phase-1.md) includes the local metadata, commands and skill checksum. Installation command for a new machine:
+
+```sh
+aws agent-toolkit add-skill --skill-name aws-amplify
+```
+
+Use a current AWS CLI v2 and an authenticated owner session. Verify the Basic plan, account, region and available capacity first. The existing app is `schemesahayak` in `ap-south-1`. Do not deploy to an unrelated app of the same name. The build injects only the backend URL and publishable key. Never put credentials in the repo.
+
+```sh
+aws amplifygen3 app list
+aws amplifygen3 app get --app schemesahayak
+aws amplifygen3 deploy
+aws amplifygen3 db lint --env preview
+```
+
+The default deployment targets preview and applies pending migrations. Run lint with Docker or a supported local PostgreSQL client. Check the returned Visit URL in a clean browser. A production release requires explicit owner approval. Follow the [release checklist](docs/submission.md) and record the results. No auto-deployment from main is configured by this repository.
+
+**Running cost** is USD 0 per month at the published [Amplify Basic plan price](https://aws.amazon.com/amplify/pricing/) for the included hosting, database, authentication and Data API. A resource may pause at its allowance. This is a plan-based estimate, not an audited AWS bill. No paid plan or additional cloud integration is required.
+
+## Licence
+
+[MIT](LICENSE), copyright 2026 G Bharath. Dependencies and the bundled font retain their own licences.
 
 ## System architecture
 
@@ -157,11 +142,12 @@ flowchart TB
   HOST -->|serves the app| UI
   UI -->|answers, in memory only| ENG
   ENG -->|results| UI
-  SVC -->|scheme rules| ENG
+  SVC -->|validated rules| UI
   SVC <--> CACHE
   SNAP -->|fallback| SVC
   SVC <-->|public schemes and rule reports| API
-  UI -->|optional sign-in via services| AUTH
+  UI -->|optional reporting| SVC
+  SVC -->|volunteer sign-in| AUTH
   API <--> DB
 ```
 
@@ -177,7 +163,7 @@ flowchart TD
   E --> F["View results and reasons"]
   F --> G["Review missing documents"]
   G --> H["Show or print action sheet"]
-  F -->|Change an answer| E
+  F -->|Edit answers| D
   H --> I["Next family: clear answers"]
   I --> B
 ```
@@ -188,7 +174,7 @@ flowchart TD
 flowchart TD
   A["Evaluate all rules and exclusions"] --> B{"Any rule fails or exclusion applies?"}
   B -->|Yes| N["Not eligible: show which"]
-  B -->|No| C{"Any needed answer unknown?"}
+  B -->|No| C{"Unknown answer or cutoff to confirm?"}
   C -->|Yes| M["Need more information"]
   C -->|No| L["Likely eligible"]
   L --> D["List missing documents separately"]
@@ -198,11 +184,11 @@ flowchart TD
 ## Data publishing
 
 ```mermaid
-flowchart LR
+flowchart TD
   S["Official source"] --> J["Scheme JSON"]
   J --> R["My review"]
-  R --> V["Validate and test"]
-  V --> M["SQL migration"]
+  R --> V["Validate and test a reviewed release"]
+  V --> M["SQL migration for database releases"]
   V --> B["Bundled snapshot"]
   M --> P["Deploy to preview"]
   B --> P
@@ -215,15 +201,19 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  A["App starts"] --> B{"Backend reachable?"}
-  B -->|Yes| C{"Valid newer data?"}
-  C -->|Yes| D["Save to device cache"]
-  C -->|No| E["Use cached data"]
-  B -->|No| E
-  D --> F["Run checks"]
-  E --> G{"Cache available?"}
-  G -->|Yes| F
-  G -->|No| H["Use bundled snapshot"]
-  H --> F
+  A["Start from bundled snapshot"] --> B{"Valid newer cached release?"}
+  B -->|Yes| C["Use cached release"]
+  B -->|No| D["Keep bundled release"]
+  C --> E{"Newer valid public release online?"}
+  D --> E
+  E -->|Yes| F["Update in memory and try to cache"]
+  E -->|No| G["Keep last good release"]
+  G --> H["Use for next check"]
+  F --> H
+  A --> I["Family starts with current rules"]
+  I --> J["Keep those rules until Next family"]
 ```
 
+The app does not wait for the network to begin a check. A service worker caches the app shell on first load. Cache Storage also holds validated public catalog releases. Neither cache holds a volunteer's answers. Reports require a connection and are never queued.
+
+The publishing diagram describes the review process. The build generates a snapshot from JSON. A database release is a separate, manually authored migration. The pilot ships five bundled records. The public catalog table was created empty. A release must have the same IDs, a higher revision and higher versions for changed records. New IDs require code, translation, print and database allowlist changes.
