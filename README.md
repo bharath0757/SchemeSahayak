@@ -95,7 +95,7 @@ The action sheet uses `qrcode.react` 4.2.0 for printable SVG codes without a net
 
 ## Measured results
 
-[Phase 6 CI run 51972386163](https://github.com/bharath0757/SchemeSahayak/actions/runs/51972386163) tested the eight-scheme preview code. Two tests that require a configured backend were skipped in the first browser run and executed in the SDK run. The SDK run also repeated offline, language and planner checks.
+[Phase 6 CI run 51973043750](https://github.com/bharath0757/SchemeSahayak/actions/runs/51973043750) tested the eight-scheme preview code. Two tests that require a configured backend were skipped in the first browser run and executed in the SDK run. The SDK run also repeated offline, language and planner checks.
 
 | Check | Result |
 | --- | --- |
@@ -103,11 +103,11 @@ The action sheet uses `qrcode.react` 4.2.0 for printable SVG codes without a net
 | Unit tests and domain coverage | 76 passed, 100% lines, branches, statements and functions |
 | Browser checks | 22 passed in the first build and 18 passed with the SDK, including accessibility checks |
 | Older client | Phase 4 retained five cached schemes after a simulated eight-scheme update and an offline reload |
-| Eight schemes, 100 synthetic evaluations | 0.759 ms at p95 on the CI runner |
+| Eight schemes, 100 synthetic evaluations | 0.873 ms at p95 on the CI runner |
 | Entry script with the SDK configured | 112.47 kB gzip |
-| All JavaScript chunks under dist/assets, including lazy chunks | 199,297 gzip bytes |
+| All JavaScript chunks under dist/assets, including lazy chunks | 199,309 gzip bytes |
 | Mobile Lighthouse 13.9.1 | Performance 100, accessibility 100 |
-| Largest contentful paint, blocking time, layout shift | 1.8 s, 10 ms, 0.015 |
+| Largest contentful paint, blocking time, layout shift | 1.8 s, 0 ms, 0.015 |
 | PostgreSQL owner isolation and npm audit | Passed, zero reported vulnerabilities |
 
 The offline browser tests decoded all 11 source codes and checked that cancelled sharing leaves the clipboard alone. The share and speech tests use simulated browser APIs. Physical scans, native share targets and Telugu pronunciation still need device review.

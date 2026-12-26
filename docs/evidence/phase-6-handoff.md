@@ -17,3 +17,9 @@ The offline QR test rasterizes each SVG path and checks the decoded value agains
 The owner ran `aws amplifygen3 deploy --env preview` for `ue8imxb707`. Hosting and backend health returned 200. Four migrations were already applied. No new migrations ran.
 
 A clean 360 px browser loaded the bundled catalog v3, disconnected and reloaded through the service worker. Scheme rules listed eight schemes and eleven source links. Three generations produced 24 decisions and 33 codes across the family's three pages. English and Telugu each printed to three PDF pages. No local Telugu voice was present, and the speech control was hidden. Next family cleared the session. A separate 390 px check found that focusing the sheet scrolled the controls out of view. The follow-up focuses Back without scrolling, with a phone-sized test for keyboard focus and visibility.
+
+## Final preview
+
+[CI run 51973043750](https://github.com/bharath0757/SchemeSahayak/actions/runs/51973043750) passed after the focus fix. The owner deployed preview `p3r1tx1apa`. Amplify reported a ready backend, HTTP 200 for hosting and health, and zero new migrations. No production deployment ran.
+
+In a fresh signed-out browser at 390 × 844, an offline reload used the service worker. The Shopkeeper action sheet opened at scroll position 0 with Back focused and the Print and Review controls in view. Its eleven source codes fit on one PDF page. At 360 × 800, the three-generation sample showed seven likely matches, one unresolved check and sixteen failed checks. Both languages produced three pages. The rules screen listed all eight schemes and eleven links. Next family cleared the age field and the browser reported zero local or session storage keys. The device advertised no local Telugu voice, and no speech control appeared.
