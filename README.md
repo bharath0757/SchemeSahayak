@@ -29,6 +29,12 @@ to bundled JSON and ignores incomplete, stale and incompatible updates.
 The current printable layout supports the five bundled IDs. Expanding the set
 requires translation and pagination review.
 
+[Phase 4 checks](https://github.com/bharath0757/SchemeSahayak/actions/runs/51900640432)
+passed 43 unit tests and five Chromium tests. Offline tests generated single-page
+A4 PDFs for the shopkeeper and unanswered profiles in both languages. The SDK-enabled
+entry chunk was 103.16 kB gzip, excluding deferred chunks and fonts. Review Telugu
+with a native reader before distribution. These are CI checks, not a live deployment.
+
 ## One-minute walkthrough
 
 Choose Shopkeeper. Open the trader pension checklist and mark the missing passbook ready.

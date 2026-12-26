@@ -26,6 +26,10 @@ jobs:
         env:
           AMPLIFY_BACKEND_URL: https://example.invalid
           AMPLIFY_BACKEND_PUBLISHABLE_KEY: placeholder
+      - name: Test catalog refresh against a simulated public API
+        run: npm run e2e -- catalog-refresh.spec.ts
+        env:
+          TEST_PUBLIC_CATALOG: "1"
       - run: npm audit --audit-level=high
   secrets:
     runs-on: ubuntu-latest
