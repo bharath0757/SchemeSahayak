@@ -52,6 +52,8 @@ test("installed app reloads offline and produces a bilingual checklist", async (
     return urls.flat();
   });
   expect(keys).toContain("/index.html");
+  expect(keys.some(key => /^\/assets\/ActionSheet-.*\.js$/.test(key))).toBe(true);
+  expect(keys.some(key => /^\/assets\/client-.*\.js$/.test(key))).toBe(false);
   expect(keys.some(key => key.includes("/rest/"))).toBe(false);
 });
 

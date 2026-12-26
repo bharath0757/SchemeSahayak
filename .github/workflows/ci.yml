@@ -34,8 +34,8 @@ jobs:
         env:
           AMPLIFY_BACKEND_URL: https://example.invalid
           AMPLIFY_BACKEND_PUBLISHABLE_KEY: placeholder
-      - name: Test catalog refresh against a simulated public API
-        run: npm run e2e -- catalog-refresh.spec.ts reporting.spec.ts
+      - name: Test offline use and simulated API flows with the SDK configured
+        run: npm run e2e -- catalog-refresh.spec.ts reporting.spec.ts offline.spec.ts
         env:
           TEST_PUBLIC_CATALOG: "1"
       - name: Measure built app with mobile Lighthouse
