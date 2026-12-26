@@ -11,3 +11,9 @@ For Phase 5 preview deployment `9v4rm9vfd3` the owner applied the report constra
 [Run 51972386163](https://github.com/bharath0757/SchemeSahayak/actions/runs/51972386163) passed lint, strict types, eight scheme validations, unit coverage, both builds, browser flows, PostgreSQL isolation, dependency audit and secret scanning. The first Lighthouse performance run on the preceding commit scored 83. After deferring the optional SDK work until idle with a one-second timeout, the same mobile check measured 100 for performance and 100 for accessibility. Runner conditions vary.
 
 The offline QR test rasterizes each SVG path and checks the decoded value against the corresponding source in the snapshot. It covers eleven links across eight records. The handoff tests simulate Web Share, clipboard access and local and remote voice availability. A physical phone and a printed sheet are still needed to assess real scans and voice quality.
+
+## Signed-out preview
+
+The owner ran `aws amplifygen3 deploy --env preview` for `ue8imxb707`. Hosting and backend health returned 200. Four migrations were already applied. No new migrations ran.
+
+A clean 360 px browser loaded the bundled catalog v3, disconnected and reloaded through the service worker. Scheme rules listed eight schemes and eleven source links. Three generations produced 24 decisions and 33 codes across the family's three pages. English and Telugu each printed to three PDF pages. No local Telugu voice was present, and the speech control was hidden. Next family cleared the session. A separate 390 px check found that focusing the sheet scrolled the controls out of view. The follow-up focuses Back without scrolling, with a phone-sized test for keyboard focus and visibility.

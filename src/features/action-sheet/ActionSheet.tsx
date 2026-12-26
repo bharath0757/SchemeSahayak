@@ -82,20 +82,20 @@ export function ActionSheet({ checks, sample, returnTo, back }: {
   const { messages: t, select, state } = useLanguageChoice(ui);
   const te = locale(t) === "te";
   const [printing, setPrinting] = useState(false);
-  const paper = useRef<HTMLElement>(null);
-  useEffect(() => { paper.current?.focus(); }, []);
+  const backButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => { backButton.current?.focus({ preventScroll: true }); }, []);
   async function print() {
     setPrinting(true);
     try {
       await document.fonts.ready;
-      if (paper.current) window.print();
+      if (backButton.current) window.print();
     } finally {
       setPrinting(false);
     }
   }
   return <>
     <div className="tools">
-      <button onClick={back}>{returnTo === "visit planner" ? ui.backPlanner :
+      <button ref={backButton} onClick={back}>{returnTo === "visit planner" ? ui.backPlanner :
         returnTo === "family summary" ? ui.backSummary : ui.backResults}</button>
       <div className="choices" role="group" aria-label={ui.sheetLang}>
         <button lang="en" aria-pressed={!te} disabled={state === "loading"} onClick={() => void select("en")}>English</button>
@@ -107,7 +107,7 @@ export function ActionSheet({ checks, sample, returnTo, back }: {
     </div>
     {state === "failed" && <p role="alert">{ui.languageError}</p>}
     <Handoff key={locale(t)} checks={checks} t={t} sample={sample} />
-    <article ref={paper} className="sheet" tabIndex={-1} lang={te ? "te" : "en"}>
+    <article className="sheet" lang={te ? "te" : "en"}>
       {checks.map((check, i) => <MemberPage key={check.number} check={check}
         sample={sample} t={t} first={i === 0} />)}
     </article>

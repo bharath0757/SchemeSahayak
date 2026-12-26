@@ -95,6 +95,9 @@ test("only deliberate taps hand off plain text, with no automatic copy after can
   await offline(page);
   await page.getByText("Shopkeeper", { exact: true }).click();
   await button(page, en.openSheet).click();
+  await expect(button(page, en.backResults)).toBeFocused();
+  await expect(button(page, en.print)).toBeInViewport();
+  await expect(page.getByText(en.reviewText)).toBeInViewport();
   await page.getByText(en.reviewText).click();
   const text = await page.getByLabel(en.shareTitle).inputValue();
   expect(text).toContain("Savings or Jan Dhan account passbook");
