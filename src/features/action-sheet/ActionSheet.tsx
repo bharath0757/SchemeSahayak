@@ -1,14 +1,17 @@
+import { entryMessage } from "../../i18n/age";
 import type { MemberCheck } from "../../domain/family";
 import { useEffect, useRef, useState } from "react";
 import type { evaluate } from "../../domain/evaluate";
-import { criteria, decisions, items, officeDirections, relationTe } from "../../i18n/sheet";
+import { criteria, decisions, items, officeDirections, relationTe, entryMessageTe } from "../../i18n/sheet";
 import "@fontsource/noto-sans-telugu/telugu-400.css";
 import "./sheet.css";
 
 type Entry = ReturnType<typeof evaluate>[number];
 
 function Row({ row, te }: { row: Entry; te: boolean }) {
-  const { status, scheme, checklist, reasons } = row;
+  const { status, scheme, checklist, ageWindow } = row;
+  const reasons = row.reasons.filter(r => r.outcome !== "confirm");
+  const translated = te && ageWindow ? entryMessageTe(ageWindow) : undefined;
   const lang = te ? 1 : 0;
   const failed = status === "Not eligible";
   const unsure = status === "Need more information";
@@ -24,7 +27,10 @@ function Row({ row, te }: { row: Entry; te: boolean }) {
     </div>
     <div>
       {row.warning && <p>{row.warning}</p>}
-      {(failed || unsure) && <p>
+      {ageWindow && <p className="sheet-age" lang={translated ? "te" : "en"}>
+        {translated ?? entryMessage(ageWindow)}
+      </p>}
+      {(failed || unsure) && reasons.length > 0 && <p>
         <b>{failed ? (te ? "అర్హతకు అడ్డంకి" : "Not met") : (te ? "నిర్ధారించండి" : "Confirm")}</b>
         {" — "}{reasons.map(r => criteria[r.field][lang]).join(", ")}
       </p>}

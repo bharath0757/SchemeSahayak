@@ -138,3 +138,13 @@ select{font:inherit;color:inherit;padding:8px 12px;background:white;border:1px s
 .plan-button{background:#e4f2e9;border-color:#93bfae;color:var(--green)}
 aside .plan-button{margin-top:12px}
 @media(max-width:640px){.family-bar .actions .sheet-button{flex-basis:100%}}
+
+.age-notice{display:flex;align-items:flex-start;gap:9px;margin:12px 0;padding:12px 14px;
+ border-radius:10px;background:#fff1d2;color:#693900;font-size:.94rem;line-height:1.45}
+.age-notice svg{flex:none;margin-top:2px}
+.age-notice strong{margin-bottom:3px}
+.age-notice span{min-width:0;overflow-wrap:anywhere}
+.member-card .age-notice+.age-notice{margin-top:-4px}
+@media print{
+ .age-notice{break-inside:avoid;background:white;color:black;border-left:2pt solid;padding:2mm}
+}

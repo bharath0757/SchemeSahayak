@@ -19,7 +19,9 @@
 @page{size:A4 portrait;margin:12mm}
 .member-page>h2{font:600 2rem/1.2 Georgia,serif;margin:12px 0 16px}
 .member-page+.member-page{border-top:3px solid var(--green);margin-top:28px;padding-top:24px}
+.sheet-row .sheet-age{font-weight:700;color:#693900;border-left:3px solid currentColor;padding-left:8px}
 @media print{
+ .sheet-row .sheet-age{color:black}
  .member-page+.member-page{break-before:page;margin:0;border:0;padding:0}
  .member-page>h1,.member-page>h2{break-after:avoid}
  .sheet-title{font-size:10pt}

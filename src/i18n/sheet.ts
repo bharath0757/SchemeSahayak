@@ -1,3 +1,4 @@
+import type { AgeWindow } from "../domain/evaluate";
 import type { Member } from "../domain/family";
 import type { Rule, Scheme } from "../domain/schema";
 
@@ -54,3 +55,19 @@ export const relationTe = {
   Self: "స్వయం", Spouse: "జీవిత భాగస్వామి", Parent: "తల్లి లేదా తండ్రి",
   Child: "సంతానం", Sibling: "తోబుట్టువు", Grandparent: "తాత లేదా అమ్మమ్మ లేదా నానమ్మ", Other: "ఇతరులు",
 } satisfies Record<NonNullable<Member["relation"]>, string>;
+
+// Draft Telugu. Match the reviewed message, so an updated rule cannot silently
+// reuse a translation of a different cutoff.
+const cutoffTe = new Map([
+  ["At 40, verify the joining day with the provider. APY accepts entry through the 40th birthday only.",
+    "40 ఏళ్ల వయస్సులో చేరే రోజును బ్యాంకు లేదా తపాలా కార్యాలయంలో నిర్ధారించండి. ఏపీవైలో 40వ పుట్టినరోజు వరకు మాత్రమే చేరవచ్చు."],
+  ["At 70, ask the provider to confirm the cover end date. The FAQ also ends cover at this age.",
+    "70 ఏళ్ల వయస్సులో బీమా ముగిసే రోజును నిర్ధారించండి. అధికారిక ప్రశ్నోత్తరాల ప్రకారం ఈ వయస్సులోనే బీమా ముగుస్తుంది."],
+]);
+
+export function entryMessageTe(window: AgeWindow) {
+  if (window.confirmation) return cutoffTe.get(window.confirmation);
+  return window.atLimit
+    ? `గరిష్ఠ ప్రవేశ వయస్సు ${window.limit} ఏళ్లు చేరారు. వెంటనే నిర్ధారించండి.`
+    : `గరిష్ఠ ప్రవేశ వయస్సు ${window.limit} ఏళ్లు. త్వరగా నిర్ధారించండి.`;
+}

@@ -4,8 +4,9 @@ import type { Scheme } from "./schema.ts";
 type Person = Pick<MemberCheck, "number" | "relation">;
 type Result = MemberCheck["results"][number];
 type DocumentCheck = Result["checklist"][number];
-type Application = Pick<Result, "scheme" | "warning"> & { people: Person[] };
-type Confirmation = Pick<Result, "scheme" | "reasons" | "warning">;
+type Applicant = Person & Pick<Result, "ageWindow">;
+type Application = Pick<Result, "scheme" | "warning"> & { people: Applicant[] };
+type Confirmation = Pick<Result, "scheme" | "reasons" | "warning" | "ageWindow">;
 type PackingList = Person & { items: DocumentCheck[] };
 type Stop = {
   office: Scheme["office"];
@@ -26,9 +27,9 @@ export function planVisits(checks: MemberCheck[]) {
   for (const { number, relation, results } of checks) {
     const person = { number, relation };
     const questions: Confirmation[] = [];
-    for (const { status, scheme, warning, checklist, reasons } of results) {
+    for (const { status, scheme, warning, checklist, reasons, ageWindow } of results) {
       if (status === "Need more information") {
-        questions.push({ scheme, warning, reasons });
+        questions.push({ scheme, warning, reasons, ageWindow });
         continue;
       }
       if (status !== "Likely eligible") continue;
@@ -50,8 +51,9 @@ export function planVisits(checks: MemberCheck[]) {
 
       // Repeat the instructions once per scheme at this office, with every applicant.
       const existing = stop.applications.find(a => a.scheme.id === scheme.id);
-      if (existing) existing.people.push(person);
-      else stop.applications.push({ scheme, warning, people: [person] });
+      const applicant = { ...person, ageWindow };
+      if (existing) existing.people.push(applicant);
+      else stop.applications.push({ scheme, warning, people: [applicant] });
     }
     if (questions.length) confirmations.push({ ...person, questions });
   }

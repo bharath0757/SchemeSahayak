@@ -1,3 +1,4 @@
+import { AgeNotice } from "../../shared/AgeNotice";
 import type { evaluate } from "../../domain/evaluate";
 import type { Scheme } from "../../domain/schema";
 import { Choices } from "../../shared/Choices";
@@ -30,6 +31,8 @@ function Checklist({ result, update }: { result: Result; update: Update }) {
 
 function Card({ result, update }: { result: Result; update: Update }) {
   const { scheme, status, reasons, missing, warning } = result;
+  // The cutoff wording is already shown in the entry-age notice.
+  const otherReasons = reasons.filter(reason => reason.outcome !== "confirm");
   const failed = status === "Not eligible";
   const unknown = result.checklist.some(c => c.state === "unknown" || c.state === "conditional");
   const sources = [...(scheme.sourceUrl ? [scheme.sourceUrl] : []), ...(scheme.additionalSources ?? [])];
@@ -37,9 +40,10 @@ function Card({ result, update }: { result: Result; update: Update }) {
     <span className={"badge tone" + order.indexOf(status)}>{status}</span>
     <h2>{scheme.names.en}</h2>
     {warning && <p role="alert">{warning}</p>}
-    <ul>{reasons.map(r => <li key={r.field}>
+    <AgeNotice notice={result.ageWindow} />
+    {otherReasons.length > 0 && <ul>{otherReasons.map(r => <li key={r.field}>
       {r.outcome === "unknown" ? "Check this answer — " + labels[r.field] : r.reason}
-    </li>)}</ul>
+    </li>)}</ul>}
     {!failed && <p className="readiness" role="status">{missing.length
       ? "Missing — " + missing.map(d => d.label).join(", ")
       : unknown ? "Document readiness unconfirmed" : "All listed items ready"}</p>}

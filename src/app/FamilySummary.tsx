@@ -1,3 +1,4 @@
+import { AgeNotice } from "../shared/AgeNotice";
 import { useState } from "react";
 import type { Member, MemberCheck } from "../domain/family";
 import { Counts } from "../features/results/Results";
@@ -30,6 +31,8 @@ export function FamilySummary({ checks, show, remove }: {
               onClick={() => setPending(check.number)}>Remove</button>}
           </div>
           <Counts results={check.results} live={false} />
+          {check.results.map(result => <AgeNotice key={result.scheme.id}
+            label={result.scheme.names.en} notice={result.ageWindow} />)}
           {pending === check.number ? <>
             <p role="alert">Remove {label} and clear their answers and checklist?</p>
             <div className="actions">

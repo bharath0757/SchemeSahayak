@@ -36,8 +36,8 @@ flowchart TD
   A["New or sample family"] --> B["Select or add a numbered member"]
   B --> C["Answer relevant questions"]
   C --> D["Check all schemes on device"]
-  D --> E["Member results and documents"]
-  E --> F["Family summary"]
+  D --> E["Member results, age reminders and documents"]
+  E --> F["Family summary and entry age reminders"]
   F -->|Add or edit| B
   F -->|Remove and confirm| G["Clear that member"]
   G --> F
@@ -63,6 +63,8 @@ flowchart TD
   L --> D["List missing documents separately"]
   M --> D
 ```
+
+For eligible or unresolved checks, the app shows an entry age reminder at the scheme’s maximum or one completed year below it. It keeps special cutoff instructions at the maximum. Unknown ages, missing age rules and failed checks produce no reminder. It does not estimate a deadline or change eligibility.
 
 ## Data publishing
 

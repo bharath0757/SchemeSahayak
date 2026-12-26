@@ -1,3 +1,4 @@
+import { AgeNotice } from "../../shared/AgeNotice";
 import { useState, type ReactNode } from "react";
 import { memberLabel } from "../../app/FamilySummary";
 import type { MemberCheck } from "../../domain/family";
@@ -64,6 +65,8 @@ function Office({ stop, update }: { stop: Stop; update: Update }) {
         {stop.applications.map(({ scheme, people, warning }) => <div key={scheme.id} className="visit-steps">
           <h4>{scheme.names.en}</h4>
           <p>{people.map(memberLabel).join(", ")}</p>
+          {people.map(person => <AgeNotice key={person.number} notice={person.ageWindow}
+            label={people.length > 1 ? memberLabel(person) : undefined} />)}
           {warning && <p role="alert">{warning}</p>}
           <ol>{scheme.steps.map((step, i) => <li key={i}>{step}</li>)}</ol>
           {scheme.sourceUrl && <a href={scheme.sourceUrl} target="_blank" rel="noopener noreferrer"
@@ -85,12 +88,13 @@ function Confirmations({ entries, edit }: {
         <h3>{memberLabel(person)}</h3>
         <button onClick={() => edit(person.number)}>Edit answers</button>
       </div>
-      {person.questions.map(({ scheme, reasons, warning }) => <div className="question-set" key={scheme.id}>
+      {person.questions.map(({ scheme, reasons, warning, ageWindow }) => <div className="question-set" key={scheme.id}>
         <h4>{scheme.names.en}</h4>
         {warning && <p role="alert">{warning}</p>}
-        <ul>{reasons.map(r => <li key={r.field}>
-          {r.outcome === "confirm" ? r.reason : labels[r.field]}
-        </li>)}</ul>
+        <AgeNotice notice={ageWindow} />
+        {reasons.some(r => r.outcome === "unknown") && <ul>
+          {reasons.map(r => r.outcome === "unknown" && <li key={r.field}>{labels[r.field]}</li>)}
+        </ul>}
       </div>)}
     </div>)}
   </section>;
