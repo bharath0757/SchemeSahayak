@@ -41,6 +41,24 @@ jobs:
       - name: Measure built app with mobile Lighthouse
         run: node scripts/performance.mjs
 
+  report-policies:
+    runs-on: ubuntu-latest
+    services:
+      database:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        options: >-
+          --health-cmd pg_isready --health-interval 3s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify volunteer isolation with synthetic database roles
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.database.id }}
+        run: |
+          sed 's/auth\.uid()/current_user::text/g' migrations/*_rule_reports.sql > /tmp/test-reports.sql
+          docker cp /tmp/test-reports.sql "$POSTGRES_CONTAINER":/tmp/test-reports.sql
+          docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -v ON_ERROR_STOP=1 < tests/security/reports.sql
   secrets:
     runs-on: ubuntu-latest
     steps:

@@ -6,6 +6,34 @@ The [production deployment](https://schemesahayak.amplify.app) was last verified
 The Phase 4 checker runs on-device. A public catalog read at startup can refresh the five schemes.
 No family answers are sent. A check keeps the same catalog until Next family.
 
+## Optional rule reporting
+
+After clearing a family, choose Report a wrong rule on the home screen.
+Sign in or create a volunteer account with an email and a 12–128 character
+password. Choose a scheme, rule and issue. Review the official source before
+submitting. My reports shows your submissions. Sign out when done.
+
+Reporting requires an online Gen 3 backend with the report migration.
+The screening flow does not require an account. Local builds without a configured
+backend show the reporting availability message. See [security notes](SECURITY.md).
+
+## Phase 5 measurements
+
+[CI run 51902989098](https://github.com/bharath0757/SchemeSahayak/actions/runs/51902989098)
+passed 47 unit tests and measured 100% domain coverage. Six browser tests
+passed in the local build. The SDK build ran the two configuration-dependent
+tests and repeated the dialog accessibility test. No live AWS accounts were used.
+
+Lighthouse 13.9.1 measured 99 performance and 100 accessibility on the
+local SDK-enabled home page using a dummy backend origin. Largest contentful
+paint was 2.0 s, total blocking time 10 ms and layout shift 0. All JS chunks
+in dist/assets together measured 174,957 gzip bytes. Five-scheme evaluation
+was 0.527 ms at p95 in the synthetic CI run. Results vary by network and device.
+
+CI runs `node scripts/performance.mjs` after the SDK build. It uses the
+Lighthouse 13 CLI as a test tool and fails below 90 in either category.
+The checks supplement manual keyboard, language and assistive technology review.
+
 ## Offline use and action sheets
 
 Run `npm run build` then `npm run preview`. Open the app online and wait for

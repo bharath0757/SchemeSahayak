@@ -11,7 +11,7 @@ if (bytes >= 200000) throw new Error("JavaScript budget exceeded");
 // Measure the public home screen, without credentials or visitor input.
 const server = await preview({ preview: { host: "127.0.0.1", port: 4182, strictPort: true } });
 try {
-  const run = spawn("npx", ["--yes", "lighthouse@13", "http://127.0.0.1:4182/",
+  const run = spawn("npx", ["--yes", "lighthouse@13.9.1", "http://127.0.0.1:4182/",
     "--quiet", "--chrome-flags=--headless --disable-dev-shm-usage",
     "--only-categories=performance,accessibility", "--output=json",
     "--output-path=./lighthouse.json"], { stdio: "inherit" });
