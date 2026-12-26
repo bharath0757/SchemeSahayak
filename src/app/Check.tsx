@@ -1,4 +1,4 @@
-import { ActionSheet } from "../features/action-sheet/ActionSheet";
+import type { ActionSheet } from "../features/action-sheet/ActionSheet";
 import { useState } from "react";
 import type { Family } from "./catalog";
 import type { Scheme } from "../domain/schema";
@@ -8,19 +8,33 @@ import { relevant } from "../features/questionnaire/questions";
 import { Counts, Results } from "../features/results/Results";
 
 export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[] }) {
-  const [sheet, setSheet] = useState(false);
+  const [Sheet, setSheet] = useState<typeof ActionSheet>();
+  const [printState, setPrintState] = useState<"idle" | "loading" | "failed">("idle");
   const [editing, setEditing] = useState(!initial.name);
   const [answers, setAnswers] = useState(initial.answers);
   const [documents, setDocuments] = useState(initial.documents);
   const { active, visible } = relevant(schemes, answers);
   const results = evaluate(schemes, active, documents);
+
+  async function openSheet() {
+    setPrintState("loading");
+    try {
+      const { ActionSheet } = await import("../features/action-sheet/ActionSheet");
+      setSheet(() => ActionSheet);
+      setPrintState("idle");
+      window.scrollTo(0, 0);
+    } catch {
+      // Keep the answers intact when the offline chunk has not been cached yet.
+      setPrintState("failed");
+    }
+  }
   function switchView() {
     setEditing(!editing);
     document.querySelector("main")?.focus();
     window.scrollTo(0, 0);
   }
-  if (sheet) return <ActionSheet results={results} sample={!!initial.name} back={() => {
-    setSheet(false);
+  if (Sheet) return <Sheet results={results} sample={!!initial.name} back={() => {
+    setSheet(undefined);
     document.querySelector('main')?.focus();
     window.scrollTo(0, 0);
   }} />;
@@ -33,11 +47,15 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
       <aside>
         <h2>{schemes.length} schemes checked</h2>
         <Counts results={results} />
-        <button className="primary" onClick={switchView}>{editing ? "View results" : "Edit answers"}</button>
-        {!editing && <button className="sheet-button" onClick={() => {
-          setSheet(true);
-          window.scrollTo(0, 0);
-        }}>Open action sheet</button>}
+        <button className="primary" disabled={printState === "loading"} onClick={switchView}>
+          {editing ? "View results" : "Edit answers"}
+        </button>
+        {!editing && <>
+          <button className="sheet-button" disabled={printState === "loading"} onClick={openSheet}>
+            {printState === "loading" ? "Loading action sheet…" : "Open action sheet"}
+          </button>
+          {printState === "failed" && <p role="alert">Could not load the sheet. Reconnect and try again.</p>}
+        </>}
       </aside>
       {editing ? <div>
         <Questionnaire answers={active} visible={visible}

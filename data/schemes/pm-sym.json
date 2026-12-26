@@ -48,11 +48,12 @@
       "label": "Mobile phone for enrolment"
     }
   ],
+  "office": "common-service-centre",
   "steps": [
     "Visit a Common Service Centre with the listed items.",
     "Ask the operator to check your contribution and help you enrol by self-certification."
   ],
   "sourceUrl": "https://labour.gov.in/sites/default/files/pmsym.pdf",
   "lastChecked": "2026-12-26",
-  "version": 1
+  "version": 2
 }

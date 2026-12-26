@@ -35,11 +35,12 @@
       "label": "PMJJBY enrolment and consent form"
     }
   ],
+  "office": "bank-or-post-office",
   "steps": [
     "Ask your participating bank or post office for the enrolment form.",
     "Check the premium and cover dates before signing the debit authorisation."
   ],
   "sourceUrl": "https://financialservices.gov.in/pmjjby",
   "lastChecked": "2026-12-26",
-  "version": 1
+  "version": 2
 }

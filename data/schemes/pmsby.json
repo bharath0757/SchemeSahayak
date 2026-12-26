@@ -36,11 +36,12 @@
       "label": "PMSBY enrolment and consent form"
     }
   ],
+  "office": "bank-or-post-office",
   "steps": [
     "Ask your participating bank or post office for the enrolment form.",
     "Check the premium and cover dates before signing the debit authorisation."
   ],
   "sourceUrl": "https://jansuraksha.gov.in/Files/PMSBY/English/FAQ.pdf",
   "lastChecked": "2026-12-26",
-  "version": 1
+  "version": 2
 }

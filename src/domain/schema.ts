@@ -40,6 +40,7 @@ export const schemeSchema = z.strictObject({
   rules: z.array(rule).min(1),
   exclusions: z.array(flag),
   documents: z.array(document).min(1),
+  office: z.enum(["bank-or-post-office", "common-service-centre"]),
   steps: z.array(text).min(1),
   sourceUrl: source.nullable(),
   additionalSources: z.array(source).optional(),

@@ -36,18 +36,18 @@ The form drops questions that cannot affect the remaining checks. It asks about 
 - [Pradhan Mantri Shram Yogi Maan-dhan](https://labour.gov.in/sites/default/files/pmsym.pdf)
 - [National Pension Scheme for Traders and Self Employed Persons](https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1584837&lang=2&reg=48) · [Further guidance 1](https://www.labour.gov.in/static/uploads/2026/06/4b7ec0e8206aa4860576d6f75b432e97.pdf#page=156)
 
-The official sources were checked on 26 December 2026. Each [record](data/schemes) includes its version, source, date, criteria, exclusions, items and next steps. Here, verified means a government source was consulted. It does not mean government endorsement. At age 40 for APY and 70 for PMSBY, confirm the precise cutoff with the provider. Scheme rules can change. The five records and Telugu wording still need owner review. No Andhra Pradesh-specific schemes are included.
+The official sources were checked on 26 December 2026. Each [record](data/schemes) includes its version, source, date, criteria, exclusions, items, an office code and next steps. The action sheet uses the office code to choose a bilingual direction. Here, verified means a government source was consulted. It does not mean government endorsement. At age 40 for APY and 70 for PMSBY, confirm the precise cutoff with the provider. Scheme rules can change. The five records and Telugu wording still need owner review. No Andhra Pradesh-specific schemes are included.
 
 The English questionnaire produces English or Telugu action sheets. Offline use requires a successful first load and available browser storage. Clearing site data can remove offline access. Close older tabs to let a waiting service worker update. The pilot has no application submission service, automatic official-data feed, or measured field impact.
 
 ## Run locally
 
-Use Node.js 24 and npm. For a new checkout, inspect the package scripts and dependencies before installation.
+Use Node.js 24 and npm. The local, CI and Amplify builds use the committed package-lock.json. Inspect package scripts before installation.
 
 ```sh
 git clone https://github.com/bharath0757/SchemeSahayak.git
 cd SchemeSahayak
-npm install
+npm ci
 npm run dev
 ```
 

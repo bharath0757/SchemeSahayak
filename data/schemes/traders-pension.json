@@ -53,13 +53,14 @@
       "aboveTurnover": 4000000
     }
   ],
+  "office": "common-service-centre",
   "steps": [
     "Visit a Common Service Centre with the listed items.",
     "Ask the operator to check your contribution and help you enrol by self-certification."
   ],
   "sourceUrl": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1584837&lang=2&reg=48",
   "lastChecked": "2026-12-26",
-  "version": 1,
+  "version": 2,
   "additionalSources": [
     "https://www.labour.gov.in/static/uploads/2026/06/4b7ec0e8206aa4860576d6f75b432e97.pdf#page=156"
   ]

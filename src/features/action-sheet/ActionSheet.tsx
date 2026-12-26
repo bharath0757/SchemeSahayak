@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { evaluate } from "../../domain/evaluate";
-import { criteria, decisions, items } from "../../i18n/sheet";
+import { criteria, decisions, items, officeDirections } from "../../i18n/sheet";
 import "@fontsource/noto-sans-telugu/telugu-400.css";
 import "./sheet.css";
 
@@ -13,9 +13,6 @@ function Row({ row, te }: { row: Entry; te: boolean }) {
   const unsure = status === "Need more information";
   const list = (state: string) => checklist.filter(c => c.state === state)
     .map(c => items[c.item.id][lang]).join(", ");
-  const office = ["pm-sym", "traders-pension"].includes(scheme.id)
-    ? ["Visit a Common Service Centre.", "సమీపంలోని ఉమ్మడి సేవా కేంద్రానికి వెళ్లండి."]
-    : ["Visit the participating bank or post office.", "పథకంలో పాల్గొనే బ్యాంకు లేదా తపాలా కార్యాలయానికి వెళ్లండి."];
   return <section className="sheet-row">
     <div>
       <h2>{te ? scheme.names.te : scheme.names.en}</h2>
@@ -37,7 +34,7 @@ function Row({ row, te }: { row: Entry; te: boolean }) {
           {list("conditional") && <p>{te ? "వార్షిక టర్నోవర్ ₹40 లక్షలకు మించితే జీఎస్‌టీఐఎన్ తీసుకెళ్లండి." :
             "Bring GSTIN if annual turnover exceeds ₹40 lakh."}</p>}
           {list("ready") && <p><b>{te ? "తీసుకెళ్లండి" : "Bring"}</b> — {list("ready")}</p>}
-          <p>{office[lang]}</p>
+          <p>{officeDirections[scheme.office][lang]}</p>
         </>}
     </div>
   </section>;

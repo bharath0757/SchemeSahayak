@@ -40,13 +40,14 @@
       "label": "APY registration form"
     }
   ],
+  "office": "bank-or-post-office",
   "steps": [
     "Collect and complete the APY form at your bank or post office.",
     "Submit it at that branch or post office."
   ],
   "sourceUrl": "https://pfrda.org.in/en/web/pfrda/schemes/atal-pension-yojana-apy",
   "lastChecked": "2026-12-26",
-  "version": 1,
+  "version": 2,
   "additionalSources": [
     "https://pfrda.org.in/w/faqs/atal-pension-yojana",
     "https://pfrda.org.in/documents/33652/676426/APY%2BFAQs.pdf#page=3"

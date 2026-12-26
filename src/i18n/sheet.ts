@@ -1,6 +1,17 @@
 import type { Rule, Scheme } from "../domain/schema";
 
 type Pair = readonly [string, string];
+export const officeDirections = {
+  "bank-or-post-office": [
+    "Visit the participating bank or post office.",
+    "పథకంలో పాల్గొనే బ్యాంకు లేదా తపాలా కార్యాలయానికి వెళ్లండి.",
+  ],
+  "common-service-centre": [
+    "Visit a Common Service Centre.",
+    "సమీపంలోని ఉమ్మడి సేవా కేంద్రానికి వెళ్లండి.",
+  ],
+} satisfies Record<Scheme["office"], Pair>;
+
 export const criteria = {
   age: ["age", "వయస్సు"],
   indianCitizen: ["citizenship", "పౌరసత్వం"],
