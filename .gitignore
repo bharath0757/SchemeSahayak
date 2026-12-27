@@ -11,3 +11,4 @@ test-results/
 src/generated/
 .playwright-mcp/
 lighthouse.json
+design-review/

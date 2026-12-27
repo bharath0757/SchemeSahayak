@@ -29,6 +29,14 @@ jobs:
             npx playwright install --with-deps chromium
           fi
       - run: npm run e2e
+      - name: Save English and Telugu review screenshots
+        if: github.event_name == 'push' && github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: SchemeSahayak-design-review
+          path: design-review/*.png
+          if-no-files-found: error
+          retention-days: 14
       - name: Verify SDK bundling with dummy settings
         run: npm run build
         env:
