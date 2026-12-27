@@ -1,6 +1,8 @@
+import { offlineBuild } from "./scripts/offline-build";
 import { VitePWA } from "vite-plugin-pwa";
 import { defineConfig } from "vite";
 
+const offline = offlineBuild();
 const endpoint = process.env.AMPLIFY_BACKEND_URL ?? "";
 const key = process.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY ?? "";
 if (Boolean(endpoint) !== Boolean(key)) throw new Error("Incomplete backend configuration");
@@ -10,7 +12,7 @@ export default defineConfig({
     "import.meta.env.PUBLIC_ENDPOINT": JSON.stringify(endpoint),
     "import.meta.env.PUBLIC_KEY": JSON.stringify(key),
   },
-  plugins: [VitePWA({
+  plugins: [offline.plugin, VitePWA({
     injectRegister: "script",
     registerType: "prompt",
     manifest: {
@@ -26,6 +28,7 @@ export default defineConfig({
       // Give hashed assets a revision too. Workbox will use cache: "reload"
       // during install instead of revalidating a stale HTTP cache entry.
       dontCacheBustURLsMatching: /^$/,
+      manifestTransforms: [offline.stamp],
       // Never cache requests to the Data API or pages on other origins.
       // The checker, visit planner and print view run offline. An unavailable auth or
       // Data API chunk must not block installation of the whole service worker.

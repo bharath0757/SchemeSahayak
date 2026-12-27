@@ -1,45 +1,98 @@
-import { useEffect, useState } from "react";
-
-// A worker can remain active even after a browser evicts one of its files.
-async function cached() {
-  const names = await caches.keys();
-  const name = names.find(key => key.startsWith("workbox-precache") && key.endsWith(location.origin + "/"));
-  if (!name) return false;
-  const keys = (await (await caches.open(name)).keys()).map(r => new URL(r.url).pathname);
-  const entry = document.querySelector<HTMLScriptElement>('script[type="module"][src]');
-  return !!entry && keys.includes(new URL(entry.src).pathname) && keys.includes("/index.html") &&
-    ["index-", "ActionSheet-", "VisitPlanner-"].every(prefix =>
-      keys.some(k => k.startsWith("/assets/" + prefix) && k.endsWith(".css"))) &&
-    ["reader-", "Priorities-", "te-", "ActionSheet-", "VisitPlanner-"].every(prefix =>
-      keys.some(k => k.startsWith("/assets/" + prefix) && k.endsWith(".js"))) &&
-    ["noto-sans-latin-", "noto-sans-telugu-"].every(prefix =>
-      keys.some(k => k.startsWith("/assets/" + prefix) && k.endsWith(".woff2")));
-}
+import { useCallback, useEffect, useRef, useState } from "react";
+import { verifyOffline } from "../services/offline";
 
 export function useOfflineFiles() {
   const [ready, setReady] = useState<boolean>();
+  const [waiting,setWaiting] = useState(false);
+  const [attempt,setAttempt] = useState(0);
+  const pending = useRef(false);
+  const retry = useCallback(() => {
+    pending.current = true;
+    setAttempt(n => n+1);
+  },[]);
   useEffect(() => {
-    let current = true;
-    const update = (ok: boolean) => { if (current) setReady(ok); };
-    const timeout = window.setTimeout(() => update(false), 12000);
-    function check() {
-      if (!navigator.serviceWorker || !window.caches) return update(false);
-      void navigator.serviceWorker.ready.then(cached).then(ok => {
-        clearTimeout(timeout);
-        update(ok);
-      }).catch(() => update(false));
+    const worker = navigator.serviceWorker;
+    if (!worker || !window.caches) {
+      setReady(false);
+      return;
     }
-    check();
-    window.addEventListener("offline", check);
-    window.addEventListener("pageshow", check);
-    document.addEventListener("visibilitychange", check);
-    return () => {
-      current = false;
+    let active = true;
+    let current: AbortController | undefined;
+    let timeout: number;
+    let registration: ServiceWorkerRegistration | undefined;
+    let installing: ServiceWorker | null = null;
+    const repair = pending.current;
+    let allowRepair = repair;
+    pending.current = false;
+
+    function check() {
+      if (!active) return;
       clearTimeout(timeout);
-      window.removeEventListener("offline", check);
-      window.removeEventListener("pageshow", check);
-      document.removeEventListener("visibilitychange", check);
+      current?.abort();
+      const request = new AbortController();
+      current = request;
+      setReady(undefined);
+      timeout = window.setTimeout(() => {
+        request.abort();
+        setReady(false);
+      },12000);
+      if (!worker.controller) return;
+      const repairNow = allowRepair;
+      allowRepair = false;
+      void verifyOffline(repairNow,request.signal).catch(() => false).then(ok => {
+        if (!active || request.signal.aborted) return;
+        clearTimeout(timeout);
+        setReady(ok);
+      });
+    }
+    function changed() {
+      if (!active) return;
+      setWaiting(!!registration?.waiting || (installing?.state === "installed" && !!worker.controller));
+      if (installing?.state === "redundant" && !worker.controller) setReady(false);
+    }
+    function updateFound() {
+      installing?.removeEventListener("statechange",changed);
+      installing = registration?.installing ?? null;
+      installing?.addEventListener("statechange",changed);
+      changed();
+    }
+    function observe(reg: ServiceWorkerRegistration | undefined) {
+      if (!active || !reg) return;
+      registration?.removeEventListener("updatefound",updateFound);
+      registration = reg;
+      registration.addEventListener("updatefound",updateFound);
+      updateFound();
+    }
+    function visible() { if (!document.hidden) check(); }
+    check();
+    void worker.getRegistration().then(observe).catch(() => {});
+    void worker.ready.then(observe).catch(() => {});
+    if (repair && navigator.onLine) {
+      void worker.getRegistration().then(async reg => {
+        if (!reg) return worker.register("/sw.js",{scope:"/"});
+        await reg.update();
+        return reg;
+      }).then(observe).catch(() => {
+          if (active && !worker.controller) setReady(false);
+        });
+    }
+    worker.addEventListener("controllerchange",check);
+    window.addEventListener("online",check);
+    window.addEventListener("offline",check);
+    window.addEventListener("pageshow",check);
+    document.addEventListener("visibilitychange",visible);
+    return () => {
+      active = false;
+      clearTimeout(timeout);
+      current?.abort();
+      registration?.removeEventListener("updatefound",updateFound);
+      installing?.removeEventListener("statechange",changed);
+      worker.removeEventListener("controllerchange",check);
+      window.removeEventListener("online",check);
+      window.removeEventListener("offline",check);
+      window.removeEventListener("pageshow",check);
+      document.removeEventListener("visibilitychange",visible);
     };
-  }, []);
-  return ready;
+  },[attempt]);
+  return { ready, waiting, retry };
 }

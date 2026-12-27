@@ -4,7 +4,8 @@ import "@fontsource/noto-sans-telugu/telugu-400.css";
 import { Reports } from "../features/rule-reports/Reports";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { blank, type Family } from "./catalog";
+import { hasCurrentGuide } from "../features/guides/Guide";
+import { examples, blank, type Family } from "./catalog";
 import { SchemeRules } from "./SchemeRules";
 import { Home } from "./Home";
 import { Check } from "./Check";
@@ -18,12 +19,17 @@ function App() {
   const [family, setFamily] = useState<{ input: Family; catalog: Release }>();
   const [checked, setChecked] = useState(false);
   const [catalog, setCatalog] = useState(bundled);
-  const installed = useOfflineFiles();
+  const files = useOfflineFiles();
+  const [cacheRead, setCacheRead] = useState(false);
+  const current = family?.catalog ?? catalog;
+  const complete = examples.success && current.schemes.length > 0 && current.schemes.every(hasCurrentGuide);
+  const installed = cacheRead && complete && files.ready === true;
   useEffect(() => {
     let active = true;
     void readCache().then(async local => {
       if (!active) return;
       setCatalog(local);
+      setCacheRead(true);
       // Let the first interactive screen settle before loading the optional SDK.
       if ("requestIdleCallback" in window) {
         await new Promise<void>(resolve => window.requestIdleCallback(() => resolve(), { timeout: 1000 }));
@@ -82,7 +88,20 @@ function App() {
           </>}
     </main>
     <footer className="wrap">
-      <span className={installed ? "offline-ready" : ""}>{installed === undefined ? t.loadingStatus : installed ? t.readyOffline : t.waitingOffline} · {(family?.catalog ?? catalog) === bundled ? t.bundled : t.updated} · v{(family?.catalog ?? catalog).revision}</span><span>{t.memory}</span>
+      <div className="offline-status">
+        <div role="status" aria-atomic="true">
+          <span className={installed ? "offline-ready" : ""}>
+            {!cacheRead || files.ready === undefined ? t.loadingStatus : !files.ready ? t.waitingOffline :
+              installed ? t.readyOffline : t.offlineMismatch}
+          </span>
+          {" · "}{current === bundled ? t.bundled : t.updated} · v{current.revision}
+          {files.waiting && <p>{t.updateWaiting}</p>}
+        </div>
+        <p>{t.offlineScope}</p>
+        {files.ready === false && !offline &&
+          <button onClick={files.retry}>{t.repairFiles}</button>}
+      </div>
+      <span>{t.memory}</span>
       {(family || rules) && <span>{t.independent}</span>}</footer>
   </>;
 }
