@@ -4,13 +4,29 @@ import AxeBuilder from "@axe-core/playwright";
 test("four paths, sample debits and Back work without sending an observation", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.emulateMedia({ reducedMotion: "reduce" });
+  // Resolve the one public catalog read before entering answers. A failed dummy
+  // endpoint can otherwise retry during the interaction and mask the cause.
+  const simulated = process.env.TEST_PUBLIC_CATALOG === "1" && !process.env.PREVIEW_URL;
+  if (simulated) {
+    await page.route("https://example.invalid/**", route => route.fulfill({
+      json: [], headers: { "access-control-allow-origin": "*" },
+    }));
+  }
+  const startup = simulated ? page.waitForResponse(response =>
+    response.url().startsWith("https://example.invalid/rest/scheme_catalog") &&
+    response.request().method() === "GET") : undefined;
   await page.goto("/", { waitUntil: "networkidle" });
+  const response = await startup;
+  if (response) {
+    expect(response.request().postData()).toBeNull();
+    expect([...new URL(response.url()).searchParams.entries()]).toEqual([["select", "revision,schemes"]]);
+  }
   await expect(page.getByText(/Ready offline/)).toBeVisible({ timeout: 15000 });
   const choices = page.locator(".paths button");
   await expect(choices).toHaveCount(4);
   expect(await choices.evaluateAll(items => items.every(item => item.clientHeight >= 48))).toBe(true);
   const sent: string[] = [];
-  page.on("request", r => sent.push(r.resourceType()));
+  page.on("request", r => sent.push(r.method() + ' ' + r.resourceType() + ' ' + new URL(r.url()).pathname));
   await choices.nth(1).click();
   await expect(page.getByText("Invented example")).toBeVisible();
   await page.getByText("₹100").click();
