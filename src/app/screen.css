@@ -187,7 +187,8 @@ legend{font-weight:650;padding:0;margin-bottom:12px;max-width:100%}
 @media screen and (prefers-reduced-motion:no-preference){
  @keyframes forward{from{opacity:.65;transform:translateX(10px)}}
  @keyframes backward{from{opacity:.65;transform:translateX(-10px)}}
- @keyframes reveal{from{opacity:.65;transform:translateY(-4px)}}
+ /* Preserve text contrast throughout expansion, including nested details. */
+ @keyframes reveal{from{transform:translateY(-4px)}}
  .step{animation:forward 180ms ease-out}
  .step.reverse{animation-name:backward}
  details[open]>:not(summary),.counts strong,.ledger button[aria-pressed=true]::after{animation:reveal 180ms ease-out}
