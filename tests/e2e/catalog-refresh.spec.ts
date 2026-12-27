@@ -11,9 +11,14 @@ test("a catalog update is saved for the next family and survives an outage", asy
   let release!: () => void;
   const gate = new Promise<void>(resolve => { release = resolve; });
   let outage = false;
+  let interrupted = false;
   await page.route("https://example.invalid/**", async route => {
     if (!route.request().url().includes("/rest/scheme_catalog")) return route.abort();
     if (outage) return route.abort();
+    if (interrupted) return route.fulfill({
+      contentType: "application/json", headers: { "access-control-allow-origin": "*" },
+      body: JSON.stringify([{ ...data, revision: data.revision + 1 }]).slice(0, -40),
+    });
     await gate;
     await route.fulfill({ json: [data], headers: { "access-control-allow-origin": "*" } });
   });
@@ -33,6 +38,14 @@ test("a catalog update is saved for the next family and survives an outage", asy
   await expect(page.locator(".rule-origin")).toContainText("Downloaded schemes");
   await expect(page.locator(".rule-origin")).toContainText("Catalog version " + data.revision);
   await expect(page.locator(".rule-record").first()).toContainText("Version " + data.schemes[0]!.version);
+  // A truncated response must leave the complete cached revision intact.
+  interrupted = true;
+  const partial = page.waitForResponse(r => r.url().includes("/rest/scheme_catalog") && r.request().method() === "GET");
+  await page.reload();
+  await partial;
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: "Scheme rules" }).click();
+  await expect(page.locator(".rule-origin")).toContainText("Catalog version " + data.revision);
   outage = true;
   await page.reload();
   await expect(page.locator("footer")).toContainText("Updated schemes");

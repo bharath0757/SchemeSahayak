@@ -3,7 +3,6 @@
 .tools .choices button{padding:9px 16px}
 .sheet{background:white;color:#163f35;border:1px solid var(--line);padding:clamp(16px,4vw,46px);max-width:1080px;margin:auto;border-radius:16px}
 .sheet:focus{outline:none}
-:lang(te){font-family:"Noto Sans Telugu",system-ui,sans-serif}
 .sheet:lang(te) :is(h1,.member-page>h2){font:700 1.8rem/1.45 "Noto Sans Telugu",sans-serif;letter-spacing:normal}
 .sheet-title{color:var(--green)}
 .sheet-title b{color:#854602}
@@ -60,6 +59,12 @@
 @media print{
  .handoff{display:none}
  .sheet-row small{font-size:8.5pt;margin:0}
+ .sheet :is(small,strong,b,.row-number,.sheet-title,.sheet-title b){color:black;line-height:inherit}
+ .sheet-row>div{line-height:1.32}
+ .sheet-row{padding-block:.6mm}
+ .source-codes svg{color:black}
+ .sheet-row .source-codes{align-items:center}
+ .sheet .member-page>:is(h1,h2),.sheet:lang(te) .member-page>:is(h1,h2){margin-block:1.5mm}
  .source-codes{flex-wrap:nowrap;gap:0}
  .source-codes a{padding:0;border:none;display:block}
  .source-codes span{display:none}

@@ -53,7 +53,7 @@ export const en = {
   languageError: "Could not load the language. Reconnect and try again.",
   next: "Next family",
   privacy: "Private on this device",
-  offline: "Offline. Rules may be outdated. Official websites need internet.",
+  offline: "Offline. Using local rules that may be outdated. Official websites need internet.",
   unavailable: "Schemes unavailable",
   reload: "Reload to try again. No results can be shown.",
   readyOffline: "Ready offline",

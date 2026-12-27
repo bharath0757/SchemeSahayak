@@ -26,6 +26,14 @@ test("four paths, sample debits and Back work without sending an observation", a
   await choices.nth(3).click();
   await expect(page.locator(".future")).toContainText("not available yet");
   await back.click();
+  await choices.first().click();
+  const age = page.getByRole("textbox", { name: /How old/ });
+  await age.fill("38");
+  await page.getByText("Next question").click();
+  await back.click();
+  await expect(age).toHaveValue("38");
+  await page.getByText("View results").click();
+  await page.getByText("Next family").click();
   expect(sent).toEqual([]);
 });
 
