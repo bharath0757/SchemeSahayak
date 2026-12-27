@@ -41,7 +41,7 @@
       "effectiveDate": "2022-06-01"
     },
     "bankClaim": {
-      "sourceUrl": "https://www.jansuraksha.gov.in/Files/Publicity/English/Poster.pdf#page=1",
+      "sourceUrl": "https://jansuraksha.gov.in/Files/Publicity/English/Poster.pdf#page=1",
       "lastChecked": "2026-12-27",
       "effectiveDate": null
     },
@@ -51,7 +51,7 @@
       "effectiveDate": null
     },
     "lifeDigital": {
-      "sourceUrl": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1922622&lang=2&reg=48",
+      "sourceUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/may/doc202251154901.pdf#page=2",
       "lastChecked": "2026-12-27",
       "effectiveDate": null
     },
@@ -96,7 +96,7 @@
       "effectiveDate": null
     },
     "seniorStart": {
-      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2110780&lang=2&reg=48",
+      "sourceUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/dec/doc_10734_20261212_09160001.pdf#page=5",
       "lastChecked": "2026-12-27",
       "effectiveDate": "2024-10-29"
     },
@@ -121,7 +121,7 @@
       "effectiveDate": null
     },
     "workerEntry": {
-      "sourceUrl": "https://www.labour.gov.in/static/uploads/2025/07/cdc13db52c1398b561576094a81b7b7d.pdf#page=4",
+      "sourceUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc202534512301.pdf#page=4",
       "lastChecked": "2026-12-27",
       "effectiveDate": null
     },
@@ -167,6 +167,21 @@
     },
     "busHelp": {
       "sourceUrl": "https://apsrtc.ap.gov.in/Grievances.php",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "seniorCard": {
+      "sourceUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/nov/doc20241118436001.pdf#page=2",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "workerCost": {
+      "sourceUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/oct/doc_10326_20261031_09462801.pdf#page=9",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "traderBenefit": {
+      "sourceUrl": "https://static.pib.gov.in/WriteReadData/userfiles/E-BOOK%20-%20ENGLISH__31.5.20%20-%202%20am-1.pdf#page=64",
       "lastChecked": "2026-12-27",
       "effectiveDate": null
     }
@@ -360,9 +375,9 @@
       "schemeVersion": 2,
       "status": "draft",
       "rules": {
-        "age": ["worker", "workerStart"],
-        "unorganisedWorker": ["worker", "workerStart"],
-        "monthlyIncome": ["worker", "workerStart"],
+        "age": ["workerCost", "worker", "workerStart"],
+        "unorganisedWorker": ["workerCost", "worker", "workerStart"],
+        "monthlyIncome": ["workerCost", "worker", "workerStart"],
         "socialInsurance": ["worker", "workerStart"],
         "taxpayer": ["worker", "workerStart"]
       },
@@ -385,11 +400,11 @@
         },
         "cost": {
           "text": "symCost",
-          "sources": ["worker"]
+          "sources": ["workerCost", "worker"]
         },
         "timing": {
           "text": "joinPension",
-          "sources": ["worker"]
+          "sources": ["workerCost", "worker"]
         },
         "status": {
           "text": "statement",
@@ -399,13 +414,13 @@
       "receive": {
         "route": {
           "text": "symReceive",
-          "sources": ["worker", "workerEntry"]
+          "sources": ["workerCost", "worker", "workerEntry"]
         },
         "documents": null,
         "cost": null,
         "timing": {
           "text": "pensionTime",
-          "sources": ["worker"]
+          "sources": ["workerCost", "worker"]
         },
         "status": null
       },
@@ -418,9 +433,9 @@
       "schemeVersion": 2,
       "status": "draft",
       "rules": {
-        "age": ["trader"],
-        "trader": ["trader"],
-        "annualTurnover": ["traderRules"],
+        "age": ["traderBenefit", "trader"],
+        "trader": ["traderBenefit", "trader"],
+        "annualTurnover": ["traderBenefit", "traderRules"],
         "socialInsurance": ["traderRules"],
         "taxpayer": ["traderRules"],
         "hasPmSym": ["traderRules"]
@@ -448,7 +463,7 @@
         },
         "timing": {
           "text": "joinPension",
-          "sources": ["trader"]
+          "sources": ["traderBenefit", "trader"]
         },
         "status": {
           "text": "statement",
@@ -458,13 +473,13 @@
       "receive": {
         "route": {
           "text": "traderReceive",
-          "sources": ["trader", "traderHelp"]
+          "sources": ["traderBenefit", "trader", "traderHelp"]
         },
         "documents": null,
         "cost": null,
         "timing": {
           "text": "pensionTime",
-          "sources": ["trader"]
+          "sources": ["traderBenefit", "trader"]
         },
         "status": null
       },
@@ -481,13 +496,13 @@
         "indianCitizen": ["senior", "seniorStart"]
       },
       "steps": [
-        ["senior"],
-        ["senior"]
+        ["seniorCard", "senior"],
+        ["seniorCard", "senior"]
       ],
       "apply": {
         "online": {
           "text": "healthOnline",
-          "sources": ["senior"]
+          "sources": ["seniorCard", "senior"]
         },
         "offline": {
           "text": "healthOffice",
@@ -495,12 +510,12 @@
         },
         "documents": {
           "text": "healthDocs",
-          "sources": ["senior"]
+          "sources": ["seniorCard", "senior"]
         },
         "cost": null,
         "timing": {
           "text": "healthTiming",
-          "sources": ["senior", "seniorStart"]
+          "sources": ["seniorCard", "senior", "seniorStart"]
         },
         "status": {
           "text": "healthStatus",
@@ -510,7 +525,7 @@
       "receive": {
         "route": {
           "text": "healthRoute",
-          "sources": ["seniorAccess"]
+          "sources": ["seniorStart", "seniorAccess"]
         },
         "documents": {
           "text": "healthCard",
@@ -518,7 +533,7 @@
         },
         "cost": {
           "text": "healthCost",
-          "sources": ["senior", "seniorAccess"]
+          "sources": ["seniorCard", "senior", "seniorAccess"]
         },
         "timing": {
           "text": "healthWait",
