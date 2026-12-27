@@ -90,12 +90,24 @@ for(const width of [360,1366]) {
 }
 
 test("online household edits make no requests and retain answers on Back",async ({page})=>{
+  // Finish the SDK's public catalog read before opening any family.
+  // No requests of any kind are allowed once the interview starts.
+  const configured = process.env.TEST_PUBLIC_CATALOG === "1" && !process.env.PREVIEW_URL;
+  if (configured) await page.route("https://example.invalid/**",route=>{
+    const req = route.request();
+    expect(req.method()).toBe("GET");
+    expect(req.postData()).toBeNull();
+    expect(new URL(req.url()).pathname).toMatch(/\/rest\/scheme_catalog$/);
+    return route.fulfill({json:[],headers:{"access-control-allow-origin":"*"}});
+  });
+  const initialRead = configured ? page.waitForResponse(r=>r.url().startsWith("https://example.invalid/")) : undefined;
   await page.goto("/");
+  await initialRead;
   await expect(page.locator(".offline-ready")).toBeVisible({timeout:15000});
-  await sample(page);
   let count = 0;
-  await page.route("**/*",route=>{count++; return route.abort();});
+  await page.route("**/*",route=>route.abort());
   page.on("request",()=>{count++;});
+  await sample(page);
   await page.locator(".pension-house").click();
   await answer(page,[0]);
   await page.locator(".pension-check .question .text-link").click();
