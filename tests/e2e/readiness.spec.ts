@@ -74,3 +74,25 @@ test("a corrupt exact cache entry cannot pass merely by retaining its URL", asyn
   await page.getByText("Farm worker",{exact:true}).click();
   await expect(page.locator(".result")).toHaveCount(8);
 });
+
+for (const width of [360,1366]) {
+  test("offline instructions at "+width+"px in both languages",async ({page,context})=>{
+    await page.setViewportSize({width,height:width===360 ? 800 : 900});
+    await page.goto("/");
+    await ready(page);
+    await context.setOffline(true);
+    await page.reload();
+    for (const lang of ["en","te"]) {
+      await page.locator(".language select").selectOption(lang);
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await ready(page);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        window.scrollTo(0,document.documentElement.scrollHeight);
+      });
+      await expect(page.locator(".offline-ready")).toBeInViewport();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await page.screenshot({path:"design-review/"+width+"-"+lang+"-offline.png"});
+    }
+  });
+}

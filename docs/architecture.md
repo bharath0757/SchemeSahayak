@@ -11,7 +11,7 @@ flowchart TB
     CACHE[("Device cache")]
     SNAP["Bundled snapshot"]
     RULES["Scheme rules and catalog origin"]
-    SHEET["Family sheet with official URLs as QR codes"]
+    SHEET["Family sheet, checklist QR and source links"]
     VOICE["Local Telugu voice if available"]
   end
   subgraph Cloud["AWS Amplify, free Basic plan"]
@@ -52,7 +52,7 @@ flowchart TD
   V --> Q["Confirm unresolved questions separately"]
   Q --> C
   V -->|Print plan| I
-  V --> H["Open family sheet with source QR codes"]
+  V --> H["Open family plan and checklist QR"]
   F --> H
   E --> H
   H --> T{"Choose an action"}
@@ -112,6 +112,10 @@ flowchart TD
   I --> J["Keep those rules until Next family"]
 ```
 
-The service worker precaches the Telugu dictionary and font, the planner and the action sheet. The QR encoder loads with the action sheet. QR codes hold public URLs only. The device can display them offline. Opening the linked pages requires a connection. The interface loads its dictionary on demand, and switching language leaves the family and rule snapshot in place. The app does not wait for the network to begin a check. A service worker caches the app shell on first load. Cache Storage also holds validated public catalog releases. Neither cache holds a volunteer's answers. Reports require a connection and are never queued.
+The build checks that the app includes the scheme snapshot, guide book and invented families. It records the exact revisions of the scripts, styles and fonts needed offline. The device verifies each cached response before showing **Ready offline**. The samples must be valid and the guides must match the active schemes. Cached rules can be old.
+
+A working version stays active while an update downloads. A failed installation leaves the previous worker available. A complete update waits for the old tabs to close. Finish the family before closing them. If a file is missing or corrupt, reconnect and choose **Repair offline files**. The app requests only affected public files and verifies their contents before saving. A different version cannot fill a gap. If the app itself cannot open, reconnect and reopen the site.
+
+The action sheet has a continuation QR for member numbers, likely scheme IDs, rule versions and pending document codes. Anyone with the code can read them. Separate source codes contain public URLs. Camera frames and QR images are processed locally. The scanner rejects URLs. The Cover Card keeps passbook observations separate. Neither app files nor the public catalog cache contain family answers or passbook entries. Reporting and government portals require internet.
 
 The publishing diagram describes the review process. The build generates a snapshot from JSON. A database release is a separate, manually authored migration. Snapshot v3 bundles eight records. The public catalog table was created empty. A release must have the same IDs, a higher revision and higher versions for changed records. New IDs require code, translation, print and database allowlist changes. The Phase 5 migration extends the rule report constraint without publishing a catalog. CI runs the Phase 4 app against a simulated eight-record update and verifies that it can still reopen its compatible five-record cache offline.

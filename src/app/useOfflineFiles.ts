@@ -77,6 +77,7 @@ export function useOfflineFiles() {
         });
     }
     worker.addEventListener("controllerchange",check);
+    window.addEventListener("vite:preloadError",check);
     window.addEventListener("online",check);
     window.addEventListener("offline",check);
     window.addEventListener("pageshow",check);
@@ -88,6 +89,7 @@ export function useOfflineFiles() {
       registration?.removeEventListener("updatefound",updateFound);
       installing?.removeEventListener("statechange",changed);
       worker.removeEventListener("controllerchange",check);
+      window.removeEventListener("vite:preloadError",check);
       window.removeEventListener("online",check);
       window.removeEventListener("offline",check);
       window.removeEventListener("pageshow",check);
