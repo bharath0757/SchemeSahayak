@@ -13,6 +13,7 @@ import "./screen.css";
 
 function App() {
   const t = useMessages();
+  const [session, reset] = useState(0);
   const [rules, setRules] = useState(false);
   const [family, setFamily] = useState<{ input: Family; catalog: Release }>();
   const [catalog, setCatalog] = useState(bundled);
@@ -35,7 +36,7 @@ function App() {
   const [offline, setOffline] = useState(!navigator.onLine);
   useEffect(() => {
     const connection = () => setOffline(!navigator.onLine);
-    const clear = () => setFamily(undefined);
+    const clear = () => { setFamily(undefined); reset(n => n + 1); };
     window.addEventListener("online", connection);
     window.addEventListener("offline", connection);
     window.addEventListener("pagehide", clear);
@@ -71,7 +72,7 @@ function App() {
         : rules ? <SchemeRules release={catalog} downloaded={catalog !== bundled} back={() => navigate()} />
         : family ? <Check initial={family.input} schemes={family.catalog.schemes} />
         : <>
-            <Home schemes={catalog.schemes} rules={() => {
+            <Home key={session} schemes={catalog.schemes} rules={() => {
               setRules(true);
               window.scrollTo(0, 0);
               document.querySelector("main")?.focus();

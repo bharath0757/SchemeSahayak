@@ -1,0 +1,20 @@
+.book,.book-routes,.book .entry,.book label,.book-facts>div{display:grid;gap:12px;min-width:0}
+.book p{margin:0}
+.book .entry,.example-book,.book-facts{border-block-start:1px solid var(--outline);padding-block:16px}
+.book-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:12px}
+.book select{width:100%;min-width:0;min-height:50px}
+.debit-options{display:flex;gap:7px;flex-wrap:wrap;border:0;padding:0}
+.debit-options button{flex:auto;min-width:64px}
+.debit-options button[aria-pressed=true]{background:var(--green);color:white}
+.finding{border-left:4px solid var(--marigold);padding:12px;background:#fff5dc}
+.finding[data-match=true]{background:var(--mint);border-color:var(--green)}
+.book-facts>div{gap:0;margin-block:10px}
+.book summary{cursor:pointer;min-height:48px}
+@media screen and (prefers-reduced-motion:no-preference){.finding[data-match=true]{animation:reveal 180ms ease-out}}
+@media print{
+ body:has(.book) :is(header,footer,button,.book-facts,.connection,.reports,.example-book){display:none!important}
+ body:has(.book) main>*:not(.future){display:none!important}
+ .book,.book .entry{display:block;color:black}
+ .book .entry{break-inside:avoid}
+ .book .finding{border:1px solid black;background:white}
+}
