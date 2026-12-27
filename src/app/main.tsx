@@ -89,7 +89,7 @@ function App() {
     </main>
     <footer className="wrap">
       <div className="offline-status">
-        <div role="status" aria-atomic="true">
+        <div aria-live="polite" aria-atomic="true">
           <span className={installed ? "offline-ready" : ""}>
             {!cacheRead || files.ready === undefined ? t.loadingStatus : !files.ready ? t.waitingOffline :
               installed ? t.readyOffline : t.offlineMismatch}

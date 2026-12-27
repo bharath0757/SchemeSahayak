@@ -34,6 +34,8 @@ test("a catalog update is saved for the next family and survives an outage", asy
   await expect(page.locator("footer")).toContainText("Bundled schemes");
   await page.getByRole("button", { name: "Next family" }).click();
   await expect(page.locator("footer")).toContainText("Updated schemes");
+  await expect(page.locator("footer")).toContainText("Some guides or examples are unavailable");
+  await expect(page.locator(".offline-ready")).toHaveCount(0);
   await page.getByRole("button", { name: "Scheme rules" }).click();
   await expect(page.locator(".rule-origin")).toContainText("Downloaded schemes");
   await expect(page.locator(".rule-origin")).toContainText("Catalog version " + data.revision);
