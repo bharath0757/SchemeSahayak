@@ -83,7 +83,7 @@ function Entry({ entry, change, today }: {
 function Example({ today }: { today: number }) {
   const t = useMessages();
   const [row, setRow] = useState(1);
-  return <section className="example-book">
+  return <section id="sample-book" tabIndex={-1} className="example-book">
     <span className="example-tag">{t.example}</span>
     <h2>{t.member} 1 · {t.account}</h2>
     <p>{t.selectDebit}</p>
@@ -115,7 +115,14 @@ export function Passbook({ schemes, clear }: { schemes: Scheme[]; clear: () => v
     {card && <h2>{t.bookCard}</h2>}
     <ClaimRoutes schemes={schemes} />
     <p className="caution">{t.bookCaution} {t.guideWarn}</p>
-    {!card && <h2>{t.bookStart}</h2>}
+    {!card && <>
+      <button className="text-link" onClick={() => {
+        const sample = document.getElementById("sample-book");
+        sample?.focus();
+        sample?.scrollIntoView();
+      }}>{t.bookSample}</button>
+      <h2>{t.bookStart}</h2>
+    </>}
     {rows.map((r,i) => <section className="entry" key={i}>
       {card ? <>
         <h3>{t.member} {r.member} · {t.bookAccount} {r.account}</h3>

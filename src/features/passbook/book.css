@@ -18,3 +18,5 @@
  .book .entry{break-inside:avoid}
  .book .finding{border:1px solid black;background:white}
 }
+
+@media print{.book .book-routes{display:block}.book .book-routes p{margin-block:4mm}}

@@ -25,12 +25,14 @@ test("installed app reloads offline and produces a bilingual checklist", async (
   await expect(sheet.locator(".sheet-row")).toHaveCount(8);
   await expect(sheet.getByText("Visit a Common Service Centre.", { exact: true })).toHaveCount(1);
   await expect(sheet.getByText("Visit the participating bank or post office.", { exact: true })).toHaveCount(3);
+  await expect(sheet.locator(".sheet-stop")).toHaveCount(2);
   await combinedPages(page);
   await page.getByRole("button", { name: "తెలుగు" }).click();
   await expect(sheet).toHaveAttribute("lang", "te");
   await expect(sheet).toContainText("సేకరించండి");
-  await expect(sheet.getByText(/ఉమ్మడి సేవా కేంద్రానికి/)).toHaveCount(1);
-  await expect(sheet.getByText(/తపాలా కార్యాలయానికి/)).toHaveCount(3);
+  await expect(sheet.locator(".sheet-stop").getByText(/ఉమ్మడి సేవా కేంద్రానికి/)).toHaveCount(1);
+  await expect(sheet.locator(".member-page").getByText(/ఉమ్మడి సేవా కేంద్రానికి/)).toHaveCount(1);
+  await expect(sheet.locator(".member-page").getByText(/తపాలా కార్యాలయానికి/)).toHaveCount(3);
   expect(await page.evaluate(async () => {
     const fonts = await document.fonts.load('16px "Noto Sans Telugu"', "తెలుగు");
     return fonts.length > 0 && fonts.every(font => font.status === "loaded");

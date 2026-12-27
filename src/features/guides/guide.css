@@ -83,3 +83,5 @@ body:has(.guide-dialog[open]) {overflow: hidden}
   background: white;
   font-size: 16px;
 }
+
+.guide-dialog details[open]>*{animation:none}
