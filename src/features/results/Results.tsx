@@ -1,3 +1,4 @@
+import { Icon } from "../../shared/Icon";
 import { sourceLinks } from "../../shared/sourceLinks";
 import { useMessages, locale, decision, translate } from "../../i18n/language";
 import { AgeNotice } from "../../shared/AgeNotice";
@@ -9,11 +10,15 @@ type Result = ReturnType<typeof evaluate>[number];
 type Update = (id: Scheme["documents"][number]["id"], value: boolean | null) => void;
 const order = ["Likely eligible", "Need more information", "Not eligible"];
 
+function Mark({ index }: { index: number }) {
+  return <Icon name={index === 0 ? "check" : index === 1 ? "warn" : "fail"} />;
+}
+
 export function Counts({ results, live = true }: { results: Result[]; live?: boolean }) {
   const t = useMessages();
   return <div className="counts" role={live ? "status" : undefined} aria-atomic={live || undefined}>
     {order.map((status, i) => <div key={status} className={"tone" + i}>
-      <strong>{results.filter(r => r.status === status).length}</strong> {decision(t, status)}
+      <Mark index={i} /><strong key={results.filter(r => r.status === status).length}>{results.filter(r => r.status === status).length}</strong> {decision(t, status)}
     </div>)}
   </div>;
 }
@@ -41,18 +46,21 @@ function Card({ result, update }: { result: Result; update: Update }) {
   const unknown = result.checklist.some(c => c.state === "unknown" || c.state === "conditional");
   const sources = sourceLinks(scheme, t);
   return <article className="panel result">
-    <span className={"badge tone" + order.indexOf(status)}>{decision(t, status)}</span>
+    <span className={"badge tone" + order.indexOf(status)}><Mark index={order.indexOf(status)} />{decision(t, status)}</span>
     <h2>{scheme.names[locale(t)]}</h2>
     {warning && <p role="alert">{t.demo}</p>}
     <AgeNotice notice={result.ageWindow} />
-    {otherReasons.length > 0 && <ul>{otherReasons.map(r => <li key={r.field}>
-      {r.outcome === "unknown" ? t.checkAnswer + " — " + t.questions[r.field] : translate(t, r.reason!)}
-    </li>)}</ul>}
     {!failed && result.checklist.length > 0 && <p className="readiness" role="status">{missing.length
       ? t.missing + " — " + missing.map(d => translate(t, d.label)).join(", ")
       : unknown ? t.unconfirmed : t.allReady}</p>}
     <details>
       <summary>{failed ? t.decisionSources : t.nextSteps}</summary>
+      {otherReasons.length > 0 && <>
+        <h3>{t.why}</h3>
+        <ul>{otherReasons.map(r => <li key={r.field}>
+          {r.outcome === "unknown" ? t.checkAnswer + " — " + t.questions[r.field] : translate(t, r.reason!)}
+        </li>)}</ul>
+      </>}
       {!failed && result.checklist.length > 0 && <Checklist result={result} update={update} />}
       <h3>{t.step}</h3>
       {failed ? <p>{t.review}</p>

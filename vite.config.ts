@@ -17,7 +17,7 @@ export default defineConfig({
       name: "SchemeSahayak",
       short_name: "SchemeSahayak",
       theme_color: "#07594b",
-      background_color: "#fafaf6",
+      background_color: "#FAFBF8",
       display: "standalone",
       start_url: "/",
       icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],

@@ -1,3 +1,4 @@
+import { useOfflineFiles } from "./useOfflineFiles";
 import { LanguageProvider, LanguageSwitch, useMessages } from "../i18n/language";
 import "@fontsource/noto-sans-telugu/telugu-400.css";
 import { Reports } from "../features/rule-reports/Reports";
@@ -15,7 +16,7 @@ function App() {
   const [rules, setRules] = useState(false);
   const [family, setFamily] = useState<{ input: Family; catalog: Release }>();
   const [catalog, setCatalog] = useState(bundled);
-  const [installed, setInstalled] = useState(false);
+  const installed = useOfflineFiles();
   useEffect(() => {
     let active = true;
     void readCache().then(async local => {
@@ -29,9 +30,6 @@ function App() {
       const latest = await refresh(local);
       if (active) setCatalog(latest);
     });
-    if ("serviceWorker" in navigator) {
-      void navigator.serviceWorker.ready.then(() => { if (active) setInstalled(true); });
-    }
     return () => { active = false; };
   }, []);
   const [offline, setOffline] = useState(!navigator.onLine);
@@ -64,10 +62,10 @@ function App() {
         {t.brand}
       </div>
       <LanguageSwitch />
-      {family ? <button onClick={() => navigate()}>{t.next}</button> : <span className="private">{t.privacy}</span>}
+      {family ? <button onClick={() => navigate()}>{t.next}</button> : null}
     </div></header>
     <main className="wrap" tabIndex={-1}>
-      {offline && <p role="status">{t.offline}</p>}
+      {offline && <p className="connection" role="status">{t.offline}</p>}
       {!catalog.schemes.length
         ? <div role="alert"><h1>{t.unavailable}</h1><p>{t.reload}</p></div>
         : rules ? <SchemeRules release={catalog} downloaded={catalog !== bundled} back={() => navigate()} />
@@ -77,13 +75,13 @@ function App() {
               setRules(true);
               window.scrollTo(0, 0);
               document.querySelector("main")?.focus();
-            }} size={catalog.schemes.length} start={sample => navigate(sample ?? blank)} />
+            }} start={sample => navigate(sample ?? blank)} />
             <Reports schemes={catalog.schemes} offline={offline} />
           </>}
     </main>
     <footer className="wrap">
-      <span>{installed ? t.readyOffline : t.waitingOffline} · {(family?.catalog ?? catalog) === bundled ? t.bundled : t.updated} · v{(family?.catalog ?? catalog).revision}</span><span>{t.memory}</span>
-      <span>{t.independent}</span></footer>
+      <span className={installed ? "offline-ready" : ""}>{installed === undefined ? t.loadingStatus : installed ? t.readyOffline : t.waitingOffline} · {(family?.catalog ?? catalog) === bundled ? t.bundled : t.updated} · v{(family?.catalog ?? catalog).revision}</span><span>{t.memory}</span>
+      {(family || rules) && <span>{t.independent}</span>}</footer>
   </>;
 }
 

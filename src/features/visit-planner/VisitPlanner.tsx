@@ -41,16 +41,12 @@ function PackingList({ person, update }: { person: Stop["people"][number]; updat
   </div>;
 }
 
-function Office({ stop, update }: { stop: Stop; update: Update }) {
+function Office({ stop, update, number }: { number: number; stop: Stop; update: Update }) {
   const t = useMessages();
   const name = typeof stop.office === "string" ? (stop.office === "bank-or-post-office" ? t.bank : t.centre) : stop.office[locale(t)];
   return <section className="panel visit" aria-label={name}>
     <h2>
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-        strokeWidth="1.8" aria-hidden="true">
-        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
-        <circle cx="12" cy="10" r="2.8" />
-      </svg>
+      <span className="number">{number}</span>
       {name}
     </h2>
     <div className="visit-columns">
@@ -129,7 +125,7 @@ export function VisitPlanner({ checks, sample, back, edit, update, sheet }: {
       {t.noVisits} {unresolved ? t.reviewBelow :
         t.emptyPlan}
     </p>}
-    {stops.map(stop => <Office key={JSON.stringify(stop.office)} stop={stop} update={update} />)}
+    {stops.map((stop, index) => <Office number={index + 1} key={JSON.stringify(stop.office)} stop={stop} update={update} />)}
     {!!unresolved && <Confirmations entries={confirmations} edit={edit} />}
     <p className="plan-note">{t.planNote}</p>
   </div>;

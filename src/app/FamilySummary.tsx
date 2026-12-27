@@ -18,7 +18,7 @@ export function FamilySummary({ checks, show, remove }: {
   const [pending, setPending] = useState<number>();
   const all = checks.flatMap(check => check.results);
   return <>
-    <h1>{t.summary}</h1>
+    <h1>{t.familyResults}</h1>
     <p>{t.summaryHint}</p>
     <div className="family-totals">
       <h2>{(checks.length === 1 ? t.totalOne : t.totalMany).replace("{n}", String(all.length)).replace("{count}", String(checks.length))}</h2>
@@ -46,7 +46,7 @@ export function FamilySummary({ checks, show, remove }: {
               }}>{t.confirmRemove}</button>
             </div>
           </> : <div className="actions">
-            <button className="primary" onClick={() => show(check.number, "results")}>{t.results}</button>
+            <button className="outline" onClick={() => show(check.number, "results")}>{t.results}</button>
             <button onClick={() => show(check.number, "edit")}>{t.edit}</button>
           </div>}
         </section>;

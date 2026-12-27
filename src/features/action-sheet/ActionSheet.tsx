@@ -11,7 +11,7 @@ import "./sheet.css";
 
 type Entry = ReturnType<typeof evaluate>[number];
 
-function Row({ row, t }: { row: Entry; t: Messages }) {
+function Row({ row, t, index }: { index: number; row: Entry; t: Messages }) {
   const { status, scheme, checklist, ageWindow } = row;
   const reasons = row.reasons.filter(r => r.outcome !== "confirm");
   const lang = locale(t);
@@ -21,7 +21,7 @@ function Row({ row, t }: { row: Entry; t: Messages }) {
     .map(c => t.items[c.item.id]).join(", ");
   return <section className="sheet-row">
     <div>
-      <h2>{scheme.names[lang]}</h2>
+      <h2><span className="row-number">{index + 1}. </span>{scheme.names[lang]}</h2>
       <strong>{decision(t, status)}</strong>
       <small>{t.lastChecked} {scheme.lastChecked ?? "—"}</small>
     </div>
@@ -70,7 +70,7 @@ function MemberPage({ check, sample, t, first }: {
       {relation && " · " + t.relations[relation]}</Title>
     {locale(t) === "te" && <p>{t.draft}</p>}
     <p>{t.sheetNote}</p>
-    {results.map(row => <Row key={row.scheme.id} row={row} t={t} />)}
+    {results.map((row, index) => <Row index={index} key={row.scheme.id} row={row} t={t} />)}
     <p>{t.dates} {t.sourceCodes}</p>
   </div>;
 }
@@ -94,6 +94,7 @@ export function ActionSheet({ checks, sample, returnTo, back }: {
     }
   }
   return <>
+    <p className="eyebrow">{ui.previewSheet}</p>
     <div className="tools">
       <button ref={backButton} onClick={back}>{returnTo === "visit planner" ? ui.backPlanner :
         returnTo === "family summary" ? ui.backSummary : ui.backResults}</button>

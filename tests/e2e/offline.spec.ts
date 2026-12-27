@@ -37,7 +37,7 @@ test("installed app reloads offline and produces a bilingual checklist", async (
   await expect(page.getByText(/Missing — Savings/)).toBeVisible();
   await page.getByRole("button", { name: "Next family" }).click();
   await expect(sheet).toHaveCount(0);
-  await page.getByText("Start a new check").click();
+  await page.getByText("Find eligible schemes").click();
   await expect(page.getByRole("textbox", { name: /How old/ })).toHaveValue("");
   await page.getByText("View results").click();
   await page.getByText("Open action sheet").click();

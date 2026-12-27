@@ -20,7 +20,7 @@ async function pages(page: Page, count: number) {
 test("family changes keep answers separate, enforce the limit and clear everyone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto("/");
-  await button(page, "Start a new check").click();
+  await button(page, "Find eligible schemes").click();
   const sent: string[] = [];
   page.on("request", req => {
     if (["fetch","xhr","beacon"].includes(req.resourceType())) sent.push(req.method());
@@ -60,7 +60,7 @@ test("family changes keep answers separate, enforce the limit and clear everyone
   await expect(page.locator(".member-page")).toHaveCount(8);
   await pages(page, 8);
   await button(page, "Next family").click();
-  await button(page, "Start a new check").click();
+  await button(page, "Find eligible schemes").click();
   await expect(age(page)).toHaveValue("");
   await expect(page.getByLabel("Relation (optional)")).toHaveValue("");
   await button(page, "Family summary").click();

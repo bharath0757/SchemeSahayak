@@ -1,3 +1,4 @@
+import { advanceTo } from "./questions";
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -42,19 +43,20 @@ test("offline reminders follow the member through results, planner and both prin
   const pdf = await page.pdf({ preferCSSPageSize: true });
   expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
   await click(page, "Next family");
-  await click(page, "Start a new check");
+  await click(page, "Find eligible schemes");
   await click(page, "Family summary");
   await expect(page.locator(".age-notice")).toHaveCount(0);
 });
 
 test("an unanswered condition can be confirmed, and a failing answer removes the alert", async ({ page }) => {
   await page.goto("/");
-  await click(page, "Start a new check");
+  await click(page, "Find eligible schemes");
   await age(page).fill("70");
   await click(page, "View results");
   await expect(page.locator(".age-notice")).toHaveCount(1);
   await expect(page.getByText(/cover end date/)).toHaveCount(1);
   await click(page, "Edit answers");
+  await advanceTo(page, /participating bank/);
   await page.getByRole("group", { name: /participating bank/ }).getByText("No", { exact: true }).click();
   await click(page, "Family summary");
   await expect(page.locator(".age-notice")).toHaveCount(0);

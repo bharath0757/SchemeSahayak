@@ -1,3 +1,4 @@
+import { advanceTo } from "./questions";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -28,11 +29,12 @@ test("samples, live changes, documents and reset on a small phone", async ({ pag
   await accessible(page);
   await page.getByRole("textbox", { name: /How old/ }).fill("72");
   await expect(page.getByRole("status")).toContainText("7 Not eligible");
-  await expect(page.getByRole("group")).toHaveCount(4);
+  await expect(page.locator(".question fieldset")).toHaveCount(1);
+  await expect(page.getByText("Step 1 of 4")).toBeVisible();
   await page.getByText("View results").click();
   await expect(page.locator(".badge", { hasText: "Not eligible" })).toHaveCount(7);
   await page.getByRole("button", { name: "Next family" }).click();
-  await page.getByText("Start a new check").click();
+  await page.getByText("Find eligible schemes").click();
   await expect(page.getByRole("textbox", { name: /How old/ })).toHaveValue("");
   await expect(page.locator("[aria-pressed=true]")).toHaveCount(0);
   await expect(page.getByRole("status")).toContainText("8 Need more information");
@@ -57,7 +59,7 @@ test("farm worker and retired examples are independent", async ({ page }) => {
 test("new applicant can answer by keyboard and review missing information", async ({ page }) => {
   await page.goto("/");
   // Navigation can finish before React commits the first interactive frame.
-  const start = page.getByRole("button", { name: "Start a new check" });
+  const start = page.getByRole("button", { name: "Find eligible schemes" });
   await expect(start).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("combobox", { name: "Language" })).toBeFocused();
@@ -68,10 +70,12 @@ test("new applicant can answer by keyboard and review missing information", asyn
   await age.fill("131");
   await expect(page.getByRole("alert")).toBeVisible();
   await age.fill("45");
+  await advanceTo(page, /participating bank/);
   await page.getByRole("group", { name: /participating bank/ }).getByText("No", { exact: true }).click();
   await expect(page.getByRole("status")).toContainText("6 Not eligible");
   await page.getByRole("group", { name: /participating bank/ }).getByText("Not sure").click();
   await page.getByText("View results").click();
   await expect(page.locator(".badge", { hasText: "Need more information" })).toHaveCount(4);
+  await page.locator(".result").filter({ hasText: "Need more information" }).first().locator("summary").click();
   await expect(page.getByText(/Check this answer/).first()).toBeVisible();
 });

@@ -1,3 +1,4 @@
+import { advanceTo } from "./questions";
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -57,6 +58,7 @@ test("only likely matches create visits, and confirming an answer updates the pl
   await expect(bus).not.toContainText("Member 2");
   await accessible(page);
   await confirm.getByText("Edit answers").click();
+  await advanceTo(page, /group covered by Stree/);
   await page.getByRole("group", { name: /group covered by Stree Shakti/ }).getByRole("button", { name: "Yes", exact: true }).click();
   await button(page, "View results").click();
   await button(page, "Visit planner").click();

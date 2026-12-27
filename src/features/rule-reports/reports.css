@@ -1,6 +1,6 @@
 .report-entry,.dialog-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
 .report-entry{margin-top:30px;padding:20px 0;border-top:1px solid var(--line)}
-.report-entry p,.reports p{font-size:.95rem}
+.report-entry p,.reports p{font-size:16px}
 .reports{color:inherit;width:min(92vw,520px);max-height:90dvh;border:none;border-radius:20px;padding:clamp(18px,4vw,30px)}
 .reports::backdrop{background:#092e29aa}
 .reports h2{font-size:1.32rem;letter-spacing:-.03em}

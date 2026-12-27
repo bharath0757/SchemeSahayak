@@ -1,0 +1,50 @@
+import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test("four paths, sample debits and Back work without sending an observation", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(page.getByText(/Ready offline/)).toBeVisible({ timeout: 15000 });
+  const choices = page.locator(".paths button");
+  await expect(choices).toHaveCount(4);
+  expect(await choices.evaluateAll(items => items.every(item => item.clientHeight >= 48))).toBe(true);
+  const sent: string[] = [];
+  page.on("request", r => sent.push(r.resourceType()));
+  await choices.nth(1).click();
+  await expect(page.getByText("Invented example")).toBeVisible();
+  await page.getByText("₹100").click();
+  await expect(page.locator(".ledger [aria-pressed=true]")).toHaveText(/₹100/);
+  await expect(page.locator(".caution")).toContainText("cannot confirm");
+  expect((await new AxeBuilder({ page }).analyze()).violations.map(v => v.id)).toEqual([]);
+  const back = page.getByRole("button", { name: "← Back", exact: true });
+  await back.click();
+  await expect(choices.nth(1)).toBeFocused();
+  await choices.nth(2).click();
+  await expect(page.locator(".future")).toContainText("Claim guides");
+  await back.click();
+  await choices.nth(3).click();
+  await expect(page.locator(".future")).toContainText("not available yet");
+  await back.click();
+  expect(sent).toEqual([]);
+});
+
+test("an evicted translation prevents a false offline-ready message", async ({ page, context }) => {
+  await page.goto("/");
+  await expect(page.getByText(/Ready offline/)).toBeVisible({ timeout: 15000 });
+  await context.setOffline(true);
+  // Each Playwright test has an isolated profile and its own worker cache.
+  expect(await page.evaluate(async () => {
+    for (const name of await caches.keys()) {
+      if (!name.startsWith("workbox-precache")) continue;
+      const cache = await caches.open(name);
+      const file = (await cache.keys()).find(r => new URL(r.url).pathname.startsWith("/assets/te-") && r.url.endsWith(".js"));
+      if (file) return cache.delete(file);
+    }
+    return false;
+  })).toBe(true);
+  await page.reload();
+  await expect(page.locator("footer")).toContainText("Offline files incomplete");
+  await page.getByText("Find eligible schemes").click();
+  await expect(page.getByRole("textbox", { name: /How old/ })).toBeVisible();
+});

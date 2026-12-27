@@ -30,7 +30,7 @@ function PlannerButton({ open }: { open: (component: typeof VisitPlanner) => voi
     }
   }
   return <>
-    <button className="plan-button" disabled={state === "loading"} onClick={load}>
+    <button className="primary plan-button" disabled={state === "loading"} onClick={load}>
       {state === "loading" ? t.planLoading : t.planner}
     </button>
     {state === "failed" && <p role="alert">{t.planError}</p>}
@@ -104,37 +104,16 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
     setPlanner(() => component);
     focusTop();
   }} />;
-  return <>
-    <div className="family-bar">
-      <div className="eyebrow">{initial.name ? t.sample + " · " + translate(t, initial.name) : t.newFamily}
-        {" · "}{t.limit.replace("{n}", String(members.length)).replace("{max}", String(memberLimit))}</div>
-      <div className="actions">
-        {!summary && <button onClick={() => show(selected, "summary")}>{t.summary}</button>}
-        {members.length < memberLimit
-          ? <button className="add" onClick={add}><span aria-hidden="true">＋ </span>{t.add}</button>
-          : <span>{t.full}</span>}
-        {summary && <>{planner}{print}</>}
-      </div>
-    </div>
-    {summary ? <FamilySummary checks={checks} show={show} remove={number => {
-      const next = removeMember(members, number);
-      setMembers(next);
-      show(next[0]!.number, "summary");
-    }} /> : <>
+  const addControl = members.length < memberLimit
+    ? <button className="add" onClick={add}><span aria-hidden="true">＋ </span>{t.add}</button>
+    : <span>{t.full}</span>;
+  return <div className={editing ? "editing" : "decisions"}>
+    <div className="eyebrow">{initial.name ? t.sample + " · " + translate(t, initial.name) : t.newFamily}
+      {" · "}{t.limit.replace("{n}", String(members.length)).replace("{max}", String(memberLimit))}</div>
+    {editing ? <>
       <h1>{memberLabel(person, t)}</h1>
-      <p>{editing ? t.skip :
-        t.enrol}</p>
-      <div className="workspace">
-        <aside>
-          <h2>{schemes.length} {t.checked}</h2>
-          <Counts results={results} />
-          <button className="primary" onClick={() => show(selected, editing ? "results" : "edit")}>
-            {editing ? t.results : t.edit}
-          </button>
-          {!editing && <>{planner}{print}</>}
-        </aside>
-        {editing ? <div key={selected}>
-          <label className="relation">{t.relation}
+      <Questionnaire key={selected} answers={active} visible={visible}
+        relation={<label className="relation">{t.relation}
             <select autoComplete="off" value={person.relation ?? ""} onChange={e => {
               const value = e.target.value;
               update({ relation: value ? relationSchema.parse(value) : undefined });
@@ -142,17 +121,39 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
               <option value="">{t.unspecified}</option>
               {relationSchema.options.map(item => <option key={item} value={item}>{t.relations[item]}</option>)}
             </select>
-          </label>
-          <Questionnaire answers={active} visible={visible}
-            change={(field, value) => {
-              const next = { ...active, [field]: value };
-              if (field === "taxpayer") delete next.everTaxpayer;
-              update({ answers: relevant(schemes, next).active });
-            }} />
-          <button className="primary bottom" onClick={() => show(selected, "results")}>{t.all}</button>
-        </div> : <Results key={selected} results={results}
-          update={(id, v) => update({ documents: { ...person.documents, [id]: v } })} />}
+          </label>}
+        back={() => show(selected, "summary")} finish={() => show(selected, "results")}
+        change={(field, value) => {
+          const next = { ...active, [field]: value };
+          if (field === "taxpayer") delete next.everTaxpayer;
+          update({ answers: relevant(schemes, next).active });
+        }} />
+      <div className="actions family-bar">
+        <button onClick={() => show(selected, "summary")}>{t.summary}</button>
+        {addControl}
       </div>
+      <div className="sr-only"><Counts results={results} /></div>
+    </> : <>
+      {summary ? <FamilySummary checks={checks} show={show} remove={number => {
+        const next = removeMember(members, number);
+        setMembers(next);
+        show(next[0]!.number, "summary");
+      }} /> : <>
+        <div className="line">
+          <h1>{memberLabel(person, t)}</h1>
+          <button className="text-link" onClick={() => show(selected, "edit")}>{t.edit}</button>
+        </div>
+        <p>{t.enrol}</p>
+        <Counts results={results} />
+        <div className="actions family-bar">
+          <button onClick={() => show(selected, "summary")}>{t.summary}</button>
+          {addControl}
+        </div>
+        <Results key={selected} results={results}
+          update={(id, v) => update({ documents: { ...person.documents, [id]: v } })} />
+      </>}
+      {summary && <div className="actions family-bar">{addControl}</div>}
+      <div className="decision-tools">{planner}{print}</div>
     </>}
-  </>;
+  </div>;
 }

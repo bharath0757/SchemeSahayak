@@ -12,7 +12,7 @@ test("volunteer dialog is optional, keyboard accessible and never blocks screeni
   expect((await new AxeBuilder({ page }).analyze()).violations.map(v => v.id)).toEqual([]);
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
-  await page.getByText("Start a new check").click();
+  await page.getByText("Find eligible schemes").click();
   await expect(trigger).toHaveCount(0);
   await expect(page.getByRole("textbox", { name: /How old/ })).toBeVisible();
 });
