@@ -1,3 +1,5 @@
+import { Priorities, officeName } from "./Priorities";
+import { GuideButton } from "../guides/Guide";
 import { useMessages, locale, translate } from "../../i18n/language";
 import { AgeNotice } from "../../shared/AgeNotice";
 import { useState, type ReactNode } from "react";
@@ -43,7 +45,7 @@ function PackingList({ person, update }: { person: Stop["people"][number]; updat
 
 function Office({ stop, update, number }: { number: number; stop: Stop; update: Update }) {
   const t = useMessages();
-  const name = typeof stop.office === "string" ? (stop.office === "bank-or-post-office" ? t.bank : t.centre) : stop.office[locale(t)];
+  const name = officeName(stop.office, t);
   return <section className="panel visit" aria-label={name}>
     <h2>
       <span className="number">{number}</span>
@@ -121,6 +123,13 @@ export function VisitPlanner({ checks, sample, back, edit, update, sheet }: {
       <span><strong>{missing}</strong> {missing === 1 ? t.missingOne : t.missingMany}</span>
       <span><strong>{unresolved}</strong> {t.toConfirm}</span>
     </div>
+    <section className="urgent">
+      <h2>{t.rankUrgent}</h2>
+      <p>{t.rankAdvice}</p>
+      {checks[0]?.results.filter(r => ["pmjjby","pmsby"].includes(r.scheme.id)).map(({scheme}) =>
+        <GuideButton key={scheme.id} scheme={scheme} direct />)}
+    </section>
+    <Priorities checks={checks} t={t} />
     {!stops.length && <p className="panel empty-plan">
       {t.noVisits} {unresolved ? t.reviewBelow :
         t.emptyPlan}

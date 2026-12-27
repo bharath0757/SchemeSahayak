@@ -58,6 +58,7 @@ export function evaluate(catalog: unknown, input: unknown, documents: unknown = 
   if (answers.everTaxpayer === false) answers.taxpayer = false;
   const ready = readinessSchema.parse(documents);
   return schemes.map(scheme => {
+    const max = scheme.rules.find(r => r.field === "age")?.max;
     const decision = assess(scheme, answers);
     const checklist = scheme.documents.map(item => {
       if (item.aboveTurnover !== undefined) {
@@ -69,6 +70,7 @@ export function evaluate(catalog: unknown, input: unknown, documents: unknown = 
     }).filter(entry => entry.state !== "unneeded");
     return {
       scheme, ...decision, checklist,
+      entryDistance: max == null || answers.age == null ? null : { gap: max - answers.age, limit: max },
       ageWindow: decision.status === "Not eligible" ? null : entryWindow(scheme, answers.age),
       missing: checklist.filter(entry => entry.state === "missing").map(entry => entry.item),
       warning: scheme.status === "demo" ? "Demo data: may be outdated, do not rely on it" : null,

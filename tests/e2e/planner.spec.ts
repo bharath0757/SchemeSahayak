@@ -28,10 +28,16 @@ test("the planner loads for the first time offline and keeps forms and offices s
   await expect(centre(page)).toContainText("Savings or Jan Dhan account passbook");
   await expect(centre(page)).not.toContainText("GSTIN");
   await expect(page.locator(".plan-stats")).toContainText("1 Missing item");
+  const ranking = page.locator(".priorities");
+  await expect(ranking).toContainText("Savings or Jan Dhan account passbook");
+  await page.locator(".urgent .guide-button").first().click();
+  await expect(page.getByRole("dialog")).toContainText("30 days of death");
+  await page.keyboard.press("Escape");
   await centre(page).getByText("Update checklist").click();
   const passbook = centre(page).getByRole("group", { name: /passbook/ });
   await passbook.getByRole("button", { name: "Ready" }).click();
   await expect(page.locator(".plan-stats")).toContainText("0 Missing items");
+  await expect(ranking).not.toContainText("Savings or Jan Dhan account passbook");
   await accessible(page);
   await button(page, "Open action sheet").click();
   await expect(page.locator(".sheet")).not.toContainText("Missing —");

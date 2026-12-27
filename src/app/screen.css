@@ -207,3 +207,17 @@ legend{font-weight:650;padding:0;margin-bottom:12px;max-width:100%}
 .rule-record h2{font:700 1rem/1.5 "Noto Sans",sans-serif;letter-spacing:normal}
 .rule-record ul{margin:6px 0 18px;padding-left:22px}
 .rule-links{font-size:16px;border-top:1px solid var(--line);padding:16px 0}
+
+.urgent,.priorities{margin:24px 0;padding:18px;background:white;border:1px solid var(--line);border-radius:12px}
+.urgent{border-left:5px solid var(--marigold);display:grid;gap:10px}
+.priorities ol{padding-inline-start:24px;margin:0}
+.priorities li{padding-block:12px;border-bottom:1px solid var(--line)}
+.priorities li::marker{color:var(--green);font-weight:bold}
+.priorities li:last-child{border:0;padding-bottom:0}
+.priorities li p{margin:4px 0}
+@media print{
+ .urgent,.priorities{margin:3mm 0;padding:0;border:0}
+ .priorities li,.urgent{break-inside:avoid}
+ .priorities li::marker{color:black}
+ .priorities li{padding:1mm}
+}
