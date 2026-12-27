@@ -10,6 +10,8 @@ Solo entry by G Bharath for AWS Amplify Your Ideas · **#social-good**
 
 The [preview](https://preview-ljj4--schemesahayak.amplify.app) screens up to eight people independently across seven Central schemes and one Andhra Pradesh scheme. Production remains on the earlier release until approval. Anyone can try it without an account. It is an independent screening aid. Only the responsible provider can confirm eligibility.
 
+**Draft for review on main** · Choose **Retired couple** and open **NTR Bharosa · Old Age Pension** for a separate Andhra Pradesh household check. [Review the sources, decisions and draft Telugu](docs/evidence/ntr-bharosa.md). The office must confirm disputed cases.
+
 ## Try it in one minute
 
 1. Select **Shopkeeper**. Switch to తెలుగు or back to English at any time. Find the trader pension card and read why the applicant likely qualifies.
@@ -149,6 +151,7 @@ flowchart TB
     SVC["Services (src/services)"]
     CACHE[("Device cache")]
     SNAP["Bundled snapshot"]
+    AP["Bundled AP pension draft and cited guide"]
     RULES["Scheme rules and catalog origin"]
     SHEET["Family sheet, checklist QR and source links"]
     VOICE["Local Telugu voice if available"]
@@ -163,6 +166,7 @@ flowchart TB
   UI -->|answers, in memory only| ENG
   ENG -->|results| UI
   SVC -->|validated rules| UI
+  AP -->|optional household check| ENG
   UI -->|public data| RULES
   UI -->|member results| SHEET
   SHEET -->|on request| VOICE
@@ -174,6 +178,8 @@ flowchart TB
   SVC -->|volunteer sign-in| AUTH
   API <--> DB
 ```
+
+The optional NTR Bharosa draft reuses age and stores a single household questionnaire with separate applicant answers and document checklists in memory. Removing a member clears their individual record. Next family clears the household. The planner and printed sheet show the draft separately. The QR code, system share text, rankings, rule reports and catalog API exclude it.
 
 ## Volunteer workflow
 

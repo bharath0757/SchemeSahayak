@@ -69,3 +69,10 @@ test("the family gets one shared assessment, personal answers and independent pa
   state.household.tax=true;
   expect(assessPensions(draft,members,state).every(r=>r.failed)).toBe(true);
 });
+
+test("a contradictory member tax answer prevents a false positive for the household",()=>{
+  const worker = {...member(26,2),answers:{age:26,taxpayer:true}};
+  const [applicant] = assessPensions(draft,[member(70),worker],clear());
+  expect(applicant?.status).toBe("Need more information");
+  expect(applicant?.review).toEqual(["tax"]);
+});

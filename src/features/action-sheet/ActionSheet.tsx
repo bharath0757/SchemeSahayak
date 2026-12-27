@@ -81,7 +81,7 @@ function MemberPage({ check, sample, t }: {
   </div>;
 }
 
-function FamilyPlan({checks,t,sample}: {checks: MemberCheck[]; t: Messages; sample: boolean}) {
+function FamilyPlan({checks,t,sample,hasDraft}: {hasDraft:boolean; checks: MemberCheck[]; t: Messages; sample: boolean}) {
   const code = encodeSheet(checks);
   const {stops} = planVisits(checks);
   return <div className="family-plan">
@@ -104,7 +104,7 @@ function FamilyPlan({checks,t,sample}: {checks: MemberCheck[]; t: Messages; samp
     </p>)}
     <Priorities checks={checks} t={t} />
     <h2>{t.planner}</h2>
-    {!stops.length && <p>{t.noVisits}</p>}
+    {!stops.length && !hasDraft && <p>{t.noVisits}</p>}
     {stops.map(({office,applications},i) => <div key={i} className="sheet-stop">
       <h3>{i+1}. {officeName(office,t)}</h3>
       {applications.map(({scheme,people}) => <div key={scheme.id}>
@@ -150,7 +150,7 @@ export function ActionSheet({ pensionRows, checks, sample, returnTo, back }: {
     {state === "failed" && <p role="alert">{ui.languageError}</p>}
     <Handoff key={locale(t)} checks={checks} t={t} sample={sample} />
     <article className="sheet" lang={te ? "te" : "en"}>
-      <FamilyPlan checks={checks} sample={sample} t={t} />
+      <FamilyPlan hasDraft={pensionRows.length>0} checks={checks} sample={sample} t={t} />
       <PensionPlan rows={pensionRows} t={t}/>
       {checks.map(check => <MemberPage key={check.number} check={check}
         sample={sample} t={t} />)}

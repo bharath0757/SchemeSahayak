@@ -75,6 +75,7 @@ export const en = {
     exception: "Ages 50–59 need confirmation. G.O. 174 lists a Scheduled Tribe exception at 50. Ask the secretariat privately whether it applies.",
     disputed: "Ages 60–64 need confirmation. The state portal and G.O. 174 say 60, but Anakapalli district lists 65. Ask your district before deciding.",
     unknownAge: "Use Edit answers to check completed age. Ask the office to confirm the recorded age.",
+    taxConflict: "A member’s tax answer and the household answer disagree. Review both before deciding.",
     ageOk: "Age meets both published cutoffs. Check the age on official records.",
     competing: "More than one applicant passed these checks. Ask which family pension rule or exception applies before proceeding.",
     landNote: "Land limits differ. The portal uses 2.5 wet and 5 dry or combined acres, with an exception. G.O. 174 uses under 3 wet or under 10 dry or combined acres. Have the office check the records.",

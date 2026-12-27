@@ -56,17 +56,17 @@ function Reason({row}: {row:PensionRow}) {
   return <>
     {row.ageReason && <><p>{d[row.ageReason]}</p><PensionSources ids={pension.age.sources} /></>}
     {row.competing && <><p>{d.competing}</p><PensionSources ids={["exceptions"]}/></>}
-    {row.passed && !row.competing && <p>{d.met}</p>}
+    {row.passed && !row.competing && <><p>{d.ageOk} {d.met}</p><PensionSources ids={pension.age.sources} /></>}
     {issues.length > 0 && <details open={row.failed || row.review.length>0}>
       <summary>{row.failed ? t.notMet : t.verify} · {issues.length}</summary>
       {issues.map(field => <div key={field}>
-        <p>{d[field]} <b>{row.unknown.includes(field) ? t.unsure :
-          pension.rules[field].expected ? t.no : t.yes}</b></p>
+        {field==="tax" && row.review.includes(field) ? <p>{d.taxConflict}</p> : <p>{d[field]} <b>{row.unknown.includes(field) ? t.unsure :
+          pension.rules[field].expected ? t.no : t.yes}</b></p>}
         {field==="land" && <p>{d.landNote}</p>}
         <PensionSources ids={pension.rules[field].sources}/>
       </div>)}
     </details>}
-    {row.review.some(field=>field!=="land") && <p>{d.ruleNote}</p>}
+    {row.review.some(field=>field!=="land" && field!=="tax") && <p>{d.ruleNote}</p>}
     <p><strong>{t.step} · </strong>{row.passed && !row.competing ? d.office : d.confirm}</p>
   </>;
 }

@@ -44,6 +44,9 @@ export function forgetApplicant(state: PensionState, number: number): PensionSta
 }
 
 export function assessPensions(draft: PensionDraft, members: Member[], state: PensionState) {
+  // A previous individual tax answer can contradict the shared answer.
+  // Ask for a correction without naming the family member or picking a winner.
+  const taxConflict = state.household.tax === false && members.some(m=>m.answers.taxpayer === true);
   const rows = members.map(({number,answers}) => {
     const age = answers.age;
     const ageReason: "unknownAge" | "young" | "exception" | "disputed" | null = age == null ? "unknownAge" : age < draft.age.exception ? "young" :
@@ -55,7 +58,8 @@ export function assessPensions(draft: PensionDraft, members: Member[], state: Pe
     // Do not collect extra answers when age alone requires an office decision.
     if (!ageReason) for (const field of fields.options) {
       const rule = draft.rules[field];
-      if (values[field] == null) unknown.push(field);
+      if (field === "tax" && taxConflict) review.push(field);
+      else if (values[field] == null) unknown.push(field);
       else if (values[field] !== rule.expected) {
         if (rule.ifMismatch === "fail") failures.push(field);
         else review.push(field);

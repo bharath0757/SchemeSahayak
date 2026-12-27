@@ -40,8 +40,10 @@ test("household, applicant and checklist stay on device and clear with the famil
   expect(requests).toBe(0);
   await page.locator(".decision-tools .plan-button").click();
   await expect(page.locator(".pension-plan")).toContainText(en.pension.office);
+  await expect(page.getByText(en.noVisits,{exact:false})).toHaveCount(0);
   await page.locator(".sheet-button").first().click();
   await expect(page.locator(".sheet .pension-plan")).toContainText(en.pension.ageProof);
+  await expect(page.locator(".sheet")).not.toContainText(en.noVisits);
   await page.getByRole("button",{name:"Next family"}).first().click();
   await sample(page);
   await page.locator(".pension-docs > summary").click();
@@ -57,7 +59,12 @@ for(const width of [360,1366]) {
     await context.setOffline(true);
     await page.reload();
     await page.getByText(en.claim,{exact:false}).first().click();
-    await page.locator(".pension-guide > summary").press("Enter");
+    // Home moves focus to main on the next frame after a route change.
+    await expect(page.locator("main")).toBeFocused();
+    const summary = page.locator(".pension-guide > summary");
+    await summary.focus();
+    await expect(summary).toBeFocused();
+    await page.keyboard.press("Enter");
     const guide = page.locator(".pension-guide");
     for (const phrase of ["21 days","₹4,000","0866 2410017"]) await expect(guide).toContainText(phrase);
     await guide.locator(".pension-sources > summary").first().click();
@@ -81,3 +88,20 @@ for(const width of [360,1366]) {
     }
   });
 }
+
+test("online household edits make no requests and retain answers on Back",async ({page})=>{
+  await page.goto("/");
+  await expect(page.locator(".offline-ready")).toBeVisible({timeout:15000});
+  await sample(page);
+  let count = 0;
+  await page.route("**/*",route=>{count++; return route.abort();});
+  page.on("request",()=>{count++;});
+  await page.locator(".pension-house").click();
+  await answer(page,[0]);
+  await page.locator(".pension-check .question .text-link").click();
+  await expect(page.locator(".question .choices button").first()).toHaveAttribute("aria-pressed","true");
+  await answer(page,[0,0,1,1,1,1,0,0,1,1]);
+  await expect(page.locator(".pension-person")).toContainText(en.pension.landNote);
+  await expect(page.locator(".pension-outcome")).toHaveText(en.need);
+  expect(count).toBe(0);
+});

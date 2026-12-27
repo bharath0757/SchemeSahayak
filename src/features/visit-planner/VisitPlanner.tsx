@@ -121,6 +121,7 @@ export function VisitPlanner({ pensionRows, checks, sample, back, edit, update, 
       {" "}{checks.length === 1 ? t.oneMember : t.manyMembers}</div>
     <h1>{t.planner}</h1>
     <p>{t.visitHint}</p>
+    {pensionRows.length>0 && <p>{t.pension.separate}</p>}
     <div className="plan-stats" role="status" aria-atomic="true">
       <span><strong>{stops.length}</strong> {stops.length === 1 ? t.officeType : t.officeTypes}</span>
       <span><strong>{missing}</strong> {missing === 1 ? t.missingOne : t.missingMany}</span>
@@ -133,7 +134,7 @@ export function VisitPlanner({ pensionRows, checks, sample, back, edit, update, 
         <GuideButton key={scheme.id} scheme={scheme} direct />)}
     </section>
     <Priorities checks={checks} t={t} />
-    {!stops.length && <p className="panel empty-plan">
+    {!stops.length && !pensionRows.length && <p className="panel empty-plan">
       {t.noVisits} {unresolved ? t.reviewBelow :
         t.emptyPlan}
     </p>}
