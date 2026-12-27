@@ -33,7 +33,7 @@ test("four paths, sample debits and Back work without sending an observation", a
   await back.click();
   await expect(age).toHaveValue("38");
   await page.getByText("View results").click();
-  await page.getByText("Next family").click();
+  await page.getByRole("button", { name: "Next family", exact: true }).click();
   expect(sent).toEqual([]);
 });
 
