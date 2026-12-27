@@ -23,6 +23,9 @@ export default defineConfig({
       icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
     },
     workbox: {
+      // Give hashed assets a revision too. Workbox will use cache: "reload"
+      // during install instead of revalidating a stale HTTP cache entry.
+      dontCacheBustURLsMatching: /^$/,
       // Never cache requests to the Data API or pages on other origins.
       // The checker, visit planner and print view run offline. An unavailable auth or
       // Data API chunk must not block installation of the whole service worker.

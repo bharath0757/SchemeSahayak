@@ -62,7 +62,12 @@ test("an evicted translation prevents a false offline-ready message", async ({ p
     for (const name of await caches.keys()) {
       if (!name.startsWith("workbox-precache")) continue;
       const cache = await caches.open(name);
-      const file = (await cache.keys()).find(r => new URL(r.url).pathname.startsWith("/assets/te-") && r.url.endsWith(".js"));
+      const files = await cache.keys();
+      const entry = files.find(r => /^\/assets\/index-.*\.js$/.test(new URL(r.url).pathname));
+      if (!entry || !new URL(entry.url).searchParams.has("__WB_REVISION__")) {
+        throw new Error("The main script needs a revision for a fresh install request");
+      }
+      const file = files.find(r => /^\/assets\/te-.*\.js$/.test(new URL(r.url).pathname));
       if (file) return cache.delete(file);
     }
     return false;

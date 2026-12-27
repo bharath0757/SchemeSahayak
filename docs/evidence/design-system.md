@@ -2,9 +2,45 @@
 
 The first four screens use the village volunteer's existing scheme checker. The passbook contains invented entries only. Tapping a row highlights a debit without inferring insurance. Claim help points to the scheme sources. Scanning and claim guides are pending. All new Telugu copy is draft.
 
+## Preview gallery
+
+These images are from [the Amplify preview](https://preview-ljj4--schemesahayak.amplify.app) in fresh, signed-out browser contexts. Select an image to view it at native size. The first row in each pair shows English on the left and draft Telugu on the right.
+
+### Home
+
+| English · 360 px | Draft Telugu · 360 px |
+| --- | --- |
+| ![home in English](../screenshots/360-en-home.jpg) | ![home in draft Telugu](../screenshots/360-te-home.jpg) |
+
+[English desktop · 1366 px](../screenshots/1366-en-home.jpg) · [Draft Telugu desktop · 1366 px](../screenshots/1366-te-home.jpg)
+
+### Question
+
+| English · 360 px | Draft Telugu · 360 px |
+| --- | --- |
+| ![question in English](../screenshots/360-en-question.jpg) | ![question in draft Telugu](../screenshots/360-te-question.jpg) |
+
+[English desktop · 1366 px](../screenshots/1366-en-question.jpg) · [Draft Telugu desktop · 1366 px](../screenshots/1366-te-question.jpg)
+
+### Results · Farm worker
+
+| English · 360 px | Draft Telugu · 360 px |
+| --- | --- |
+| ![results in English](../screenshots/360-en-results.jpg) | ![results in draft Telugu](../screenshots/360-te-results.jpg) |
+
+[English desktop · 1366 px](../screenshots/1366-en-results.jpg) · [Draft Telugu desktop · 1366 px](../screenshots/1366-te-results.jpg)
+
+### Passbook Detective · invented example
+
+| English · 360 px | Draft Telugu · 360 px |
+| --- | --- |
+| ![passbook in English](../screenshots/360-en-passbook.jpg) | ![passbook in draft Telugu](../screenshots/360-te-passbook.jpg) |
+
+[English desktop · 1366 px](../screenshots/1366-en-passbook.jpg) · [Draft Telugu desktop · 1366 px](../screenshots/1366-te-passbook.jpg)
+
 ## Review the screens
 
-Use the screenshots attached to the branch CI run, or run `npm run build` followed by `npm run e2e -- screens.spec.ts` after installing dependencies and Playwright Chromium. The test records Home, the second question, the Shopkeeper example results and the invented passbook at 360 × 900 and 1366 × 960. It checks horizontal fit and button height. The pictures show the production build on the test server. They contain no real family data.
+Use the screenshots attached to the branch CI run, or run `npm run build` followed by `npm run e2e -- screens.spec.ts` after installing dependencies and Playwright Chromium. The test records Home, the second question, the Farm worker example results and the invented passbook at 360 × 900 and 1366 × 960. It checks horizontal fit and button height. These automated PNGs show the production build on the test server. They contain no real family data.
 
 - On Home, switch to Telugu before choosing a path. The label should say the translation is a draft.
 - Start a check, answer a question and go back. An applicable answer stays selected. Changing the Andhra Pradesh answer to “Not sure” removes the related passenger question.
@@ -23,4 +59,8 @@ Use the screenshots attached to the branch CI run, or run `npm run build` follow
 
 ## Amplify
 
-Reviewed the installed AWS Agent Toolkit Amplify v3 deployment instructions, [AWS CLI deploy reference](https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/deploy.html) and existing Gen 3 build settings. The workspace's `aws amplifygen3 app list` request could not reach AWS STS. Preview requires a source upload from a connected terminal on the existing Basic app. No plan change, new integration or SQL migration is part of this branch. These measurements are from CI and do not certify a hosted deployment.
+Reviewed the installed AWS Agent Toolkit Amplify v3 deployment instructions, [AWS CLI deploy reference](https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/deploy.html) and existing Gen 3 build settings. The workspace's `aws amplifygen3 app list` request could not reach AWS STS. The owner uploaded preview `yji61t985k` from a connected terminal. Amplify reported HTTP 200 with four migrations skipped and none applied. No plan change, new integration or SQL migration is part of this branch. 
+
+In a signed-out 360 px preview browser the initial catalog GET had only the select parameter and no request body. Selecting a sample debit, entering an invented age, moving back, viewing eight results and clearing the session triggered zero observed page requests. The new age field was empty.
+
+Two fresh browser contexts stalled during offline installation after caching 12 files. With the HTTP cache bypassed, the worker installed and served a disconnected reload. The Telugu three-generation example then showed three members, five visits, 24 sheet rows and three printed pages, with no local or session storage keys. This motivated a follow-up change to Workbox revision handling. The screenshots above show the hosted UI before that cache-only adjustment.
