@@ -29,6 +29,10 @@ function Sources({ ids }: { ids: string[] }) {
   </details>;
 }
 
+export function hasCurrentGuide(scheme: Scheme) {
+  return matchesGuide(scheme, book?.records[scheme.id]);
+}
+
 function GuideContent({ scheme, receive }: { scheme: Scheme; receive: boolean }) {
   const t = useMessages();
   const g = book?.records[scheme.id];
@@ -48,12 +52,20 @@ function GuideContent({ scheme, receive }: { scheme: Scheme; receive: boolean })
     [t.guideTrack, section.status],
     [t.guideHelp, g.help],
   );
+  const form = receive && g.receive.route.sources.find(id => id === "lifeClaim" || id === "accidentClaim");
   const absent = rows.filter(([, step]) => !step);
   return <>
     <dl className="guide-list">
       {rows.map(([label, step]) => step && <div key={label}>
         <dt>{label}</dt>
-        <dd>{t.guidance[step.text]}<Sources ids={step.sources} /></dd>
+        <dd>
+          {t.guidance[step.text]}
+          {form && step === g.receive.route && <a className="claim-form"
+            href={book!.sources[form]!.sourceUrl} target="_blank" rel="noopener noreferrer">
+            {t.guideForm} ↗
+          </a>}
+          <Sources ids={step.sources} />
+        </dd>
       </div>)}
     </dl>
     {absent.length > 0 && <div className="guide-unavailable">

@@ -1,4 +1,4 @@
-import { GuideButton } from "../guides/Guide";
+import { GuideButton, hasCurrentGuide } from "../guides/Guide";
 import { Icon } from "../../shared/Icon";
 import { sourceLinks } from "../../shared/sourceLinks";
 import { useMessages, locale, decision, translate } from "../../i18n/language";
@@ -74,7 +74,7 @@ function Card({ result, update }: { result: Result; update: Update }) {
             <ol>{scheme.steps.map(step => <li key={step}>{translate(t, step)}</li>)}</ol>
           </>}
       {insurance && <p>{t.guideExisting}</p>}
-      {scheme.id === "traders-pension" && !failed && <p className="caution">{t.guideReview}</p>}
+      {scheme.id === "traders-pension" && !failed && hasCurrentGuide(scheme) && <p className="caution">{t.guideReview}</p>}
       <GuideButton scheme={scheme} preferBenefit={insurance && failed} />
       <div className="sources">
         {sources.map(({ url, label }) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">

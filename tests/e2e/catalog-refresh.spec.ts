@@ -38,6 +38,14 @@ test("a catalog update is saved for the next family and survives an outage", asy
   await expect(page.locator(".rule-origin")).toContainText("Downloaded schemes");
   await expect(page.locator(".rule-origin")).toContainText("Catalog version " + data.revision);
   await expect(page.locator(".rule-record").first()).toContainText("Version " + data.schemes[0]!.version);
+  const record = page.locator(".rule-record").first();
+  await record.locator("summary").click();
+  await record.locator(".guide-button").click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("This guide does not match");
+  await expect(dialog.locator(".guide-list")).toHaveCount(0);
+  await expect(dialog.getByRole("link")).toHaveAttribute("href", data.schemes[0]!.sourceUrl!);
+  await page.keyboard.press("Escape");
   // A truncated response must leave the complete cached revision intact.
   interrupted = true;
   const partial = page.waitForResponse(r => r.url().includes("/rest/scheme_catalog") && r.request().method() === "GET");

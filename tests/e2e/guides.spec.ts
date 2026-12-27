@@ -36,18 +36,31 @@ for (const lang of ["en", "te"] as const) {
       if (i < 2) {
         await expect(dialog).toContainText(t.guidance[i ? "accidentTime" : "deathTime"]!);
         await expect(dialog).not.toContainText(t.guidance[i ? "accidentPremium" : "lifePremium"]!);
+        const form = dialog.locator(".claim-form");
+        await expect(form).toHaveAttribute("href", i ? /PMSBY.*ClaimForm/ : /PMJJBY.*ClaimForm/);
+        await expect(form).toHaveAttribute("rel", "noopener noreferrer");
         const refs = dialog.locator(".guide-sources").first();
         await refs.locator("summary").click();
         await expect(refs.locator("a").last()).toHaveAttribute("href", i ? /PMSBY.*ClaimForm/ : /PMJJBY.*ClaimForm/);
         await expect(refs).toContainText("2022-06-01");
         await expect(refs).toContainText("2026-12-27");
         await check(page);
+        await refs.locator("summary").click();
+        await dialog.evaluate(el => { el.scrollTop = 0; });
         await page.screenshot({ path: `design-review/360-${lang}-claim-${i}.png` });
       }
       await dialog.getByRole("button", { name: t.guideApply, exact: true }).click();
+      await expect(dialog.locator(".claim-form")).toHaveCount(0);
       await expect(dialog).toContainText(t.guideOffline);
       await expect(dialog).not.toContainText(t.translationPending);
       if (i < 2) await expect(dialog).toContainText(t.guidance[i ? "accidentPremium" : "lifePremium"]!);
+      if (i === 0) {
+        await page.setViewportSize({ width: 1366, height: 960 });
+        await dialog.evaluate(el => { el.scrollTop = 0; });
+        await check(page);
+        await page.screenshot({ path: `design-review/1366-${lang}-apply.png` });
+        await page.setViewportSize({ width: 360, height: 800 });
+      }
       await page.keyboard.press("Escape");
       await expect(buttons.nth(i)).toBeFocused();
     }

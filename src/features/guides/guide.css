@@ -71,3 +71,15 @@ body:has(.guide-dialog[open]) {overflow: hidden}
   body:has(.guide-dialog[open]) #root {display: none}
   .guide-dialog * {color: black; background: white}
 }
+
+.claim-form {
+  display: flex;
+  width: fit-content;
+  min-height: 48px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--green);
+  border-radius: 10px;
+  background: white;
+  font-size: 16px;
+}

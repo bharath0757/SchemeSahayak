@@ -35,6 +35,7 @@ export const en = {
   demoDebit: "Example only. A debit cannot confirm insurance cover.",
   selectDebit: "Select a sample debit",
   months: "May 2026|June 2026|July 2026",
+  guideForm: "Official claim form · PDF",
   guideOpen: "How to apply or receive a benefit",
   guideClaims: "Claim guides",
   guideOther: "Receive another benefit",
