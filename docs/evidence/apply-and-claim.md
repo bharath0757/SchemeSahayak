@@ -2,6 +2,22 @@
 
 All eight guides and the new Telugu wording are drafts. This page lists the text used in the preview, including unavailable details. The [source records](../../data/guides.json) map every entry condition, exclusion and existing next step to its references. They also bind guides to scheme versions. The public database and scheme eligibility rules are unchanged.
 
+## Preview gallery
+
+[Signed-out preview](https://preview-ljj4--schemesahayak.amplify.app) · deployment `3j403ihwxo` · 27 December 2026. The volunteer supplied the successful deploy log. All four existing migrations were skipped.
+
+| View | English · 360 px | Draft Telugu · 360 px | English · 1366 px | Draft Telugu · 1366 px |
+|---|---|---|---|---|
+| Guide directory | [English 360](../screenshots/guide-360-en-directory.jpg) | [Telugu 360](../screenshots/guide-360-te-directory.jpg) | [English 1366](../screenshots/guide-1366-en-directory.jpg) | [Telugu 1366](../screenshots/guide-1366-te-directory.jpg) |
+| PMJJBY claim | [English 360](../screenshots/guide-360-en-claim.jpg) | [Telugu 360](../screenshots/guide-360-te-claim.jpg) | [English 1366](../screenshots/guide-1366-en-claim.jpg) | [Telugu 1366](../screenshots/guide-1366-te-claim.jpg) |
+| PMJJBY application | [English 360](../screenshots/guide-360-en-apply.jpg) | [Telugu 360](../screenshots/guide-360-te-apply.jpg) | [English 1366](../screenshots/guide-1366-en-apply.jpg) | [Telugu 1366](../screenshots/guide-1366-te-apply.jpg) |
+
+A fresh signed-out browser loaded the preview at 360 px with HTTP 200. Claim help offered eight guides without a questionnaire. The two insurance guides linked to separate official claim forms. After startup, the browser recorded no requests while navigating those guides, entering a sample age, opening a result guide and clearing the family. The next check had a blank age field. On an offline reload served by the service worker, the tester switched to Telugu and opened both modes of all eight guides without horizontal overflow. Local and session storage were empty. These checks do not cover personal claim submission or telephone service.
+
+[CI on the application commit](https://github.com/bharath0757/SchemeSahayak/actions/runs/52089467569) passed lint, type checking, validation, build and 86 unit tests with 100% domain coverage. The browser runs passed 31 tests with two configuration-specific skips and 23 tests with the backend configured. The eight-scheme check took 1.369 ms at the 95th percentile. Initial JavaScript was 159,815 bytes gzipped. Mobile Lighthouse scored 99 for performance and 100 for accessibility in CI.
+
+Some government pages blocked direct requests or timed out. The senior health FAQ link opened the portal during the checks. Review the linked publications before approving wording or relying on any link in the field. External documents require internet.
+
 ## Decisions for review
 
 - PMJJBY and PMSBY have different forms and different starting events for the recommended filing window. The separate PMJJBY waiting-period rule concerns cover. A late claim should be discussed with the provider.
