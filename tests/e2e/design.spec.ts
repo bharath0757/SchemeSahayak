@@ -64,7 +64,7 @@ test("four paths, sample debits and Back work without sending an observation", a
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await back.click();
   await choices.nth(3).click();
-  await expect(page.locator(".future")).toContainText("not available yet");
+  await expect(page.locator(".future")).toContainText("Choose QR image");
   await back.click();
   await choices.first().click();
   const age = page.getByRole("textbox", { name: /How old/ });

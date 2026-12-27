@@ -10,7 +10,7 @@ async function cached() {
   return !!entry && keys.includes(new URL(entry.src).pathname) && keys.includes("/index.html") &&
     ["index-", "ActionSheet-", "VisitPlanner-"].every(prefix =>
       keys.some(k => k.startsWith("/assets/" + prefix) && k.endsWith(".css"))) &&
-    ["te-", "ActionSheet-", "VisitPlanner-"].every(prefix =>
+    ["reader-", "te-", "ActionSheet-", "VisitPlanner-"].every(prefix =>
       keys.some(k => k.startsWith("/assets/" + prefix) && k.endsWith(".js"))) &&
     ["noto-sans-latin-", "noto-sans-telugu-"].every(prefix =>
       keys.some(k => k.startsWith("/assets/" + prefix) && k.endsWith(".woff2")));

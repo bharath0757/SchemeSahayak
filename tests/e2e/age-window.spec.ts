@@ -41,7 +41,12 @@ test("offline reminders follow the member through results, planner and both prin
   await expect(page.locator(".sheet")).toContainText("40వ పుట్టినరోజు");
   await page.evaluate(() => document.fonts.ready);
   const pdf = await page.pdf({ preferCSSPageSize: true });
-  expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+  const pages = pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length ?? 0;
+  // Family plan and QR precede the per-member detail pages.
+  expect(pages).toBeGreaterThanOrEqual(1 + 1);
+  expect(pages).toBeLessThanOrEqual(1 + 3);
+  await expect(page.locator(".member-page")).toHaveCount(1);
+  await expect(page.locator(".continue-code svg")).toHaveCount(1);
   await click(page, "Next family");
   await click(page, "Find eligible schemes");
   await click(page, "Family summary");

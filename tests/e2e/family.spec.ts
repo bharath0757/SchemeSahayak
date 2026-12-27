@@ -14,7 +14,12 @@ async function checkLayout(page: Page) {
 async function pages(page: Page, count: number) {
   await page.evaluate(() => document.fonts.ready);
   const pdf = await page.pdf({ preferCSSPageSize: true });
-  expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)).toHaveLength(count);
+  const pages = pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length ?? 0;
+  // Family plan and QR precede the per-member detail pages.
+  expect(pages).toBeGreaterThanOrEqual(count + 1);
+  expect(pages).toBeLessThanOrEqual(count + 3);
+  await expect(page.locator(".member-page")).toHaveCount(count);
+  await expect(page.locator(".continue-code svg")).toHaveCount(1);
 }
 
 test("family changes keep answers separate, enforce the limit and clear everyone", async ({ page }) => {

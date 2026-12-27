@@ -34,13 +34,15 @@ export async function readCache() {
   }
 }
 
-export async function refresh(current: Release) {
+export async function refresh(current: Release, checked?: () => void) {
   if (!navigator.onLine || !configured) return current;
   try {
     const client = await openClient();
     const { data, error } = await client.from("scheme_catalog").select("revision,schemes");
     if (error || !Array.isArray(data) || data.length !== 1) return current;
     const next = accept(current, data[0]);
+    if (next !== current || (data[0]?.revision === current.revision &&
+      JSON.stringify(release.safeParse(data[0]).data?.schemes) === JSON.stringify(current.schemes))) checked?.();
     if (next !== current) {
       try {
         const cache = await caches.open("scheme-public-v1");

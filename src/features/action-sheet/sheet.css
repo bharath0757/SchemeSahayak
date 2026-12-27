@@ -79,3 +79,22 @@
  .row-number{color:var(--green)}
  .sheet-button{margin-top:0}
 }
+
+.continue-code{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding-block:14px}
+.continue-code svg{max-width:100%;height:auto;display:block;margin:auto}
+.continue-code>div{flex:1 1 190px}
+.family-plan{margin-bottom:32px}
+.family-plan :is(h2,h3){margin-block:14px 8px}
+.sheet-stop ol{padding-inline-start:24px}
+@media print{
+ .family-plan{color:black;margin:0;font-size:10pt;line-height:1.4}
+ .family-plan h1{font-size:17pt;margin:0}
+ .family-plan h2{font-size:14pt}
+ .family-plan h3{font-size:11pt}
+ .family-plan :is(h1,h2,h3){break-after:avoid;color:black;margin-block:2mm}
+ .sheet-stop>div,.continue-code{break-inside:avoid}
+ .sheet-stop ol{margin:0 0 2mm}
+ .continue-code svg{width:54mm;height:54mm}
+ .continue-code{padding:0}
+ .family-plan+.member-page{break-before:page}
+}

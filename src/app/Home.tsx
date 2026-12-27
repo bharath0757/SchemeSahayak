@@ -1,3 +1,4 @@
+import { ContinueVisit } from "../features/continue/ContinueVisit";
 import { Passbook } from "../features/passbook/Passbook";
 import { ClaimDirectory } from "../features/guides/Guide";
 import type { Scheme } from "../domain/schema";
@@ -6,7 +7,7 @@ import { useMessages, translate } from "../i18n/language";
 import { Icon } from "../shared/Icon";
 import { examples, type Family } from "./catalog";
 
-export function Home({ start, rules, schemes }: { schemes: Scheme[]; rules: () => void; start: (family?: Family) => void }) {
+export function Home({ start, rules, schemes, checked }: { checked: boolean; schemes: Scheme[]; rules: () => void; start: (family?: Family) => void }) {
   const t = useMessages();
   const [path, setPath] = useState(0);
   const choices = [
@@ -23,12 +24,7 @@ export function Home({ start, rules, schemes }: { schemes: Scheme[]; rules: () =
   if (path) return <div className="future">
     <button className="text-link" onClick={() => go(0)}>{t.back}</button>
     <h1>{path === 1 ? t.detective : choices[path]![0]}</h1>
-    {path === 1 ? <Passbook schemes={schemes} clear={() => go(0)} /> : path === 2 ? <ClaimDirectory schemes={schemes} /> : <>
-      <p>{t.scanLater}</p>
-      <button className="primary" onClick={() => go(0)}>
-        {t.goHome}
-      </button>
-    </>}
+    {path === 1 ? <Passbook schemes={schemes} clear={() => go(0)} /> : path === 2 ? <ClaimDirectory schemes={schemes} /> : <ContinueVisit schemes={schemes} checked={checked} clear={() => go(0)} start={() => start()} />}
   </div>;
 
   return <>
@@ -42,7 +38,7 @@ export function Home({ start, rules, schemes }: { schemes: Scheme[]; rules: () =
             go(i);
           }}>
             <Icon name={icon} />
-            <span>{title}{hint && <small>{hint}{i === 3 && " · " + t.soon}</small>}</span>
+            <span>{title}{hint && <small>{hint}</small>}</span>
             <Icon name="right" />
           </button>)}
       </div>

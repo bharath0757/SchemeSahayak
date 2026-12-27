@@ -16,6 +16,7 @@ function App() {
   const [session, reset] = useState(0);
   const [rules, setRules] = useState(false);
   const [family, setFamily] = useState<{ input: Family; catalog: Release }>();
+  const [checked, setChecked] = useState(false);
   const [catalog, setCatalog] = useState(bundled);
   const installed = useOfflineFiles();
   useEffect(() => {
@@ -28,7 +29,7 @@ function App() {
         await new Promise<void>(resolve => window.requestIdleCallback(() => resolve(), { timeout: 1000 }));
       }
       if (!active) return;
-      const latest = await refresh(local);
+      const latest = await refresh(local, () => { if (active) setChecked(true); });
       if (active) setCatalog(latest);
     });
     return () => { active = false; };
@@ -72,7 +73,7 @@ function App() {
         : rules ? <SchemeRules release={catalog} downloaded={catalog !== bundled} back={() => navigate()} />
         : family ? <Check initial={family.input} schemes={family.catalog.schemes} />
         : <>
-            <Home key={session} schemes={catalog.schemes} rules={() => {
+            <Home checked={checked && !offline} key={session} schemes={catalog.schemes} rules={() => {
               setRules(true);
               window.scrollTo(0, 0);
               document.querySelector("main")?.focus();

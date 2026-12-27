@@ -221,3 +221,12 @@ legend{font-weight:650;padding:0;margin-bottom:12px;max-width:100%}
  .priorities li::marker{color:black}
  .priorities li{padding:1mm}
 }
+
+.scanner{display:grid;gap:12px}
+.scanner>*{min-width:0}
+.scanner video{width:100%;max-height:55vh;background:var(--ink);border-radius:12px}
+.scanner section{padding:16px;border:1px solid var(--line);border-radius:12px;background:white}
+.scanner label{display:flex;align-items:center;min-height:48px;gap:10px}
+.scanner input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--green)}
+.scanner [hidden]{display:none}
+.scanner fieldset{min-width:0;margin-bottom:12px}

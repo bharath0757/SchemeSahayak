@@ -1,3 +1,7 @@
+import { encodeSheet } from "../../domain/continuation";
+import { planVisits } from "../../domain/visits";
+import { Priorities, officeName } from "../visit-planner/Priorities";
+import { translate } from "../../i18n/language";
 import { QRCodeSVG } from "qrcode.react";
 import { sourceLinks } from "../../shared/sourceLinks";
 import { Handoff } from "./Handoff";
@@ -56,11 +60,11 @@ function Row({ row, t, index }: { index: number; row: Entry; t: Messages }) {
   </section>;
 }
 
-function MemberPage({ check, sample, t, first }: {
-  check: MemberCheck; sample: boolean; t: Messages; first: boolean;
+function MemberPage({ check, sample, t }: {
+  check: MemberCheck; sample: boolean; t: Messages;
 }) {
   const { number, relation, results } = check;
-  const Title = first ? "h1" : "h2";
+  const Title = "h2";
   return <div className="member-page">
     <div className="sheet-title">
       <strong>{t.brand} · {t.sheetTitle}</strong>
@@ -72,6 +76,40 @@ function MemberPage({ check, sample, t, first }: {
     <p>{t.sheetNote}</p>
     {results.map((row, index) => <Row index={index} key={row.scheme.id} row={row} t={t} />)}
     <p>{t.dates} {t.sourceCodes}</p>
+  </div>;
+}
+
+function FamilyPlan({checks,t,sample}: {checks: MemberCheck[]; t: Messages; sample: boolean}) {
+  const code = encodeSheet(checks);
+  const {stops} = planVisits(checks);
+  return <div className="family-plan">
+    <h1>{t.continueTitle}</h1>
+    {sample && <b>{t.sample}</b>}
+    {locale(t)==="te" && <p>{t.draft}</p>}
+    <p>{t.continueDisclaimer}</p>
+    <div className="continue-code">
+      {code && <QRCodeSVG title={t.continueScan} value={code} level="M" marginSize={4} size={256}/>}
+      <div>
+        <strong>{code ? t.continueScan : t.continueLimit}</strong>
+        {code && <p>{t.continuePrivacy}</p>}
+      </div>
+    </div>
+    <h2>{t.summary}</h2>
+    {checks.map(({number,results}) => <p key={number}>
+      <b>{t.member} {number}</b>{" · "}
+      {["Likely eligible","Need more information","Not eligible"].map(s =>
+        decision(t,s)+" "+results.filter(r => r.status===s).length).join(" · ")}
+    </p>)}
+    <Priorities checks={checks} t={t} />
+    <h2>{t.planner}</h2>
+    {!stops.length && <p>{t.noVisits}</p>}
+    {stops.map(({office,applications},i) => <div key={i} className="sheet-stop">
+      <h3>{i+1}. {officeName(office,t)}</h3>
+      {applications.map(({scheme,people}) => <div key={scheme.id}>
+        <b>{scheme.names[locale(t)]} · {people.map(p => t.member+" "+p.number).join(", ")}</b>
+        <ol>{scheme.steps.map((step,n) => <li key={n}>{translate(t,step)}</li>)}</ol>
+      </div>)}
+    </div>)}
   </div>;
 }
 
@@ -109,8 +147,9 @@ export function ActionSheet({ checks, sample, returnTo, back }: {
     {state === "failed" && <p role="alert">{ui.languageError}</p>}
     <Handoff key={locale(t)} checks={checks} t={t} sample={sample} />
     <article className="sheet" lang={te ? "te" : "en"}>
-      {checks.map((check, i) => <MemberPage key={check.number} check={check}
-        sample={sample} t={t} first={i === 0} />)}
+      <FamilyPlan checks={checks} sample={sample} t={t} />
+      {checks.map(check => <MemberPage key={check.number} check={check}
+        sample={sample} t={t} />)}
     </article>
   </>;
 }

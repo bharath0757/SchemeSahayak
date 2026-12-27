@@ -1,10 +1,15 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-async function onePage(page: Page) {
+async function combinedPages(page: Page) {
   await page.evaluate(() => document.fonts.ready);
   const pdf = await page.pdf({ preferCSSPageSize: true });
-  expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+  const pages = pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length ?? 0;
+  // Family plan and QR precede the per-member detail pages.
+  expect(pages).toBeGreaterThanOrEqual(1 + 1);
+  expect(pages).toBeLessThanOrEqual(1 + 3);
+  await expect(page.locator(".member-page")).toHaveCount(1);
+  await expect(page.locator(".continue-code svg")).toHaveCount(1);
 }
 
 test("installed app reloads offline and produces a bilingual checklist", async ({ page, context }) => {
@@ -17,10 +22,10 @@ test("installed app reloads offline and produces a bilingual checklist", async (
   await page.getByText("Open action sheet").click();
   const sheet = page.locator(".sheet");
   await expect(sheet).toContainText("Missing — savings or Jan Dhan passbook");
-  await expect(sheet.locator("section")).toHaveCount(8);
+  await expect(sheet.locator(".sheet-row")).toHaveCount(8);
   await expect(sheet.getByText("Visit a Common Service Centre.", { exact: true })).toHaveCount(1);
   await expect(sheet.getByText("Visit the participating bank or post office.", { exact: true })).toHaveCount(3);
-  await onePage(page);
+  await combinedPages(page);
   await page.getByRole("button", { name: "తెలుగు" }).click();
   await expect(sheet).toHaveAttribute("lang", "te");
   await expect(sheet).toContainText("సేకరించండి");
@@ -30,7 +35,7 @@ test("installed app reloads offline and produces a bilingual checklist", async (
     const fonts = await document.fonts.load('16px "Noto Sans Telugu"', "తెలుగు");
     return fonts.length > 0 && fonts.every(font => font.status === "loaded");
   })).toBe(true);
-  await onePage(page);
+  await combinedPages(page);
   const report = await new AxeBuilder({ page }).analyze();
   expect(report.violations.map(v => v.id)).toEqual([]);
   await page.getByText("Back to results", { exact: false }).click();
@@ -42,9 +47,9 @@ test("installed app reloads offline and produces a bilingual checklist", async (
   await page.getByText("View results").click();
   await page.getByText("Open action sheet").click();
   await expect(sheet).not.toContainText("Sample family");
-  await onePage(page);
+  await combinedPages(page);
   await page.getByRole("button", { name: "తెలుగు" }).click();
-  await onePage(page);
+  await combinedPages(page);
   const keys = await page.evaluate(async () => {
     const all = await caches.keys();
     const urls = await Promise.all(all.map(async name =>

@@ -25,6 +25,11 @@ for (const width of [360, 1366]) {
       await paths.nth(1).click();
       await expect(page.locator(".ledger button[aria-pressed=true]")).toHaveCount(1);
       await capture("passbook");
+      await page.locator(".entry .debit-options button").first().click();
+      await page.locator(".entry select").nth(2).selectOption("6");
+      await page.locator(".entry select").nth(3).selectOption("2026");
+      await page.locator(".book .primary").click();
+      await capture("cover-card");
       await page.locator(".future button").first().click();
       await paths.first().click();
       await page.locator(".amount input").fill("32");
@@ -35,6 +40,15 @@ for (const width of [360, 1366]) {
       await page.locator(".examples button").first().click();
       await expect(page.locator(".result")).toHaveCount(8);
       await capture("results");
+      await page.locator(".plan-button").click();
+      await page.locator(".priorities").waitFor();
+      await capture("priorities");
+      await page.locator(".sheet-button").click();
+      await page.locator(".continue-code svg").waitFor();
+      await capture("action-sheet");
+      await page.locator(".bar>button").click();
+      await paths.nth(3).click();
+      await capture("scanner");
     });
   }
 }
