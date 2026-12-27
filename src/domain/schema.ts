@@ -26,7 +26,7 @@ const rule = z.union([
 const document = z.strictObject({
   id: items, label: text, aboveTurnover: money.optional(),
 });
-const source = z.url({ protocol: /^https$/, hostname: /^(?:[a-z0-9-]+\.)+(?:gov|nic)\.in$|^pfrda\.org\.in$/ })
+export const source = z.url({ protocol: /^https$/, hostname: /^(?:[a-z0-9-]+\.)+(?:gov|nic)\.in$|^pfrda\.org\.in$/ })
   .refine(value => {
     const url = new URL(value);
     return !url.username && !url.password && !url.port;

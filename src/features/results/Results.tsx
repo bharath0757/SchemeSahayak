@@ -1,3 +1,4 @@
+import { GuideButton } from "../guides/Guide";
 import { Icon } from "../../shared/Icon";
 import { sourceLinks } from "../../shared/sourceLinks";
 import { useMessages, locale, decision, translate } from "../../i18n/language";
@@ -44,6 +45,8 @@ function Card({ result, update }: { result: Result; update: Update }) {
   const otherReasons = reasons.filter(reason => reason.outcome !== "confirm");
   const failed = status === "Not eligible";
   const unknown = result.checklist.some(c => c.state === "unknown" || c.state === "conditional");
+  const incomplete = result.checks.some(c => c.outcome === "unknown" || c.outcome === "confirm");
+  const insurance = scheme.id === "pmjjby" || scheme.id === "pmsby";
   const sources = sourceLinks(scheme, t);
   return <article className="panel result">
     <span className={"badge tone" + order.indexOf(status)}><Mark index={order.indexOf(status)} />{decision(t, status)}</span>
@@ -56,11 +59,13 @@ function Card({ result, update }: { result: Result; update: Update }) {
     <details>
       <summary>{failed ? t.decisionSources : t.nextSteps}</summary>
       {otherReasons.length > 0 && <>
-        <h3>{t.why}</h3>
+        <h3>{status === "Need more information" ? t.guideUnknown : t.why}</h3>
         <ul>{otherReasons.map(r => <li key={r.field}>
           {r.outcome === "unknown" ? t.checkAnswer + " — " + t.questions[r.field] : translate(t, r.reason!)}
         </li>)}</ul>
       </>}
+      {!incomplete && <p>{t.guideNoUnknown}</p>}
+      {failed && incomplete && <p>{t.guideFailedUnknown}</p>}
       {!failed && result.checklist.length > 0 && <Checklist result={result} update={update} />}
       <h3>{t.step}</h3>
       {failed ? <p>{t.review}</p>
@@ -68,6 +73,9 @@ function Card({ result, update }: { result: Result; update: Update }) {
             {status === "Need more information" && <p>{t.clarify}</p>}
             <ol>{scheme.steps.map(step => <li key={step}>{translate(t, step)}</li>)}</ol>
           </>}
+      {insurance && <p>{t.guideExisting}</p>}
+      {scheme.id === "traders-pension" && !failed && <p className="caution">{t.guideReview}</p>}
+      <GuideButton scheme={scheme} preferBenefit={insurance && failed} />
       <div className="sources">
         {sources.map(({ url, label }) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">
           {label} ↗

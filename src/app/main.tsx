@@ -71,7 +71,7 @@ function App() {
         : rules ? <SchemeRules release={catalog} downloaded={catalog !== bundled} back={() => navigate()} />
         : family ? <Check initial={family.input} schemes={family.catalog.schemes} />
         : <>
-            <Home rules={() => {
+            <Home schemes={catalog.schemes} rules={() => {
               setRules(true);
               window.scrollTo(0, 0);
               document.querySelector("main")?.focus();

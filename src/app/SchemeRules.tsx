@@ -1,3 +1,4 @@
+import { GuideButton } from "../features/guides/Guide";
 import type { Release } from "../services/catalog";
 import { locale, translate, useMessages } from "../i18n/language";
 import { sourceLinks } from "../shared/sourceLinks";
@@ -29,6 +30,7 @@ export function SchemeRules({ release, downloaded, back }: {
         <h2>{t.exclusions}</h2>
         <ul>{scheme.exclusions.map(rule => <li key={rule.field}>{translate(t, rule.reason)}</li>)}</ul>
       </>}
+      <GuideButton scheme={scheme} />
       <div className="rule-links">{sourceLinks(scheme, t).map(({ url, label }) =>
         <a key={url} href={url} target="_blank" rel="noopener noreferrer">
           {label} · {new URL(url).hostname} ↗

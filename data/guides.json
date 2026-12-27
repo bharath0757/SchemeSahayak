@@ -1,0 +1,633 @@
+{
+  "sources": {
+    "life": {
+      "sourceUrl": "https://jansuraksha.gov.in/Files/PMJJBY/ENGLISH/Rules.pdf#page=1",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": "2022-06-01"
+    },
+    "lifeRates": {
+      "sourceUrl": "https://financialservices.gov.in/pmjjby",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": "2022-06-01"
+    },
+    "lifeClaim": {
+      "sourceUrl": "https://jansuraksha.gov.in/Files/PMJJBY/English/ClaimForm.pdf#page=1",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": "2022-06-01"
+    },
+    "lifeWait": {
+      "sourceUrl": "https://financialservices.gov.in/sites/default/files/2026-05/DFS-ANNUAL-REPORT-ENGLISH-2025-26.pdf#page=36",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": "2021-06-01"
+    },
+    "accident": {
+      "sourceUrl": "https://jansuraksha.gov.in/Files/PMSBY/English/Rules.pdf?hl=en-GB#page=1",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": "2022-06-01"
+    },
+    "accidentFAQ": {
+      "sourceUrl": "https://jansuraksha.gov.in/Files/PMSBY/ENGLISH/FAQ.pdf#page=2",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "accidentClaim": {
+      "sourceUrl": "https://jansuraksha.gov.in/Files/PMSBY/English/ClaimForm.pdf?v=1#page=1",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": "2022-06-01"
+    },
+    "formDate": {
+      "sourceUrl": "https://jansuraksha.gov.in/Files/PMSBY/English/Amendment%20of%20rules%20PMJJBY.pdf#page=3",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": "2022-06-01"
+    },
+    "bankClaim": {
+      "sourceUrl": "https://www.jansuraksha.gov.in/Files/Publicity/English/Poster.pdf#page=1",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "janHelp": {
+      "sourceUrl": "https://jansuraksha.gov.in/ContactUs.aspx",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "lifeDigital": {
+      "sourceUrl": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1922622&lang=2&reg=48",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "accidentDigital": {
+      "sourceUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/may/doc202558551401.pdf#page=5",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "apy": {
+      "sourceUrl": "https://pfrda.org.in/en/web/pfrda/schemes/atal-pension-yojana-apy",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "apyAge": {
+      "sourceUrl": "https://pfrda.org.in/web/pfrda/w/faqs/atal-pension-yojana",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "apyTax": {
+      "sourceUrl": "https://pfrda.org.in/en/web/pfrda/schemes/atal-pension-yojana-apy",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": "2022-10-01"
+    },
+    "apyInfo": {
+      "sourceUrl": "https://pfrda.org.in/documents/33652/676426/APY%2BFAQs.pdf#page=9",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "apyPension": {
+      "sourceUrl": "https://pfrda.org.in/documents/33652/676426/APY%2BFAQs.pdf#page=11",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "senior": {
+      "sourceUrl": "https://nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "seniorAccess": {
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2346163&lang=1&reg=3",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "seniorStart": {
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2110780&lang=2&reg=48",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": "2024-10-29"
+    },
+    "meal": {
+      "sourceUrl": "https://pmposhan.education.gov.in/Files/Guidelines/2023/Guidelines%20on%20PM%20POSHAN%20SCHEME.pdf#page=11",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "mealRules": {
+      "sourceUrl": "https://pmposhan.education.gov.in/Files/MDM_Rules/MDM_Rules_2015.pdf#page=3",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "mealHelp": {
+      "sourceUrl": "https://pmposhan.ap.gov.in/MDM/ContactUs.aspx",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "worker": {
+      "sourceUrl": "https://www.labour.gov.in/static/uploads/2026/06/4b7ec0e8206aa4860576d6f75b432e97.pdf#page=155",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "workerEntry": {
+      "sourceUrl": "https://www.labour.gov.in/static/uploads/2025/07/cdc13db52c1398b561576094a81b7b7d.pdf#page=4",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "workerDocs": {
+      "sourceUrl": "https://www.pib.gov.in/newsite/PrintRelease.aspx?lang=2&reg=48&relid=188608",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "workerStart": {
+      "sourceUrl": "https://www.labour.gov.in/static/uploads/2025/06/264b0a15f072b3836383613b26821b86.pdf#page=3",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": "2019-02-15"
+    },
+    "statement": {
+      "sourceUrl": "https://web.umang.gov.in/landing/department/maandhan.html",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "trader": {
+      "sourceUrl": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1584837&lang=2&reg=48",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "traderRules": {
+      "sourceUrl": "https://www.labour.gov.in/static/uploads/2026/06/4b7ec0e8206aa4860576d6f75b432e97.pdf#page=156",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "traderCost": {
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1594342&lang=2&reg=48",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "traderHelp": {
+      "sourceUrl": "https://dtnbwed.cbwe.gov.in/images/upload/Schemes-and-Programmes-for-unorganised-sector-workers_68K8.pdf#page=17",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "bus": {
+      "sourceUrl": "https://apsrtc.ap.gov.in/coverage.php",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "busHelp": {
+      "sourceUrl": "https://apsrtc.ap.gov.in/Grievances.php",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    }
+  },
+  "records": {
+    "pmjjby": {
+      "schemeVersion": 2,
+      "status": "draft",
+      "rules": {
+        "age": ["life"],
+        "participatingAccount": ["life"],
+        "autoDebit": ["life"],
+        "hasPmjjby": ["life"]
+      },
+      "steps": [
+        ["life"],
+        ["life"]
+      ],
+      "apply": {
+        "online": {
+          "text": "lifeOnline",
+          "sources": ["lifeDigital", "life"]
+        },
+        "offline": {
+          "text": "bankJoin",
+          "sources": ["life"]
+        },
+        "documents": {
+          "text": "lifeForm",
+          "sources": ["life"]
+        },
+        "cost": {
+          "text": "lifePremium",
+          "sources": ["lifeRates"]
+        },
+        "timing": {
+          "text": "lifeYear",
+          "sources": ["life", "lifeWait"]
+        },
+        "status": {
+          "text": "confirmBank",
+          "sources": ["life"]
+        }
+      },
+      "receive": {
+        "route": {
+          "text": "lifeRoute",
+          "sources": ["bankClaim", "lifeClaim"]
+        },
+        "documents": {
+          "text": "lifeEvidence",
+          "sources": ["lifeClaim"]
+        },
+        "cost": null,
+        "timing": {
+          "text": "deathTime",
+          "sources": ["lifeClaim", "formDate"]
+        },
+        "status": {
+          "text": "claimStatus",
+          "sources": ["bankClaim"]
+        }
+      },
+      "help": {
+        "text": "janPhone",
+        "sources": ["janHelp"]
+      }
+    },
+    "pmsby": {
+      "schemeVersion": 2,
+      "status": "draft",
+      "rules": {
+        "age": ["accident", "accidentFAQ"],
+        "participatingAccount": ["accident"],
+        "autoDebit": ["accident"],
+        "hasPmsby": ["accident"]
+      },
+      "steps": [
+        ["accident"],
+        ["accident"]
+      ],
+      "apply": {
+        "online": {
+          "text": "accidentOnline",
+          "sources": ["accidentDigital", "accident"]
+        },
+        "offline": {
+          "text": "bankJoin",
+          "sources": ["accident"]
+        },
+        "documents": {
+          "text": "accidentForm",
+          "sources": ["accident"]
+        },
+        "cost": {
+          "text": "accidentPremium",
+          "sources": ["accidentFAQ"]
+        },
+        "timing": {
+          "text": "policyYear",
+          "sources": ["accident"]
+        },
+        "status": {
+          "text": "confirmBank",
+          "sources": ["accident"]
+        }
+      },
+      "receive": {
+        "route": {
+          "text": "accidentRoute",
+          "sources": ["bankClaim", "accidentClaim"]
+        },
+        "documents": {
+          "text": "accidentEvidence",
+          "sources": ["accidentClaim"]
+        },
+        "cost": null,
+        "timing": {
+          "text": "accidentTime",
+          "sources": ["accidentClaim", "formDate"]
+        },
+        "status": {
+          "text": "claimStatus",
+          "sources": ["bankClaim"]
+        }
+      },
+      "help": {
+        "text": "janPhone",
+        "sources": ["janHelp"]
+      }
+    },
+    "apy": {
+      "schemeVersion": 2,
+      "status": "draft",
+      "rules": {
+        "age": ["apyAge", "apy"],
+        "indianCitizen": ["apy"],
+        "savingsAccount": ["apy"],
+        "everTaxpayer": ["apyTax"],
+        "hasApy": ["apyAge"]
+      },
+      "steps": [
+        ["apy"],
+        ["apy"]
+      ],
+      "apply": {
+        "online": {
+          "text": "apyOnline",
+          "sources": ["apy"]
+        },
+        "offline": {
+          "text": "apyBranch",
+          "sources": ["apy"]
+        },
+        "documents": {
+          "text": "apyDocs",
+          "sources": ["apy"]
+        },
+        "cost": {
+          "text": "apyCost",
+          "sources": ["apy"]
+        },
+        "timing": {
+          "text": "apyTime",
+          "sources": ["apyAge", "apy"]
+        },
+        "status": {
+          "text": "apyStatus",
+          "sources": ["apyInfo"]
+        }
+      },
+      "receive": {
+        "route": {
+          "text": "apyReceive",
+          "sources": ["apyPension"]
+        },
+        "documents": null,
+        "cost": null,
+        "timing": {
+          "text": "apyWhen",
+          "sources": ["apyPension"]
+        },
+        "status": null
+      },
+      "help": {
+        "text": "apyPhone",
+        "sources": ["apyInfo"]
+      }
+    },
+    "pm-sym": {
+      "schemeVersion": 2,
+      "status": "draft",
+      "rules": {
+        "age": ["worker", "workerStart"],
+        "unorganisedWorker": ["worker", "workerStart"],
+        "monthlyIncome": ["worker", "workerStart"],
+        "socialInsurance": ["worker", "workerStart"],
+        "taxpayer": ["worker", "workerStart"]
+      },
+      "steps": [
+        ["workerEntry"],
+        ["workerDocs", "workerEntry"]
+      ],
+      "apply": {
+        "online": {
+          "text": "symOnline",
+          "sources": ["workerEntry"]
+        },
+        "offline": {
+          "text": "symOffice",
+          "sources": ["workerEntry"]
+        },
+        "documents": {
+          "text": "symDocs",
+          "sources": ["workerDocs", "workerEntry"]
+        },
+        "cost": {
+          "text": "symCost",
+          "sources": ["worker"]
+        },
+        "timing": {
+          "text": "joinPension",
+          "sources": ["worker"]
+        },
+        "status": {
+          "text": "statement",
+          "sources": ["statement"]
+        }
+      },
+      "receive": {
+        "route": {
+          "text": "symReceive",
+          "sources": ["worker", "workerEntry"]
+        },
+        "documents": null,
+        "cost": null,
+        "timing": {
+          "text": "pensionTime",
+          "sources": ["worker"]
+        },
+        "status": null
+      },
+      "help": {
+        "text": "symPhone",
+        "sources": ["workerEntry"]
+      }
+    },
+    "traders-pension": {
+      "schemeVersion": 2,
+      "status": "draft",
+      "rules": {
+        "age": ["trader"],
+        "trader": ["trader"],
+        "annualTurnover": ["traderRules"],
+        "socialInsurance": ["traderRules"],
+        "taxpayer": ["traderRules"],
+        "hasPmSym": ["traderRules"]
+      },
+      "steps": [
+        ["trader"],
+        ["trader"]
+      ],
+      "apply": {
+        "online": {
+          "text": "traderOnline",
+          "sources": ["trader"]
+        },
+        "offline": {
+          "text": "traderOffice",
+          "sources": ["trader", "traderHelp", "traderRules"]
+        },
+        "documents": {
+          "text": "traderDocs",
+          "sources": ["trader"]
+        },
+        "cost": {
+          "text": "traderCost",
+          "sources": ["trader", "traderCost"]
+        },
+        "timing": {
+          "text": "joinPension",
+          "sources": ["trader"]
+        },
+        "status": {
+          "text": "statement",
+          "sources": ["statement"]
+        }
+      },
+      "receive": {
+        "route": {
+          "text": "traderReceive",
+          "sources": ["trader", "traderHelp"]
+        },
+        "documents": null,
+        "cost": null,
+        "timing": {
+          "text": "pensionTime",
+          "sources": ["trader"]
+        },
+        "status": null
+      },
+      "help": {
+        "text": "traderPhone",
+        "sources": ["traderHelp"]
+      }
+    },
+    "ayushman-70": {
+      "schemeVersion": 1,
+      "status": "draft",
+      "rules": {
+        "age": ["senior", "seniorStart"],
+        "indianCitizen": ["senior", "seniorStart"]
+      },
+      "steps": [
+        ["senior"],
+        ["senior"]
+      ],
+      "apply": {
+        "online": {
+          "text": "healthOnline",
+          "sources": ["senior"]
+        },
+        "offline": {
+          "text": "healthOffice",
+          "sources": ["seniorAccess"]
+        },
+        "documents": {
+          "text": "healthDocs",
+          "sources": ["senior"]
+        },
+        "cost": null,
+        "timing": {
+          "text": "healthTiming",
+          "sources": ["senior", "seniorStart"]
+        },
+        "status": {
+          "text": "healthStatus",
+          "sources": ["seniorAccess"]
+        }
+      },
+      "receive": {
+        "route": {
+          "text": "healthRoute",
+          "sources": ["seniorAccess"]
+        },
+        "documents": {
+          "text": "healthCard",
+          "sources": ["seniorAccess"]
+        },
+        "cost": {
+          "text": "healthCost",
+          "sources": ["senior", "seniorAccess"]
+        },
+        "timing": {
+          "text": "healthWait",
+          "sources": ["senior"]
+        },
+        "status": null
+      },
+      "help": {
+        "text": "healthHelp",
+        "sources": ["seniorAccess"]
+      }
+    },
+    "pm-poshan": {
+      "schemeVersion": 1,
+      "status": "draft",
+      "rules": {
+        "mealStage": ["meal"],
+        "mealSchool": ["meal"],
+        "attendsSchool": ["meal"]
+      },
+      "steps": [
+        ["meal"]
+      ],
+      "apply": {
+        "online": null,
+        "offline": {
+          "text": "mealSchool",
+          "sources": ["meal"]
+        },
+        "documents": null,
+        "cost": null,
+        "timing": null,
+        "status": {
+          "text": "mealStatus",
+          "sources": ["mealRules"]
+        }
+      },
+      "receive": {
+        "route": {
+          "text": "mealRoute",
+          "sources": ["meal"]
+        },
+        "documents": null,
+        "cost": {
+          "text": "mealCost",
+          "sources": ["mealRules"]
+        },
+        "timing": {
+          "text": "mealDays",
+          "sources": ["meal"]
+        },
+        "status": {
+          "text": "mealStatus",
+          "sources": ["mealRules"]
+        }
+      },
+      "help": {
+        "text": "mealHelp",
+        "sources": ["mealHelp"]
+      }
+    },
+    "stree-shakti": {
+      "schemeVersion": 1,
+      "status": "draft",
+      "rules": {
+        "apDomicile": ["bus"],
+        "streePassenger": ["bus"]
+      },
+      "steps": [
+        ["bus"],
+        ["bus"]
+      ],
+      "apply": {
+        "online": null,
+        "offline": {
+          "text": "busOffice",
+          "sources": ["bus"]
+        },
+        "documents": {
+          "text": "busDocs",
+          "sources": ["bus"]
+        },
+        "cost": null,
+        "timing": null,
+        "status": null
+      },
+      "receive": {
+        "route": {
+          "text": "busRoute",
+          "sources": ["bus"]
+        },
+        "documents": {
+          "text": "busDocs",
+          "sources": ["bus"]
+        },
+        "cost": {
+          "text": "busCost",
+          "sources": ["bus"]
+        },
+        "timing": {
+          "text": "busTime",
+          "sources": ["bus"]
+        },
+        "status": null
+      },
+      "help": {
+        "text": "busHelp",
+        "sources": ["busHelp"]
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+.guide-directory h2 {margin: 24px 0 10px}
+.guide-button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  text-align: start;
+  gap: 12px;
+  min-height: 60px;
+  margin: 12px 0;
+  padding: 14px;
+  color: var(--green);
+  background: var(--mint);
+  border: 1px solid var(--green);
+}
+.guide-directory .guide-button {background: white}
+.guide-directory .guide-button:hover {background: var(--mint)}
+body:has(.guide-dialog[open]) {overflow: hidden}
+.guide-dialog {
+  border: 0;
+  padding: 0;
+  border-radius: 18px;
+  color: var(--ink);
+  background: var(--paper);
+  width: min(640px, 96vw);
+  max-width: 96vw;
+  max-height: 92vh;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+}
+.guide-dialog::backdrop {background: #092e29a6}
+.guide-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: var(--mint);
+  color: var(--green);
+  font-weight: 700;
+  font-size: 16px;
+}
+.guide-bar button {flex: none}
+.guide-body {padding: 20px clamp(16px, 4vw, 28px) 30px}
+.guide-body h2 {font-size: 1.35rem; line-height: 1.5; margin: 0 0 14px}
+.guide-modes {display: grid; grid-template-columns: 1fr 1fr; gap: 8px}
+.guide-modes button {padding-inline: 6px}
+.guide-body .caution {font-size: 16px}
+.guide-list {margin: 0}
+.guide-list>div, .guide-rules>div {border-bottom: 1px solid var(--line); padding-top: 16px}
+.guide-list dt {font-size: 1.1rem; font-weight: 750; color: var(--green)}
+.guide-list dd {margin: 5px 0 0}
+.guide-rules summary, .guide-sources summary {
+  padding-block: 12px;
+  color: var(--green);
+  font-size: 16px;
+}
+.guide-sources>div {margin-bottom: 12px; padding: 8px 14px 16px; background: white; border-radius: 10px}
+.guide-sources span {display: block; font-size: 16px; color: var(--muted)}
+.guide-sources a {font-size: 16px; display: block; padding: 12px 0}
+.guide-unavailable {margin-top: 16px; padding: 14px; background: #eff2ed; border-radius: 12px}
+.guide-note {margin-top: 12px; font-size: 16px}
+.guide-dialog details[open]>:not(summary) {animation: none}
+@media print {
+  .guide-bar button, .guide-modes, .guide-sources summary {display: none}
+  .guide-dialog[open] {position: static; width: auto; max-height: none; overflow: visible}
+  body:has(.guide-dialog[open]) {overflow: visible}
+  body:has(.guide-dialog[open]) #root {display: none}
+  .guide-dialog * {color: black; background: white}
+}

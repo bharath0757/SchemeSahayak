@@ -1,3 +1,5 @@
+import { ClaimDirectory } from "../features/guides/Guide";
+import type { Scheme } from "../domain/schema";
 import { useState } from "react";
 import { useMessages, translate } from "../i18n/language";
 import { Icon } from "../shared/Icon";
@@ -22,13 +24,13 @@ function ExampleBook() {
   </>;
 }
 
-export function Home({ start, rules }: { rules: () => void; start: (family?: Family) => void }) {
+export function Home({ start, rules, schemes }: { schemes: Scheme[]; rules: () => void; start: (family?: Family) => void }) {
   const t = useMessages();
   const [path, setPath] = useState(0);
   const choices = [
     [t.start, "check", ""],
     [t.insurance, "book", t.detective],
-    [t.claim, "claim", t.soon],
+    [t.claim, "claim", t.guideClaims],
     [t.resume, "scan", t.scan],
   ] as const;
   function go(value: number) {
@@ -39,10 +41,10 @@ export function Home({ start, rules }: { rules: () => void; start: (family?: Fam
   if (path) return <div className="future">
     <button className="text-link" onClick={() => go(0)}>{t.back}</button>
     <h1>{path === 1 ? t.detective : choices[path]![0]}</h1>
-    {path === 1 ? <ExampleBook /> : <>
-      <p>{path === 2 ? t.claimsLater : t.scanLater}</p>
-      <button className="primary" onClick={path === 2 ? rules : () => go(0)}>
-        {path === 2 ? t.rulesTitle : t.goHome}
+    {path === 1 ? <ExampleBook /> : path === 2 ? <ClaimDirectory schemes={schemes} /> : <>
+      <p>{t.scanLater}</p>
+      <button className="primary" onClick={() => go(0)}>
+        {t.goHome}
       </button>
     </>}
   </div>;

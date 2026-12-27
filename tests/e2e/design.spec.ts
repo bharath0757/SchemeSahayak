@@ -37,7 +37,11 @@ test("four paths, sample debits and Back work without sending an observation", a
   await back.click();
   await expect(choices.nth(1)).toBeFocused();
   await choices.nth(2).click();
-  await expect(page.locator(".future")).toContainText("Claim guides");
+  await expect(page.locator(".guide-directory")).toContainText("Claim guides");
+  await page.locator(".guide-directory .guide-button").first().click();
+  await expect(page.getByRole("dialog")).toContainText("30 days of death");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await back.click();
   await choices.nth(3).click();
   await expect(page.locator(".future")).toContainText("not available yet");
