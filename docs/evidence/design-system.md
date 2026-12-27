@@ -64,3 +64,11 @@ Reviewed the installed AWS Agent Toolkit Amplify v3 deployment instructions, [AW
 In a signed-out 360 px preview browser the initial catalog GET had only the select parameter and no request body. Selecting a sample debit, entering an invented age, moving back, viewing eight results and clearing the session triggered zero observed page requests. The new age field was empty.
 
 Two fresh browser contexts stalled during offline installation after caching 12 files. With the HTTP cache bypassed, the worker installed and served a disconnected reload. The Telugu three-generation example then showed three members, five visits, 24 sheet rows and three printed pages, with no local or session storage keys. This motivated a follow-up change to Workbox revision handling. The screenshots above show the hosted UI before that cache-only adjustment.
+
+## Follow-up verification
+
+The owner uploaded preview `1figxf9fu8` after the cache fix. Amplify reported zero applied migrations, four skipped and HTTP 200 for the backend health check and hosting. The interface and all 16 images above are unchanged.
+
+Two clean browser contexts installed the worker with ordinary HTTP caching enabled. In both, the worker served the offline reload and the Telugu example produced three members, five visits, 24 scheme rows and three PDF pages. The second check found five revisioned JavaScript entries. The only observed startup API request was the public catalog GET. Sample debit selection, an invented answer, Back, results and Next family triggered zero recorded page requests. The age input cleared. Local and session storage were empty after the offline flow.
+
+[CI on the cache fix](https://github.com/bharath0757/SchemeSahayak/actions/runs/52054665218) passed 76 unit tests with 100% domain coverage, 28 browser tests with two configuration-specific skips and 20 simulated-backend tests. The latter included both skipped cases. Mobile Lighthouse scored 99 performance and 100 accessibility. Initial JavaScript measured 152,543 bytes gzipped. All chunks totaled 201,366 bytes gzipped. This review stops at preview.
