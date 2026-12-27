@@ -1,0 +1,29 @@
+.pension-open,.pension-guide,.pension-check,.pension-plan{
+  display:block;margin:18px 0;border-radius:14px;border:1px solid var(--outline);padding:18px;
+  background:white;color:var(--ink);text-align:left;min-width:0;overflow-wrap:anywhere
+}
+.pension-open{width:100%;display:grid;gap:4px;border-left:5px solid var(--marigold)}
+.pension-open span{font-size:16px;color:var(--green)}
+.pension-open strong{font-size:1.1rem}
+.pension-guide summary,.pension-check summary{color:var(--green);padding:12px 0;cursor:pointer}
+.pension-guide h3,.pension-check h3{margin-block:16px 8px}
+.pension-guide p,.pension-check p,.pension-plan p{margin:8px 0}
+.pension-check .primary{width:100%;margin-block:12px}
+.pension-person,.pension-plan>div{border-top:1px solid var(--line);margin-top:16px;padding-top:8px}
+.pension-person fieldset{margin:14px 0;padding:0;min-width:0;border:0}
+.pension-outcome{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:10px}
+.pension-outcome svg{width:22px;height:22px;flex:none}
+.pension-outcome.warn{background:#fff3d5}
+.pension-outcome.check{color:var(--green);background:var(--mint)}
+.pension-outcome.fail{color:var(--brick);background:#fcebe5}
+.pension-sources{font-size:16px}
+.pension-guide .guide-list>div{padding-block:10px}
+.pension-guide .guide-list dd{margin-inline-start:0}
+.pension-check .pension-guide{padding:12px}
+.pension-check .choices button{flex:auto}
+@media print{
+  .pension-plan{color:black;border:1px solid black;padding:3mm;margin:2mm 0}
+  .pension-plan h2{font-size:13pt;break-after:avoid}
+  .pension-plan>div{break-inside:avoid}
+  .sheet .pension-plan+.member-page{break-before:page}
+}

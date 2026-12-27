@@ -1,0 +1,224 @@
+{
+  "id": "ntr-bharosa-oap",
+  "names": {
+    "en": "NTR Bharosa · Old Age Pension",
+    "te": "ఎన్టీఆర్ భరోసా · వృద్ధాప్య పింఛను"
+  },
+  "level": "andhra-pradesh",
+  "version": 1,
+  "status": "demo",
+  "teluguReviewRequired": true,
+  "lastChecked": "2026-12-27",
+  "sourceUrl": "https://sspensions.ap.gov.in/ssp/home/about",
+  "sources": {
+    "portal": {
+      "sourceUrl": "https://sspensions.ap.gov.in/ssp/home/about",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "order": {
+      "sourceUrl": "https://gsws-nbm.ap.gov.in/NBM/images/GovtSchemesGos/GO%20on%20pension%20kanuka.pdf#page=1",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "exceptions": {
+      "sourceUrl": "https://gsws-nbm.ap.gov.in/NBM/images/GovtSchemesGos/GO%20on%20pension%20kanuka.pdf#page=2",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "district": {
+      "sourceUrl": "https://anakapalli.ap.gov.in/drda/",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "manual": {
+      "sourceUrl": "https://gramawardsachivalayam.ap.gov.in/gsws/downloads/CSP%20User%20Manual.pdf#page=116",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "papers": {
+      "sourceUrl": "https://gramawardsachivalayam.ap.gov.in/gsws/downloads/CSP%20User%20Manual.pdf#page=123",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "card": {
+      "sourceUrl": "https://gramawardsachivalayam.ap.gov.in/gsws/downloads/CSP%20User%20Manual.pdf#page=124",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "contact": {
+      "sourceUrl": "https://sspensions.ap.gov.in/ssp/Home/ContactUs",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "status": {
+      "sourceUrl": "https://apseva.ap.gov.in/",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": null
+    },
+    "payment": {
+      "sourceUrl": "https://sspensions.ap.gov.in/SSP/Home/Index",
+      "lastChecked": "2026-12-27",
+      "effectiveDate": "2024-07"
+    }
+  },
+  "age": {
+    "exception": 50,
+    "standard": 60,
+    "district": 65,
+    "sources": [
+      "exceptions",
+      "portal",
+      "district"
+    ]
+  },
+  "rules": {
+    "income": {
+      "expected": true,
+      "ifMismatch": "fail",
+      "sources": [
+        "order"
+      ]
+    },
+    "power": {
+      "expected": true,
+      "ifMismatch": "fail",
+      "sources": [
+        "order"
+      ]
+    },
+    "property": {
+      "expected": false,
+      "ifMismatch": "fail",
+      "sources": [
+        "order"
+      ]
+    },
+    "vehicle": {
+      "expected": false,
+      "ifMismatch": "fail",
+      "sources": [
+        "order"
+      ]
+    },
+    "government": {
+      "expected": false,
+      "ifMismatch": "fail",
+      "sources": [
+        "order",
+        "portal"
+      ]
+    },
+    "tax": {
+      "expected": false,
+      "ifMismatch": "fail",
+      "sources": [
+        "order",
+        "portal"
+      ]
+    },
+    "ration": {
+      "expected": true,
+      "ifMismatch": "review",
+      "sources": [
+        "portal",
+        "district"
+      ]
+    },
+    "land": {
+      "expected": false,
+      "ifMismatch": "review",
+      "sources": [
+        "order",
+        "portal"
+      ]
+    },
+    "salary": {
+      "expected": false,
+      "ifMismatch": "review",
+      "sources": [
+        "portal",
+        "order"
+      ]
+    },
+    "pension": {
+      "expected": false,
+      "ifMismatch": "review",
+      "sources": [
+        "exceptions",
+        "manual"
+      ]
+    },
+    "resident": {
+      "expected": true,
+      "ifMismatch": "review",
+      "sources": [
+        "portal",
+        "district"
+      ]
+    },
+    "support": {
+      "expected": true,
+      "ifMismatch": "review",
+      "sources": [
+        "portal",
+        "district"
+      ]
+    },
+    "covered": {
+      "expected": false,
+      "ifMismatch": "review",
+      "sources": [
+        "portal",
+        "district"
+      ]
+    }
+  },
+  "documents": {
+    "ageProof": [
+      "papers",
+      "order"
+    ],
+    "incomeProof": [
+      "papers"
+    ],
+    "landProof": [
+      "papers"
+    ],
+    "whiteCard": [
+      "district",
+      "portal"
+    ]
+  },
+  "steps": {
+    "online": [
+      "manual"
+    ],
+    "office": [
+      "manual",
+      "papers"
+    ],
+    "documents": [
+      "papers",
+      "district"
+    ],
+    "timing": [
+      "manual"
+    ],
+    "track": [
+      "manual",
+      "status"
+    ],
+    "receive": [
+      "card",
+      "portal"
+    ],
+    "amount": [
+      "payment",
+      "district"
+    ],
+    "help": [
+      "contact"
+    ]
+  }
+}

@@ -1,3 +1,5 @@
+import type { PensionRow } from "../../domain/pension";
+import { PensionPlan } from "../pension/Pension";
 import { encodeSheet } from "../../domain/continuation";
 import { planVisits } from "../../domain/visits";
 import { Priorities, officeName } from "../visit-planner/Priorities";
@@ -113,7 +115,8 @@ function FamilyPlan({checks,t,sample}: {checks: MemberCheck[]; t: Messages; samp
   </div>;
 }
 
-export function ActionSheet({ checks, sample, returnTo, back }: {
+export function ActionSheet({ pensionRows, checks, sample, returnTo, back }: {
+  pensionRows: PensionRow[];
   checks: MemberCheck[]; sample: boolean; returnTo: "visit planner" | "family summary" | "results"; back: () => void;
 }) {
   const ui = useMessages();
@@ -148,6 +151,7 @@ export function ActionSheet({ checks, sample, returnTo, back }: {
     <Handoff key={locale(t)} checks={checks} t={t} sample={sample} />
     <article className="sheet" lang={te ? "te" : "en"}>
       <FamilyPlan checks={checks} sample={sample} t={t} />
+      <PensionPlan rows={pensionRows} t={t}/>
       {checks.map(check => <MemberPage key={check.number} check={check}
         sample={sample} t={t} />)}
     </article>

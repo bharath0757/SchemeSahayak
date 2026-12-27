@@ -1,3 +1,5 @@
+import type { PensionRow } from "../../domain/pension";
+import { PensionPlan } from "../pension/Pension";
 import { Priorities, officeName } from "./Priorities";
 import { GuideButton } from "../guides/Guide";
 import { useMessages, locale, translate } from "../../i18n/language";
@@ -99,7 +101,8 @@ function Confirmations({ entries, edit }: {
   </section>;
 }
 
-export function VisitPlanner({ checks, sample, back, edit, update, sheet }: {
+export function VisitPlanner({ pensionRows, checks, sample, back, edit, update, sheet }: {
+  pensionRows: PensionRow[];
   checks: MemberCheck[]; sample: boolean; back: () => void;
   edit: (number: number) => void; update: Update; sheet: ReactNode;
 }) {
@@ -136,6 +139,7 @@ export function VisitPlanner({ checks, sample, back, edit, update, sheet }: {
     </p>}
     {stops.map((stop, index) => <Office number={index + 1} key={JSON.stringify(stop.office)} stop={stop} update={update} />)}
     {!!unresolved && <Confirmations entries={confirmations} edit={edit} />}
+    <PensionPlan rows={pensionRows} t={t}/>
     <p className="plan-note">{t.planNote}</p>
   </div>;
 }

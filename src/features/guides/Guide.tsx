@@ -1,3 +1,4 @@
+import { PensionGuide } from "../pension/PensionGuide";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import raw from "../../../data/guides.json";
@@ -144,6 +145,7 @@ export function ClaimDirectory({ schemes }: { schemes: Scheme[] }) {
     {schemes.filter(s => insurance(s.id)).map(s => <GuideButton key={s.id} scheme={s} direct />)}
     <h2>{t.guideOther}</h2>
     {schemes.filter(s => !insurance(s.id)).map(s => <GuideButton key={s.id} scheme={s} direct />)}
+    <PensionGuide />
     <p className="caution">{t.guideWarn}</p>
     <p>{t.independent}</p>
   </div>;

@@ -1,3 +1,4 @@
+import { PensionGuide } from "../features/pension/PensionGuide";
 import { GuideButton } from "../features/guides/Guide";
 import type { Release } from "../services/catalog";
 import { locale, translate, useMessages } from "../i18n/language";
@@ -36,5 +37,6 @@ export function SchemeRules({ release, downloaded, back }: {
           {label} · {new URL(url).hostname} ↗
         </a>)}</div>
     </details>)}
+    <PensionGuide />
   </div>;
 }

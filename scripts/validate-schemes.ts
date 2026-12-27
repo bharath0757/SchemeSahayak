@@ -1,3 +1,4 @@
+import { draftSchema } from "../src/domain/pension.ts";
 import { readFileSync } from "node:fs";
 import { guideBook, instructions, matchesGuide } from "../src/domain/guides.ts";
 import { en } from "../src/i18n/en.ts";
@@ -24,3 +25,10 @@ for (const citation of Object.values(book.sources)) {
   if (citation.lastChecked > today) throw new Error("Future guide review date");
 }
 console.log("Validated guides:", catalog.length, "Source records:", Object.keys(book.sources).length);
+
+const pension = draftSchema.parse(JSON.parse(readFileSync(
+  new URL("../data/drafts/ntr-bharosa-oap.json",import.meta.url),"utf8")));
+if (pension.lastChecked > today || Object.values(pension.sources).some(s => s.lastChecked > today))
+  throw Error("Future pension review date");
+if (catalog.some(s=>s.id===pension.id)) throw Error("Unapproved draft in published catalog");
+console.log("Validated local pension draft:",pension.id, pension.status);

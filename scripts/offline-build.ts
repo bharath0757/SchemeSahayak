@@ -27,7 +27,7 @@ export function offlineBuild() {
         if (chunk.type === "chunk" && (chunk.isEntry ||
           /^assets\/(te|ActionSheet|VisitPlanner|reader)-/.test(chunk.fileName))) include(chunk.fileName);
       }
-      for (const part of ["src/generated/snapshot.json","data/test-profiles/families.json","data/guides.json"]) {
+      for (const part of ["src/generated/snapshot.json","data/test-profiles/families.json","data/guides.json","data/drafts/ntr-bharosa-oap.json"]) {
         const included = [...scripts].some(name => {
           const chunk = bundle[name];
           return chunk?.type === "chunk" && chunk.moduleIds.some(id => id.replaceAll("\\","/").endsWith(part));

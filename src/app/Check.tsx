@@ -1,3 +1,6 @@
+import { assessPensions, forgetApplicant, type PensionState } from "../domain/pension";
+import { pension } from "../features/pension/PensionGuide";
+import { PensionCheck } from "../features/pension/Pension";
 import { useMessages, translate, locale } from "../i18n/language";
 import { useState } from "react";
 import type { VisitPlanner } from "../features/visit-planner/VisitPlanner";
@@ -40,6 +43,9 @@ function PlannerButton({ open }: { open: (component: typeof VisitPlanner) => voi
 export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[] }) {
   const t = useMessages();
   const [members, setMembers] = useState(initial.members);
+  const [draft, setDraft] = useState<PensionState>();
+  const [reviewing,setReviewing] = useState(false);
+  const pensionRows = draft ? assessPensions(pension,members,draft) : [];
   const [selected, setSelected] = useState(initial.members[0]!.number);
   const [view, setView] = useState<View>(!initial.name ? "edit" :
     initial.members.length > 1 ? "summary" : "results");
@@ -59,6 +65,7 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
   }
 
   function show(number: number, next: View) {
+    setReviewing(false);
     setPlanner(undefined);
     setSelected(number);
     setView(next);
@@ -84,7 +91,7 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
     }
   }
 
-  if (Sheet) return <Sheet key={locale(t)} checks={checks} sample={!!initial.name} returnTo={Planner ? "visit planner" : summary ? "family summary" : "results"}
+  if (Sheet) return <Sheet pensionRows={pensionRows} key={locale(t)} checks={checks} sample={!!initial.name} returnTo={Planner ? "visit planner" : summary ? "family summary" : "results"}
     back={() => { setSheet(undefined); focusTop(); }} />;
 
   const print = <>
@@ -95,7 +102,7 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
     {printState === "failed" && <p role="alert">{t.sheetError}</p>}
   </>;
 
-  if (Planner) return <Planner checks={checks} sample={!!initial.name}
+  if (Planner) return <Planner pensionRows={pensionRows} checks={checks} sample={!!initial.name}
     back={() => show(selected, view)} edit={number => show(number, "edit")} sheet={print}
     update={(number, id, value) => setMembers(members.map(m => m.number === number
       ? { ...m, documents: { ...m.documents, [id]: value } } : m))} />;
@@ -104,6 +111,22 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
     setPlanner(() => component);
     focusTop();
   }} />;
+  if (reviewing && draft) return <div className="draft-review">
+    <button className="text-link" onClick={()=>show(selected,view)}>{summary ? t.backSummary : t.backResults}</button>
+    <h1>{t.pension.title}</h1>
+    <PensionCheck rows={pensionRows} state={draft} update={setDraft} editAge={number=>show(number,"edit")} />
+    <div className="decision-tools">{planner}{print}</div>
+  </div>;
+
+  const draftButton = <button className="pension-open" onClick={()=>{
+    setDraft(draft ?? {household:{},people:{},papers:{}});
+    setReviewing(true);
+    focusTop();
+  }}>
+    <span>{t.pension.title}</span>
+    <strong>{pension.names[locale(t)]}</strong>
+    <span>{t.pension.start} →</span>
+  </button>;
   const addControl = members.length < memberLimit
     ? <button className="add" onClick={add}><span aria-hidden="true">＋ </span>{t.add}</button>
     : <span>{t.full}</span>;
@@ -135,6 +158,7 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
       <div className="sr-only"><Counts results={results} /></div>
     </> : <>
       {summary ? <FamilySummary checks={checks} show={show} remove={number => {
+        if (draft) setDraft(forgetApplicant(draft,number));
         const next = removeMember(members, number);
         setMembers(next);
         show(next[0]!.number, "summary");
@@ -149,10 +173,11 @@ export function Check({ initial, schemes }: { initial: Family; schemes: Scheme[]
           <button onClick={() => show(selected, "summary")}>{t.summary}</button>
           {addControl}
         </div>
+        {draftButton}
         <Results key={selected} results={results}
           update={(id, v) => update({ documents: { ...person.documents, [id]: v } })} />
       </>}
-      {summary && <div className="actions family-bar">{addControl}</div>}
+      {summary && <><div className="actions family-bar">{addControl}</div>{draftButton}</>}
       <div className="decision-tools">{planner}{print}</div>
     </>}
   </div>;
