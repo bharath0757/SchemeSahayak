@@ -82,3 +82,43 @@ test("only likely matches create visits, and confirming an answer updates the pl
   await expect(page.locator(".visit")).toHaveCount(0);
   await expect(confirm).toHaveCount(0);
 });
+
+test("an uncertain PMSBY enrolment stays out of visits and the restored checklist", async ({ page, context }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/");
+  await expect(page.locator(".offline-ready")).toBeVisible({ timeout: 15000 });
+  await page.getByText("Shopkeeper", { exact: true }).click();
+  const accident = "Pradhan Mantri Suraksha Bima Yojana";
+  const outcome = page.locator(".result").filter({ hasText: accident }).locator(".badge");
+  await expect(outcome).toHaveText("Likely eligible");
+  await button(page, "Edit answers").click();
+  await advanceTo(page, /already have PMSBY/);
+  await button(page, "Not sure").click();
+  await button(page, "View results").click();
+  await expect(outcome).toHaveText("Need more information");
+  await button(page, "Visit planner").click();
+  await expect(page.getByRole("region", { name: "Things to confirm" })).toContainText(accident);
+  await expect(bank(page)).toContainText("PMJJBY enrolment and consent form");
+  await expect(bank(page)).not.toContainText("PMSBY");
+  await expect(bank(page)).not.toContainText(accident);
+  await expect(centre(page)).toContainText("Savings or Jan Dhan account passbook");
+
+  // Restore the sheet QR image after losing both connectivity and visit state.
+  await button(page, "Open action sheet").click();
+  const buffer = await page.locator(".continue-code svg").screenshot();
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByRole("button", { name: /Continue a previous visit/ }).click();
+  await page.locator(".scanner input[type=file]").setInputFiles({
+    name: "shopkeeper.png", mimeType: "image/png", buffer,
+  });
+  const pending = page.getByRole("checkbox", { name: /passbook/ });
+  await expect(pending).toBeVisible();
+  await expect(page.locator(".scanner")).toContainText("Atal Pension Yojana");
+  await expect(page.locator(".scanner")).not.toContainText(accident);
+  await expect(page.locator(".scanner")).toContainText("An online check was not possible");
+  await button(page, "Next family").last().click();
+  await page.getByRole("button", { name: /Continue a previous visit/ }).click();
+  await expect(page.locator(".scanner input[type=file]")).toBeAttached();
+  await expect(pending).toHaveCount(0);
+});
