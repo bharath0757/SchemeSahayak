@@ -4,7 +4,7 @@
 
 [Try the checker](https://schemesahayak.amplify.app) · [Submission guide](docs/submission.md) · [Security](SECURITY.md) · [Owner review](docs/owner-review.md)
 
-[Final production checks](docs/evidence/final-release.md) · [Architecture](docs/architecture.md) · [Preview](https://preview-ljj4--schemesahayak.amplify.app)
+[Production checks](docs/evidence/telugu-approval.md) · [Architecture](docs/architecture.md) · [Preview](https://preview-ljj4--schemesahayak.amplify.app)
 
 Solo entry by G Bharath for AWS Amplify Your Ideas · **#social-good**
 
@@ -35,15 +35,15 @@ The two environments now match in catalog revision and content, but they are sep
 
 **Separate local draft — not included in the eight published schemes** · Choose **Retired couple** and open **NTR Bharosa · Old Age Pension** for a separate Andhra Pradesh household check. [Review the sources, decisions and draft Telugu](docs/evidence/ntr-bharosa.md). The office must confirm disputed cases.
 
-## Quick demo
+## Try one family
 
-1. Choose **Check existing insurance**, then **Try the invented passbook**. Tap its highlighted debit. The result is only **Possible cover found. Confirm with your bank.** A matching debit is not confirmation. Enter an invented observation to see the separate Family Cover Card.
-2. Return home. Choose **Shopkeeper** and open the trader pension details. Mark its missing passbook **Ready**. The checklist changes; eligibility does not. Edit the age or select **Not sure** to see which rule changes the result.
-3. Open the **Visit planner** and read the ranked actions, which count distinct applications and prioritise nearby entry-age limits. Open the **Family Action Sheet**, switch to Telugu and preview printing. Scan its main continuation QR from another screen or an image via **Continue a previous visit**.
-4. Choose **Get help with a claim** from home for PMJJBY or PMSBY guidance without filling the questionnaire. Enrolment and claims are separate. Never share an OTP or PIN. The factual guidance remains draft.
-5. Choose **Next family** to clear the visit. Try **Three generations** to see individual results and shared visits.
+1. Open **Check existing insurance → Try the invented passbook**. Tap the June ₹20 debit. It could be PMSBY. Only the provider can confirm active cover.
+2. Go back and load **Shopkeeper**. This independent example assumes no PMSBY enrolment. Choose **Edit answers**, advance to the existing PMSBY question and select **Not sure → View results**. On catalog 6 the likely matches fall from four to three. PMSBY moves to **Things to confirm** in the **Visit planner**. The missing passbook remains a task for the trader pension.
+3. Open the **Family Action Sheet**. Save the main QR image from this invented case. Once **Ready offline** appears, disconnect and reload. Choose **Continue a previous visit** and select that image. The pending passbook returns without the family's answers. Choose **Next family** to clear it.
 
-For the competition recording, use the [passbook-first demo script](docs/demo.md) and [article draft](docs/builder-article.md).
+**Get help with a claim** opens the PMJJBY and PMSBY guidance directly. Factual guides are draft. Never share an OTP or PIN. To try multiple members, choose **Three generations**.
+
+See the [recording script](docs/demo.md), [article draft](docs/builder-article.md), [volunteer pilot](docs/pilot.md) and [source decisions awaiting review](docs/source-decisions.md).
 
 For an offline demonstration, wait for **Ready offline**, disconnect, then reload the same URL. The status requires checked copies of this build’s rules, guides, samples, fonts, Telugu dictionary, visit planner, scanner and print files. Cached rules may be old. Government portals and reports need a connection. If a file is missing, reconnect and select **Repair offline files**. An update waits for open visits to finish. Close all app tabs and reopen after finishing the family.
 
@@ -126,7 +126,7 @@ The action sheet uses `qrcode.react` 4.2.0 for printable SVG codes without a net
 
 ## Measured results
 
-[CI run 52340601328](https://github.com/bharath0757/SchemeSahayak/actions/runs/52340601328) passed for the Telugu-approved application code and migrations deployed to preview and production. The following are recorded CI measurements, not estimates. [Release evidence](docs/evidence/telugu-approval.md) distinguishes CI tests from the separate live checks and owner-reported database lint.
+[CI run 52345103489](https://github.com/bharath0757/SchemeSahayak/actions/runs/52345103489) passed after adding [the uncertain insurance and offline restoration test](tests/e2e/planner.spec.ts). Application code and migrations were unchanged from the [verified production release](docs/evidence/telugu-approval.md). The table reports measurements from this CI run.
 
 | Check | Result |
 | --- | --- |
@@ -134,8 +134,8 @@ The action sheet uses `qrcode.react` 4.2.0 for printable SVG codes without a net
 | Validated data | 8 schemes, 8 guides, 37 guide source records; separate AP draft |
 | Unit tests | 109 passed |
 | Domain coverage | 100% statements, functions and lines; 98.66% branches |
-| End-to-end tests | 41 passed, 3 conditional skips on unconfigured build; 34 passed on SDK-configured build |
-| Eight-scheme evaluation | 0.868 ms p95 on CI |
+| End-to-end tests | 42 passed, 3 conditional skips on unconfigured build, 35 passed on SDK-configured build |
+| Eight-scheme evaluation | 0.500 ms p95 on CI |
 | Initial JS with SDK configured | 170,036 gzip bytes (<200 KB) |
 | Mobile Lighthouse 13.9.1 | Performance 99, accessibility 100 |
 | npm audit | 0 vulnerabilities reported |

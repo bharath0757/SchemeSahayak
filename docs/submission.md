@@ -4,6 +4,16 @@
 
 Feature freeze 8 January 2027. Target submit 14 January. The [AWS Builder Center competition page](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas?tab=rules), rechecked on 28 December, lists the hard deadline as 15 January 2027, 11:59 PM PST (16 January 2027, 1:29 PM IST). Recheck the complete official rules before submitting. Only the participant can attest to eligibility, originality and rights.
 
+## Work plan
+
+| When | Owner and action | Evidence of completion |
+| --- | --- | --- |
+| 28 December | Engineering checked revision 6 with an uncertain insurance answer, verified offline QR image restore and added a repeatable browser test. | [Passing CI](https://github.com/bharath0757/SchemeSahayak/actions/runs/52345103489) and [rehearsal notes](demo.md) |
+| By 8 January | Owner reviews [four proposed wording changes and the trader exclusion](source-decisions.md). Keep unresolved claims out of the demo. Any approved factual fix requires tests and preview review before a production decision. | Record item IDs, source decisions and translation approval. No new features. |
+| 9–11 January | Owner runs the [two-person pilot](pilot.md) and phone checks below using invented data. | Four attempts, mistakes and confusion recorded privately, plus camera, image and print checks. |
+| 12–13 January | Owner records the demo, checks the actual bill, confirms first-person claims and publishes the video and article. | Signed-out links, final video under three minutes, article at least 500 words, actual cost and period. |
+| 14 January | Owner submits to Builder Center and tests the public links once more. | Keep the confirmation privately and monitor app availability through judging. |
+
 ## Copy for the project form
 
 **Title** — SchemeSahayak
@@ -21,7 +31,7 @@ Feature freeze 8 January 2027. Target submit 14 January. The [AWS Builder Center
 | [Builder Center article](builder-article.md) | Draft over 500 words; confirm author statements and add video link |
 | Running cost | Published Basic price USD 0/month; owner must confirm actual plan and billed project amount |
 | [Owner review](owner-review.md) | Publication of 8 screening records approved; factual wording and guide review pending; Telugu approved for eight schemes; NTR Bharosa remains draft |
-| Pilot | Not conducted or measured; use blank sheet below |
+| Pilot | Not conducted or measured; use the [blank pilot sheet](pilot.md) |
 
 ## Final phone checks
 
@@ -48,28 +58,11 @@ Use the public production URL in a fresh signed-out browser. Do not use real fam
 - [ ] Verify eligibility and registration; submit all required public links and proof before the deadline. Save the confirmation privately.
 - [ ] Check the public app in a fresh signed-out browser during judging and monitor Basic allowances. Do not enable paid capacity.
 
-## Pilot sheet — no results yet
+## Pilot and source review
 
-**Purpose:** Compare retrieval of information and checklist creation, not official eligibility or health/insurance decisions. Use the same fabricated family on both routes. Use the Shopkeeper sample's fixed answers plus the invented passbook observation. Create a reference rubric from the checked official sources and confirm ambiguities before timing; leave uncertain facts marked “confirm with provider”. No participant names, real family data, contact details or bank identifiers.
-
-Give both participants the same task: identify possible matches, one eligibility uncertainty, missing papers, where to go, and what to ask about the invented insurance debit. One participant starts with official sources and then uses the app; the other uses the app first and official pages second. Use equivalent instructions and a stopwatch. Record confusion and mistakes according to a consistent rubric. The second attempt can benefit from practice; swapped order reduces but cannot eliminate that effect. Use separate sessions and clear the app between attempts. Do not make causal or population-wide claims from a tiny pilot.
-
-| Anonymous participant | Order | Method | Time (seconds) | Missed/incorrect actions | Confusion notes |
-| --- | --- | --- | --- | --- | --- |
-| A | 1 | Official pages | | | |
-| A | 2 | SchemeSahayak | | | |
-| B | 1 | SchemeSahayak | | | |
-| B | 2 | Official pages | | | |
-
-Reference rubric, observations and actual totals (owner to fill after pilot):
-
-| Item | Result / note |
-| --- | --- |
-| Rubric version and source review date | |
-| Official pages baseline time and mistakes | |
-| App time and mistakes | |
-| Common confusion or unexpected behaviour | |
-| Limits and lessons | |
+- [ ] Use the [participant card, scoring key and blank results sheet](pilot.md). Report the two paired outcomes separately and leave any unobserved results blank.
+- [ ] Review the [age boundaries, pension exclusions and trader link](source-decisions.md). Record approval per item before changing published content. These open factual decisions are separate from prior Telugu approval.
+- [ ] Confirm the billing period, Basic plan and actual attributable amount. Remove private billing details from any public evidence.
 
 ## Release and maintenance
 

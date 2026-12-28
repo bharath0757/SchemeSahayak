@@ -1,44 +1,52 @@
 # SchemeSahayak demo recording
 
-**Target 2:45 (strictly under 3:00)**. Record the production site after confirming the checklist below. One invented family, the Shopkeeper example, throughout. Treat the supplied invented passbook as an illustration for member 1 of that same family; no real passbooks or family data. The timing is a proposed recording schedule, not a measured final video.
+**Target 2:40, strictly under 3:00.** The timings are a rehearsal plan. Measure the exported video before uploading. Use the [live app](https://schemesahayak.amplify.app) signed out, at a legible phone width. One invented shopkeeper appears throughout. The family remembers a debit but has left the physical passbook at home.
 
-## Narration and screen actions
+## Prepare the take
 
-### 0:00–0:27 · Start with Passbook Detective
+- Wait for Ready offline. Open Scheme rules and verify Downloaded schemes, catalog 6. Pre-open Check existing insurance → Try the invented passbook.
+- The sample passbook and Shopkeeper answers are independent examples. The sample assumes no PMSBY enrolment. For this story the answer is unknown. Show the manual correction. Never imply the app read a bank account or carried observations into the form.
+- Rehearse the edit and record a clean cut past unchanged questions. Leave the trader passbook missing so there is a pending item to restore. Save only the invented sheet's **main continuation QR** as an image, with the complete white margin. The source codes serve a different purpose.
 
-Pre-open **Check existing insurance**, choose **Try the invented passbook**, and frame its ruled rows and highlighted June 2026 debit. Tap the row.
+## 0:00–0:24 · An unfamiliar debit
 
-“Imagine a volunteer finds this debit in a family's passbook. It might be insurance, but an amount cannot confirm cover. I’m G Bharath, and this is SchemeSahayak, my Social Good entry for the AWS Amplify Your Ideas competition. Everything here is invented.”
+Tap the June 2026 ₹20 row and hold the bank confirmation message on screen.
 
-### 0:27–0:50 · Show the next question, not a promise
+> This shopkeeper remembers a twenty-rupee debit. Does that mean the family has accident insurance? We can't tell from the amount. I'm G Bharath, and this is SchemeSahayak, my entry for the AWS Amplify Your Ideas competition. This family and passbook are invented.
 
-Point to “Possible cover found. Confirm with your bank.” In the form, enter the same invented ₹20 June 2026 observation for member 1, account 1. Open **Family Cover Card**.
+## 0:24–0:57 · Make uncertainty visible
 
-“The Cover Card tells the volunteer what to ask the bank about the insurer, renewal and nominee. The claim guidance is available immediately, without first qualifying for anything. The debit never verifies insurance.”
+Go Back → Shopkeeper → Edit answers. Cut to the question “Do they already have PMSBY accident insurance?” It was step 17 on revision 6. Tap Not sure → View results. Pause over the three counts and the PMSBY result.
 
-### 0:50–1:22 · Return home and load Shopkeeper
+> The volunteer has a question for the bank. Is there an active policy, and what dates does it cover? The sample assumes no existing insurance under PMSBY. I'll change that answer to ‘Not sure’. Now three schemes look likely, one needs more information, and four don't match. We won't put another accident insurance application on the family's list.
 
-Use the same invented family, not a new unrelated sample. Open the trader pension result and passbook checklist. Mark the passbook ready.
+## 0:57–1:27 · What to bring
 
-“Let's check welfare schemes for this same invented family. The app screens eight published schemes on the phone. A missing passbook is a document issue, not an eligibility failure. When I mark it ready, the checklist changes, not the decision. These are likely matches, with official sources and reasons.”
+Expand the trader pension result. Show the missing passbook, provider warning and official source link. Open Visit planner, point to the two bank applications, then the Common Service Centre and Things to confirm.
 
-### 1:22–1:48 · Rank actions and preview the family sheet
+> The family left their passbook at home. The trader pension still looks possible. They can collect the passbook before visiting the Common Service Centre. The planner puts the bank first because that visit helps two applications. The volunteer can ask about the uncertain insurance at the same time.
 
-Open Visit planner. Point to ranked actions and the reason for a priority. Open the Family Action Sheet.
+## 1:27–1:57 · Give the family a sheet
 
-“The planner groups visits and ranks actions that help the most distinct applications, then the nearest entry-age limit. The family sheet gives the volunteer a practical next step. It is not an official certificate.”
+Open the action sheet. Show its warning and continuation QR. Capture the QR from this case. Switch to Telugu and pause on the checklist. Do not film browser or operating-system controls.
 
-### 1:48–2:16 · Show a real offline reload
+> The family can take home a checklist in Telugu. Anyone scanning the code can see the listed schemes and pending documents, so ask permission first. It leaves out the family's answers and the insurance observation. The cover notes stay separate.
 
-Wait for Ready offline before recording this section. Disconnect outside the frame and reload the same URL. Open Scheme rules and show the live downloaded catalog revision 6. Reload clears visit data, so reopen the same Shopkeeper example. Switch the sheet to Telugu.
+## 1:57–2:28 · Return without a connection
 
-“After a successful first load, I can disconnect and reload. The public rules and print files are available offline. Here is the current downloaded catalog and the same family's checklist in Telugu. Government portals still need internet, and cached rules can be old.”
+Disconnect outside the frame and reload. Open Continue a previous visit and select the saved QR image. Show the offline warning, restored trader passbook and absence of a PMSBY application. Tick the item only now, as if the family has returned with it.
 
-### 2:16–2:45 · Continue the visit, clear and finish
+> The family comes back with the passbook. The connection is gone, and the answers were cleared on reload. Watch what happens when I scan their sheet. Here's the pending item. The app can compare versions on this phone, but it can't check for newer rules online. We still need the bank's answer.
 
-Briefly show the continuation QR; if QR image restore is fast in rehearsal, use a prepared screenshot of this invented sheet through Continue a previous visit. Otherwise show the scanner's two input options. Next family clears the checklist.
+## 2:28–2:40 · Close the visit
 
-“The continuation QR restores a checklist, not answers or passbook observations. Anyone scanning it can see the listed schemes and documents. Family answers remain on the device and Next family clears them. AWS Amplify Gen 3 provides hosting, Postgres and the Data API on the Basic plan. SchemeSahayak: from eligibility to action.”
+Tap Next family. End on the four home choices.
+
+> AWS Amplify hosts the app and serves the reviewed catalog. The phone runs the checks. Next family clears the visit. That's SchemeSahayak, from eligibility to action.
+
+## Rehearsal evidence
+
+The 28 December 2026 signed-out production walkthrough at 360 × 800 checked the ₹20 sample, the change from four likely matches to three, the planner and the Telugu sheet. A separate browser run restored the edited sheet's QR image offline, found the pending passbook and cleared the checklist with Next family. The [browser test](../tests/e2e/planner.spec.ts) covers the edit, planner and image restore. This evidence excludes physical scanning, recorded narration and final runtime.
 
 ## Suggested title
 
