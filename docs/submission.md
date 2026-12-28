@@ -13,10 +13,10 @@ Feature freeze 8 January 2027. Target submit 14 January. The [AWS Builder Center
 | Submission item | State |
 | --- | --- |
 | Category | #social-good |
-| [Public app](https://schemesahayak.amplify.app) | Verified in fresh browser — 8 records, downloaded revision 4; Telugu-approved revision 6 requires production approval |
+| [Public app](https://schemesahayak.amplify.app) | Verified in fresh browser — 8 Telugu-approved records, downloaded revision 6 |
 | [Public repository](https://github.com/bharath0757/SchemeSahayak) | Main; [MIT licence](../LICENSE); [README](../README.md) |
 | [Amplify skill evidence](evidence/phase-1.md) | Installed and used, documented commands and checksum |
-| [Release evidence](evidence/final-release.md) | Production deployed and independently checked; database lint warnings documented |
+| [Release evidence](evidence/telugu-approval.md) | Production deployed and independently checked; database lint warnings documented |
 | [Video recording guide](demo.md) | Draft ready; record and add public URL |
 | [Builder Center article](builder-article.md) | Draft over 500 words; confirm author statements and add video link |
 | Running cost | Published Basic price USD 0/month; owner must confirm actual plan and billed project amount |
@@ -31,7 +31,7 @@ Use the public production URL in a fresh signed-out browser. Do not use real fam
 - [ ] Check existing insurance: invented passbook, possible-cover warning, bank questions, separate Cover Card and reset. Never suggest insurance is confirmed.
 - [ ] Get help with a claim: both PMJJBY and PMSBY paths without filling a questionnaire. Never enter or share an OTP or PIN.
 - [ ] Continue a previous visit: make an invented sheet, scan its primary QR by camera, then choose a saved image of the same code. Check the privacy warning, restored checklist and rule versions. Confirm links do not open automatically.
-- [ ] Scheme rules: eight downloaded records, catalog revision 4 on production or revision 6 after the new release is approved, source links and dates. Wait for Ready offline, turn connectivity off, reload and repeat the four paths. Confirm portals need a connection. Repair missing files only when online.
+- [ ] Scheme rules: eight downloaded records, catalog revision 6 on production, source links and dates. Wait for Ready offline, turn connectivity off, reload and repeat the four paths. Confirm portals need a connection. Repair missing files only when online.
 - [ ] English and Telugu: inspect text, line breaks, buttons and focus. Use a fluent reader. Check local Telugu voice only when available.
 - [ ] Print preview the sheet and Cover Card in both languages. Inspect clean page breaks, grayscale labels, disclaimer, QR readability and separation of insurance from the family sheet.
 - [ ] Review share/copy preview with permission. Confirm no ages, incomes, relations or passbook observations. Cancel sharing and confirm it does not copy automatically.
@@ -73,4 +73,4 @@ Reference rubric, observations and actual totals (owner to fill after pilot):
 
 ## Release and maintenance
 
-The 28 December owner-run production deployment and database lint are complete (see [evidence](evidence/final-release.md)). No redeploy is needed for documentation-only edits. For future releases, use [catalog publishing](publish-catalog.md). Never edit an applied migration or deploy a new revision to production without approval.
+The 28 December owner-run production deployment l585jvdb3s (catalog revision 6) and database lint are complete (see [evidence](evidence/telugu-approval.md)). No redeploy is needed for documentation-only edits. For future releases, use [catalog publishing](publish-catalog.md). Never edit an applied migration or deploy a new revision to production without approval.

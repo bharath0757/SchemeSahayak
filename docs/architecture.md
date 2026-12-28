@@ -1,6 +1,6 @@
 # SchemeSahayak architecture
 
-**Source release 6 (preview verified; production approval pending)** — eight Telugu-approved public screening records; bundled fallback revision 5. Production remains on revision 4 until approved. NTR Bharosa remains a separate local draft, and factual guides remain draft.
+**Live release 6 (preview and production verified)** — eight Telugu-approved public screening records; bundled fallback revision 5. NTR Bharosa remains a separate local draft, and factual guides remain draft.
 
 ## System architecture
 
@@ -98,7 +98,7 @@ flowchart TD
   PR --> X["One reviewed published release · RLS"]
 ```
 
-The release generator and snapshot share the same loader. Revision 6 matches bundle revision 5: the eight Telugu review flags are false and each record version is incremented; the rules, sources, dates, document requirements and instructions are unchanged. The guide version links are updated while guide status stays draft. The migration retires earlier published rows and inserts the reviewed release atomically. A unique partial index enforces one published row; RLS exposes only published and reviewed rows. A separate guarded migration removes the two synthetic access probe rows and table. Earlier applied migrations remain unchanged. See [release process](publish-catalog.md), [owner review](owner-review.md) and [production evidence](evidence/final-release.md).
+The release generator and snapshot share the same loader. Revision 6 matches bundle revision 5: the eight Telugu review flags are false and each record version is incremented; the rules, sources, dates, document requirements and instructions are unchanged. The guide version links are updated while guide status stays draft. The migration retires earlier published rows and inserts the reviewed release atomically. A unique partial index enforces one published row; RLS exposes only published and reviewed rows. A separate guarded migration removes the two synthetic access probe rows and table. Earlier applied migrations remain unchanged. See [release process](publish-catalog.md), [owner review](owner-review.md) and [production evidence](evidence/telugu-approval.md).
 
 ## Offline and fallback
 

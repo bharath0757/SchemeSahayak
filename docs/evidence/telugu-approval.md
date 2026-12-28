@@ -18,7 +18,7 @@ The direct language switch, results, print and shared checklist no longer label 
 
 ## Verification and rollout checkpoint
 
-The source and new migration are deployed to **preview only**. Production remains at revision 4 until a separate approval. The local dependency cache was incomplete (`ENOTCACHED` from `npm ci --offline`); full checks are run through GitHub Actions. No real family data, new service or plan change is involved. The local CLI credential check (`aws amplifygen3 app list`) could not reach STS, so the owner ran the preview deploy and DB lint from their unrestricted PowerShell. Live verification and the owner's separate lint transcript are recorded below. Do not redeploy to production without explicit owner approval.
+At the preview checkpoint, production remained at revision 4 until separate owner approval. The owner subsequently approved and deployed revision 6 to production (see below). The local dependency cache was incomplete (`ENOTCACHED` from `npm ci --offline`); full checks are run through GitHub Actions. No real family data, new service or plan change is involved. The local CLI credential check (`aws amplifygen3 app list`) could not reach STS, so the owner ran the preview deploy and DB lint from their unrestricted PowerShell. Live verification and the owner's separate lint transcript are recorded below. Do not redeploy to production without explicit owner approval.
 
 ## CI results (28 December 2026)
 
@@ -60,4 +60,24 @@ The owner then ran `aws amplifygen3 db lint --env preview`. It verified local ba
 
 An independent fresh signed-out browser rechecked both URLs after this redeployment. Preview hosting and catalog GET returned HTTP 200, one reviewed revision 6 row contained eight false Telugu flags, and Scheme rules reported Downloaded schemes / Catalog version 6 both online and after service-worker reload offline. Production hosting and catalog GET remained HTTP 200, with one reviewed revision 4 row and all eight original true flags; its offline reload also retained revision 4.
 
-**Stop here for explicit production approval.** No actual family data was used; physical phone and print checks still need owner review.
+## Approved production release — 28 December 2026
+
+The owner explicitly approved production after the preview checkpoint and ran `aws amplifygen3 deploy --env production` from the tested local source. Deployment **l585jvdb3s** succeeded in 31 seconds (migration 22s, build 5.7s, deployment 1.5s). The backend reported READY on branch `production`: one migration applied (`20261228164143_publish_reviewed_catalog_v6`), six skipped, health HTTP 200 and hosting HTTP 200. The official AWS `ListDeploymentsForEnvironment` API independently confirmed the deployment's SUCCEEDED status. No additional deployment was performed.
+
+The owner separately ran `aws amplifygen3 db lint --env production`; verified backend image 1.2.1; result `(0 rows)`. Catalog and security checks ran. The warning that `plpgsql_check` is not installed means PL/pgSQL function checks were skipped. This does not constitute an exhaustive function audit.
+
+Fresh signed-out Playwright contexts (360 × 800 CSS pixels) reported:
+
+| Check | Production | Preview |
+| --- | --- | --- |
+| Hosting and public catalog GET | HTTP 200 / 200 | HTTP 200 / 200 |
+| Reviewed rows | 1 | 1 |
+| Revision | 6 | 6 |
+| Scheme count | 8 | 8 |
+| All eight Telugu flags false | Yes | Yes |
+| Canonical records match the generated SQL payload | Yes | Yes |
+| Scheme rules | Downloaded schemes / Catalog version 6 | Downloaded schemes / Catalog version 6 |
+
+In production, all four home choices were visible. The invented Shopkeeper returned four likely eligible and four not eligible results. No generic Telugu draft notice appeared on the language selector, results, Telugu sheet or checklist share text; the separate NTR draft still displayed both draft and demo notices. Print-medium Telugu content was visible. After disabling connectivity, the page reloaded through the service worker, retained downloaded revision 6 and used the `scheme-public-v3` cache. A separate fresh context opened Passbook Detective and the invented passbook, which displayed “PMSBY · Possible cover found. Confirm with your bank.” No user account or report was created.
+
+Production and preview now match at catalog revision 6; they are still isolated environments. Source CI results are unchanged. These checks used invented data and simulated mobile viewport/offline conditions; physical phone, camera, OS-level print/share/voice and field pilot remain manual verification items. No new feature, service or paid plan was introduced.

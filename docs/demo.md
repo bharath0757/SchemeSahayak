@@ -30,7 +30,7 @@ Open Visit planner. Point to ranked actions and the reason for a priority. Open 
 
 ### 1:48–2:16 · Show a real offline reload
 
-Wait for Ready offline before recording this section. Disconnect outside the frame and reload the same URL. Open Scheme rules and show the live downloaded catalog revision (4 until the Telugu-approved release reaches production). Reload clears visit data, so reopen the same Shopkeeper example. Switch the sheet to Telugu.
+Wait for Ready offline before recording this section. Disconnect outside the frame and reload the same URL. Open Scheme rules and show the live downloaded catalog revision 6. Reload clears visit data, so reopen the same Shopkeeper example. Switch the sheet to Telugu.
 
 “After a successful first load, I can disconnect and reload. The public rules and print files are available offline. Here is the current downloaded catalog and the same family's checklist in Telugu. Government portals still need internet, and cached rules can be old.”
 

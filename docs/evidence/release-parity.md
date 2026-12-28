@@ -1,6 +1,6 @@
 # Production and preview parity — 28 December 2026
 
-This read-only check confirms whether the two currently published SchemeSahayak environments serve the same user-facing release. It is separate from the [deployment-day evidence](final-release.md). No deploy, database change, account creation or report submission was performed.
+This historical read-only checkpoint compared the revision 4 deployments. A subsequent revision 6 parity check appears below. It is separate from the [deployment-day evidence](final-release.md). No deploy, database change, account creation or report submission was performed.
 
 ## Environment status
 
@@ -39,3 +39,7 @@ Both environments are on the same verified catalog and tested user-facing releas
 GitHub documentation can be edited without redeploying the two environments. The deployed source checkpoint is [7c669d78](https://github.com/bharath0757/SchemeSahayak/tree/7c669d78c23e7a2585250545f2dc8689ea5dfe1e). The submission-only commit [80a2122](https://github.com/bharath0757/SchemeSahayak/commit/80a2122ecd75c40863b3c14cd7290c626f7a5392) passed [CI run 52243512928](https://github.com/bharath0757/SchemeSahayak/actions/runs/52243512928). It did not change the application or migrations.
 
 References: [official deployment CLI](https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/deploy.html) and [deployment list API](https://docs.aws.amazon.com/cli/latest/reference/amplifygen3-api/list-deployments-for-environment.html).
+
+## Current release — revision 6
+
+After owner approval, production deployment `l585jvdb3s` succeeded; preview deployment `ht2bo4xjm0` was already verified. Independent fresh signed-out browser checks confirmed HTTP 200 for both sites and both public catalog GETs, one reviewed revision 6 row each, eight schemes each, and all eight review flags false. Both full record sets matched the canonical generated migration payload and both rules screens displayed Downloaded schemes / Catalog version 6. Production additionally reopened downloaded revision 6 using the service worker while offline. These checks establish catalog parity but do not assert byte-for-byte identity of all assets or shared accounts/reports. See [Telugu-approved release evidence](telugu-approval.md).

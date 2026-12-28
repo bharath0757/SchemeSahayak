@@ -18,12 +18,12 @@ The app screens up to eight numbered family members across seven Central schemes
 
 | Environment | Public URL | Deployment | Published catalog |
 | --- | --- | --- | --- |
-| **Production — use for judging and the demo** | [schemesahayak.amplify.app](https://schemesahayak.amplify.app) | `zd7sqvochd` | Revision 4, 8 records |
+| **Production — use for judging and the demo** | [schemesahayak.amplify.app](https://schemesahayak.amplify.app) | `l585jvdb3s` | Revision 6, 8 Telugu-approved records |
 | Preview — test before an approved release | [Preview app](https://preview-ljj4--schemesahayak.amplify.app) | `ht2bo4xjm0` | Revision 6, 8 Telugu-approved records |
 
-**Previous parity check (28 December 2026, before Telugu approval):** fresh signed-out browsers loaded both sites and their public Data APIs (HTTP 200), returned identical catalog records and home text, produced identical eligibility statuses for the invented Shopkeeper sample, and reopened revision 4 after an offline reload. At that checkpoint both reported **Downloaded schemes / Catalog version 4**, with bundle revision 3. The owner-approved Telugu interface and catalog revision 6 (bundle 5) are verified on preview, including the latest redeployment `ht2bo4xjm0` and owner-run database lint (0 findings; PL/pgSQL function checks skipped because the extension is unavailable). Production remains unchanged until separately approved. [Telugu approval and compatibility](docs/evidence/telugu-approval.md).
+**Live parity check (28 December 2026):** fresh signed-out browsers loaded both sites and their public Data APIs (HTTP 200). Each returned one reviewed release at revision 6, containing the same eight Telugu-approved records as the generated SQL migration. Both report **Downloaded schemes / Catalog version 6**, with bundled fallback revision 5. Production also retained revision 6 after a service-worker offline reload. Owner-run database lint returned zero rows in both environments; PL/pgSQL function checks were skipped because the extension was unavailable. [Telugu approval, production verification and compatibility](docs/evidence/telugu-approval.md).
 
-The two environments matched at the previous checkpoint and now intentionally differ: preview is revision 6; production is revision 4. They are not the same deployment. Preview uses the `source-upload` backend branch; production uses the separate `production` branch. Their backend origins and hashed entry scripts differ. A new preview release does not automatically update production. Reports and sign-in data should not be expected to transfer between environments. Use production for public links, and preview for testing. See the [live comparison evidence](docs/evidence/release-parity.md).
+The two environments now match in catalog revision and content, but they are separate deployments. Preview uses the `source-upload` backend branch; production uses the separate `production` branch. A new preview release does not automatically update production. Reports and sign-in data should not be expected to transfer between environments. Use production for public links, and preview for testing. See the [live comparison evidence](docs/evidence/release-parity.md).
 
 ## Main features
 
@@ -126,23 +126,23 @@ The action sheet uses `qrcode.react` 4.2.0 for printable SVG codes without a net
 
 ## Measured results
 
-[Deployment CI run 52241473191](https://github.com/bharath0757/SchemeSahayak/actions/runs/52241473191) tested the code deployed on 28 December 2026. The unchanged app code passed again in [CI run 52243512928](https://github.com/bharath0757/SchemeSahayak/actions/runs/52243512928) after the submission documentation update. The results below are from the latter run for the deployed production code, not estimates. The Telugu-approved preview also passed [CI run 52340601328](https://github.com/bharath0757/SchemeSahayak/actions/runs/52340601328): 109 unit tests, 41 default E2E passes (3 conditional skips), 34 SDK-configured passes, 100% domain line coverage, 98.66% branch coverage, 170,036 gzip bytes initial JavaScript, Lighthouse 99/100 performance and 100/100 accessibility. Both archived-client checks passed. See the [new release evidence](docs/evidence/telugu-approval.md).
+[CI run 52340601328](https://github.com/bharath0757/SchemeSahayak/actions/runs/52340601328) passed for the Telugu-approved application code and migrations deployed to preview and production. The following are recorded CI measurements, not estimates. [Release evidence](docs/evidence/telugu-approval.md) distinguishes CI tests from the separate live checks and owner-reported database lint.
 
 | Check | Result |
 | --- | --- |
 | Lint, strict type check, validation, builds, secret scan and SQL policy tests | Passed |
 | Validated data | 8 schemes, 8 guides, 37 guide source records; separate AP draft |
-| Unit tests | 108 passed |
+| Unit tests | 109 passed |
 | Domain coverage | 100% statements, functions and lines; 98.66% branches |
 | End-to-end tests | 41 passed, 3 conditional skips on unconfigured build; 34 passed on SDK-configured build |
-| Eight-scheme evaluation | 0.803 ms p95 on CI |
-| Initial JS with SDK configured | 169,959 gzip bytes (<200 KB) |
+| Eight-scheme evaluation | 0.868 ms p95 on CI |
+| Initial JS with SDK configured | 170,036 gzip bytes (<200 KB) |
 | Mobile Lighthouse 13.9.1 | Performance 99, accessibility 100 |
 | npm audit | 0 vulnerabilities reported |
-| Offline compatibility | Previous five-scheme app retained compatible cache; failed installation preserved active build |
+| Offline compatibility | Previous five- and eight-scheme apps retained compatible caches; successful upgrade used revision 6; failed installation preserved active build |
 | Catalog release protection | Reviewed full-set validation, migration/snapshot equality, isolated rule-change fixture, stale and incomplete-release rejection |
 
-Production deploy **zd7sqvochd** and preview deploy **336madg2di** succeeded. The owner's production database lint returned zero rows (catalog and security checks ran; PL/pgSQL function checks unavailable). A fresh signed-out browser returned one reviewed row containing eight identical screening records, displayed **Downloaded schemes · Catalog version 4**, then reopened that data offline. Hosted browser checks also exercised all four home paths, Telugu print rendering, QR image restoration, reset and claim routes. [Full release evidence](docs/evidence/final-release.md).
+Production deploy **l585jvdb3s** and preview deploy **ht2bo4xjm0** succeeded. The owner's separate database lint returned zero rows in both environments (catalog and security checks ran; PL/pgSQL function checks unavailable). Fresh signed-out browsers returned one reviewed row of eight matching screening records, displayed **Downloaded schemes · Catalog version 6**, and production reopened that data offline. The production smoke check also confirmed the four home choices, the invented Shopkeeper eligibility statuses, approved Telugu results/print/share, the retained NTR draft notice and Passbook Detective's possible-cover warning. [Current release evidence](docs/evidence/telugu-approval.md). Earlier hosted QR, reset and claim-route checks are recorded in the [historical release evidence](docs/evidence/final-release.md).
 
 Lighthouse measured a local SDK-configured build with a dummy backend. Physical phone scanning, native print/share, local Telugu voice quality and assistive technology remain to be reviewed. No field-pilot outcomes have been measured.
 
@@ -185,7 +185,7 @@ Check the production URL in a fresh signed-out browser. Verify the catalog count
 ```mermaid
 flowchart TB
   subgraph Device["Volunteer’s phone (PWA)"]
-    UI["Four home paths · React · English and draft Telugu"]
+    UI["Four home paths · React · English and owner-reviewed Telugu"]
     MEM["Answers and passbook observations in memory"]
     ENG["Pure TypeScript rules and priorities"]
     SHEET["Family sheet · local QR encode and decode"]
@@ -276,7 +276,7 @@ flowchart TD
   PR --> X["One reviewed published release · RLS"]
 ```
 
-The release generator and snapshot share the same loader. Revision 6 matches bundle revision 5: the eight Telugu review flags are false and each record version is incremented; the rules, sources, dates, document requirements and instructions are unchanged. The guide version links are updated while guide status stays draft. The migration retires earlier published rows and inserts the reviewed release atomically. A unique partial index enforces one published row; RLS exposes only published and reviewed rows. A separate guarded migration removes the two synthetic access probe rows and table. Earlier applied migrations remain unchanged. See [release process](docs/publish-catalog.md), [owner review](docs/owner-review.md) and [production evidence](docs/evidence/final-release.md).
+The release generator and snapshot share the same loader. Revision 6 matches bundle revision 5: the eight Telugu review flags are false and each record version is incremented; the rules, sources, dates, document requirements and instructions are unchanged. The guide version links are updated while guide status stays draft. The migration retires earlier published rows and inserts the reviewed release atomically. A unique partial index enforces one published row; RLS exposes only published and reviewed rows. A separate guarded migration removes the two synthetic access probe rows and table. Earlier applied migrations remain unchanged. See [release process](docs/publish-catalog.md), [owner review](docs/owner-review.md) and [production evidence](docs/evidence/telugu-approval.md).
 
 ## Offline and fallback
 
