@@ -56,7 +56,7 @@ jobs:
           (cd .compat && node scripts/build-snapshot.ts && ../node_modules/.bin/vite build)
           node scripts/check-previous.mjs
           node scripts/check-interrupted.mjs
-      - name: Check the previous eight-scheme client against Telugu-approved catalog
+      - name: Check archived revision 4 and 6 clients against the corrected catalog
         env:
           AMPLIFY_BACKEND_URL: https://example.invalid
           AMPLIFY_BACKEND_PUBLISHABLE_KEY: placeholder
@@ -64,6 +64,9 @@ jobs:
           mkdir .compat-v4
           git archive 5bac3461c8a5a1375ca82914c3ad9fee727d7d2d src public data scripts index.html vite.config.ts package.json | tar -x -C .compat-v4
           (cd .compat-v4 && node scripts/build-snapshot.ts && ../node_modules/.bin/vite build)
+          mkdir .compat-v6
+          git archive b2940e08af04c549e850aa5d730076062d897133 src public data scripts index.html vite.config.ts package.json | tar -x -C .compat-v6
+          (cd .compat-v6 && node scripts/build-snapshot.ts && ../node_modules/.bin/vite build)
           node scripts/check-telugu-release.mjs
       - name: Measure built app with mobile Lighthouse
         run: node scripts/performance.mjs
@@ -84,7 +87,7 @@ jobs:
           POSTGRES_CONTAINER: ${{ job.services.database.id }}
         run: |
           cat migrations/*_public_probe.sql migrations/*_public_catalog.sql > /tmp/baseline.sql
-          cat migrations/*_publish_reviewed_catalog_v4.sql migrations/*_retire_synthetic_access_probe.sql migrations/*_publish_reviewed_catalog_v6.sql > /tmp/publication.sql
+          cat migrations/*_publish_reviewed_catalog_v4.sql migrations/*_retire_synthetic_access_probe.sql migrations/*_publish_reviewed_catalog_v6.sql migrations/*_publish_reviewed_catalog_v8.sql > /tmp/publication.sql
           for file in baseline publication; do
             docker cp "/tmp/$file.sql" "$POSTGRES_CONTAINER:/tmp/$file.sql"
           done

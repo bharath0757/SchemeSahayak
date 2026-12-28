@@ -68,8 +68,8 @@ test("corrupt cache falls back to the original release", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText(/Ready offline/)).toBeVisible({ timeout: 15000 });
   await page.evaluate(async () => {
-    const cache = await caches.open("scheme-public-v3");
-    await cache.put("/public-data/catalog-v3.json", Response.json({ revision: 999, schemes: [] }));
+    const cache = await caches.open("scheme-public-v4");
+    await cache.put("/public-data/catalog-v4.json", Response.json({ revision: 999, schemes: [] }));
   });
   await page.context().setOffline(true);
   await page.reload();

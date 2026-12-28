@@ -81,6 +81,8 @@ test("a guide can be closed without losing the family or sending answers", async
   await trader.locator(".guide-button").click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toContainText("₹40 lakh");
+  await expect(dialog).toContainText("A working online enrolment link could not be confirmed");
+  await expect(dialog).not.toContainText("maandhan.in/vyapari");
   await dialog.getByText(en.guideRules).click();
   await expect(dialog.locator(".guide-rules .guide-sources").first()).toBeVisible();
   await check(page);

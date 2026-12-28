@@ -12,7 +12,8 @@
       "field": "age",
       "min": 18,
       "max": 50,
-      "reason": "New applicants must be aged 18–50."
+      "reason": "New applicants must be aged 18–50.",
+      "confirmAtMax": "At age 50, ask the bank or post office to check the entry age using the nearer birthday."
     },
     {
       "field": "participatingAccount",
@@ -40,7 +41,7 @@
     "Ask your participating bank or post office for the enrolment form.",
     "Check the premium and cover dates before signing the debit authorisation."
   ],
-  "sourceUrl": "https://financialservices.gov.in/pmjjby",
-  "lastChecked": "2026-12-26",
-  "version": 3
+  "sourceUrl": "https://jansuraksha.gov.in/Files/PMJJBY/English/Rules.pdf#page=2",
+  "lastChecked": "2026-12-28",
+  "version": 4
 }

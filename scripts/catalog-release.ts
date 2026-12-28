@@ -3,9 +3,9 @@ import type { Scheme } from "../src/domain/schema.ts";
 
 // Approval applies to these records only. Never regenerate an applied file.
 export const plan = {
-  revision: 6,
-  migration: "20261228164143_publish_reviewed_catalog_v6.sql",
-  digest: "af13965afdfee239ce2c2a32df4b871ea28d67ed170094eaf88d9e9530bc89e6",
+  revision: 8,
+  migration: "20261228171926_publish_reviewed_catalog_v8.sql",
+  digest: "0c8f27eeb36ce38c8a2f0646a912dbd86c57e21f16cd4d10bc0029cbe786ca63",
 };
 
 // JSONB can return object keys in a different order. Preserve array order.

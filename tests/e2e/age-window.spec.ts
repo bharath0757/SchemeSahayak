@@ -59,11 +59,32 @@ test("an unanswered condition can be confirmed, and a failing answer removes the
   await age(page).fill("70");
   await click(page, "View results");
   await expect(page.locator(".age-notice")).toHaveCount(1);
-  await expect(page.getByText(/cover end date/)).toHaveCount(1);
+  await expect(page.getByText(/when cover ends/)).toHaveCount(1);
   await click(page, "Edit answers");
   await advanceTo(page, /participating bank/);
   await page.getByRole("group", { name: /participating bank/ }).getByText("No", { exact: true }).click();
   await click(page, "Family summary");
   await expect(page.locator(".age-notice")).toHaveCount(0);
   await expect(page.getByText("5 Not eligible").first()).toBeVisible();
+});
+
+test("offline referrals at 50 and 69 use the approved reason in both languages", async ({ page, context }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/");
+  await expect(page.locator(".offline-ready")).toBeVisible({ timeout: 15000 });
+  await context.setOffline(true);
+  await page.reload();
+  await page.getByText("Shopkeeper", { exact: true }).click();
+  for (const [years, scheme] of [["50", "Jeevan Jyoti"], ["69", "Suraksha Bima"]] as const) {
+    await click(page, "Edit answers");
+    await age(page).fill(years);
+    await click(page, "View results");
+    const result = page.locator(".result").filter({ hasText: scheme });
+    await expect(result.locator(".badge")).toHaveText("Need more information");
+    await expect(result.locator(".age-notice")).toContainText("nearer birthday");
+    await page.locator(".language select").selectOption("te");
+    await expect(page.locator(".result .age-notice")).toContainText("దగ్గరలోని పుట్టినరోజు");
+    await page.locator(".language select").selectOption("en");
+    await expect(result.locator(".age-notice")).toContainText("nearer birthday");
+  }
 });

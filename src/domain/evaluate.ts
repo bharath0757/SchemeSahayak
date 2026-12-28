@@ -1,6 +1,13 @@
 import { answersSchema, catalogSchema, readinessSchema } from "./schema.ts";
 import type { Answers, Rule, Scheme } from "./schema.ts";
 
+// Completed years alone can straddle a nearer-birthday cutoff.
+function ageConfirmation(rule: Extract<Rule, { field: "age" }>, age: number) {
+  if (rule.max === undefined) return undefined;
+  return age === rule.max || (rule.confirmYearBeforeMax && age === rule.max - 1)
+    ? rule.confirmAtMax : undefined;
+}
+
 export function decide(rule: Rule, answers: Answers, excluded: boolean) {
   const value = answers[rule.field];
   if (value == null) return "unknown";
@@ -8,7 +15,7 @@ export function decide(rule: Rule, answers: Answers, excluded: boolean) {
   if ("max" in rule && rule.max !== undefined && value > rule.max) return "fail";
   if (rule.field === "age") {
     if (value < rule.min) return "fail";
-    if (value === rule.max && rule.confirmAtMax) return "confirm";
+    if (ageConfirmation(rule, value)) return "confirm";
   }
   return "pass";
 }
@@ -25,7 +32,7 @@ function entryWindow(scheme: Scheme, age: Answers["age"]): AgeWindow | null {
   // distinguish two age bands here, but cannot tell us the time remaining.
   if (rule?.max === undefined || age == null || age < rule.max - 1) return null;
   const atLimit = age === rule.max;
-  return { limit: rule.max, atLimit, confirmation: atLimit ? rule.confirmAtMax : undefined };
+  return { limit: rule.max, atLimit, confirmation: ageConfirmation(rule, age) };
 }
 
 export function canAsk(field: Rule["field"], answers: Answers) {

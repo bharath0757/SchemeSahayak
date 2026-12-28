@@ -42,8 +42,8 @@ for (const scheme of catalog) {
           expect(check(18).status).toBe(likely);
           const max = { apy: 40, "pm-sym": 40, pmjjby: 50, pmsby: 70, "traders-pension": 40 };
           expect(rule.max).toBe(max[scheme.id as keyof typeof max]);
-          expect(check(rule.max! - 1).status).toBe(likely);
-          const confirm = ["apy", "pmsby"].includes(scheme.id);
+          expect(check(rule.max! - 1).status).toBe(scheme.id === "pmsby" ? need : likely);
+          const confirm = ["apy", "pmsby", "pmjjby"].includes(scheme.id);
           expect(check(rule.max).status).toBe(confirm ? need : likely);
           if (confirm) expect(check(rule.max).reasons[0]?.reason).toBe(rule.confirmAtMax);
         } else if ("max" in rule) {
@@ -84,6 +84,8 @@ test("GSTIN is conditional strictly above 40 lakh", () => {
 const first = catalog[0]!;
 test("reject malformed or duplicate data before evaluating", () => {
   for (const change of [
+    { rules: [{ field: "age", min: 18, max: 70, confirmYearBeforeMax: true, reason: "bad" }] },
+    { rules: [{ field: "age", min: 18, confirmYearBeforeMax: true, confirmAtMax: "check", reason: "bad" }] },
     { version: 0 }, { lastChecked: "2026-02-30" }, { sourceUrl: null },
     { lastChecked: null }, { sourceUrl: "https://gov.in.example.com" },
     { sourceUrl: "https://user@labour.gov.in" }, { extra: true },

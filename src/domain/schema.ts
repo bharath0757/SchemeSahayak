@@ -18,7 +18,10 @@ const rule = z.union([
   z.strictObject({
     field: z.literal("age"), min: age, max: age.optional(), reason: text,
     confirmAtMax: text.optional(),
-  }).refine(r => r.max === undefined ? !r.confirmAtMax : r.min < r.max, "Invalid age range"),
+    confirmYearBeforeMax: z.literal(true).optional(),
+  }).refine(r => r.max === undefined
+    ? !r.confirmAtMax && !r.confirmYearBeforeMax
+    : r.min < r.max && (!r.confirmYearBeforeMax || !!r.confirmAtMax), "Invalid age range"),
   z.strictObject({
     field: z.enum(["monthlyIncome", "annualTurnover"]), max: money, reason: text,
   }),

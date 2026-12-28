@@ -1,8 +1,8 @@
 {
   "sources": {
     "life": {
-      "sourceUrl": "https://jansuraksha.gov.in/Files/PMJJBY/ENGLISH/Rules.pdf#page=1",
-      "lastChecked": "2026-12-27",
+      "sourceUrl": "https://jansuraksha.gov.in/Files/PMJJBY/English/Rules.pdf#page=2",
+      "lastChecked": "2026-12-28",
       "effectiveDate": "2022-06-01"
     },
     "lifeRates": {
@@ -27,7 +27,7 @@
     },
     "accidentFAQ": {
       "sourceUrl": "https://jansuraksha.gov.in/Files/PMSBY/ENGLISH/FAQ.pdf#page=2",
-      "lastChecked": "2026-12-27",
+      "lastChecked": "2026-12-28",
       "effectiveDate": null
     },
     "accidentClaim": {
@@ -121,8 +121,8 @@
       "effectiveDate": null
     },
     "workerEntry": {
-      "sourceUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc202534512301.pdf#page=4",
-      "lastChecked": "2026-12-27",
+      "sourceUrl": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc202534512301.pdf#page=3",
+      "lastChecked": "2026-12-28",
       "effectiveDate": null
     },
     "workerDocs": {
@@ -142,7 +142,7 @@
     },
     "trader": {
       "sourceUrl": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1584837&lang=2&reg=48",
-      "lastChecked": "2026-12-27",
+      "lastChecked": "2026-12-28",
       "effectiveDate": null
     },
     "traderRules": {
@@ -188,7 +188,7 @@
   },
   "records": {
     "pmjjby": {
-      "schemeVersion": 3,
+      "schemeVersion": 4,
       "status": "draft",
       "rules": {
         "age": ["life"],
@@ -251,7 +251,7 @@
       }
     },
     "pmsby": {
-      "schemeVersion": 3,
+      "schemeVersion": 4,
       "status": "draft",
       "rules": {
         "age": ["accident", "accidentFAQ"],
@@ -372,7 +372,7 @@
       }
     },
     "pm-sym": {
-      "schemeVersion": 3,
+      "schemeVersion": 4,
       "status": "draft",
       "rules": {
         "age": ["workerCost", "worker", "workerStart"],
@@ -382,6 +382,7 @@
         "taxpayer": ["worker", "workerStart"]
       },
       "steps": [
+        ["workerEntry"],
         ["workerEntry"],
         ["workerDocs", "workerEntry"]
       ],

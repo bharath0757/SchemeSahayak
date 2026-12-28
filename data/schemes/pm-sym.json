@@ -50,10 +50,14 @@
   ],
   "office": "common-service-centre",
   "steps": [
+    "If you receive another government pension, ask the Common Service Centre whether this affects enrolment.",
     "Visit a Common Service Centre with the listed items.",
     "Ask the operator to check your contribution and help you enrol by self-certification."
   ],
   "sourceUrl": "https://labour.gov.in/sites/default/files/pmsym.pdf",
-  "lastChecked": "2026-12-26",
-  "version": 3
+  "lastChecked": "2026-12-28",
+  "version": 4,
+  "additionalSources": [
+    "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/mar/doc202534512301.pdf#page=3"
+  ]
 }

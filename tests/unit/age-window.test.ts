@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import { loadCatalog } from "../../scripts/catalog.ts";
 import profile from "../../data/test-profiles/eligible.json";
 import { evaluate } from "../../src/domain/evaluate.ts";
+import { encodeSheet } from "../../src/domain/continuation.ts";
 import { checkFamily } from "../../src/domain/family.ts";
 import { planVisits } from "../../src/domain/visits.ts";
 import { entryMessage } from "../../src/i18n/age.ts";
@@ -22,9 +23,10 @@ for (const scheme of catalog) {
       }
       const near = run(limit - 1);
       expect(near.ageWindow).toMatchObject({ limit, atLimit: false });
-      expect(near.ageWindow?.confirmation).toBeUndefined();
-      expect(near.status).toBe("Likely eligible");
-      expect(entryMessage(near.ageWindow!)).toBe("Entry limit is " + limit + ". Confirm soon.");
+      const nearConfirmation = ageRule.confirmYearBeforeMax ? ageRule.confirmAtMax : undefined;
+      expect(near.ageWindow?.confirmation).toBe(nearConfirmation);
+      expect(near.status).toBe(nearConfirmation ? "Need more information" : "Likely eligible");
+      expect(entryMessage(near.ageWindow!)).toBe(nearConfirmation ?? "Entry limit is " + limit + ". Confirm soon.");
       const at = run(limit);
       expect(at.ageWindow).toMatchObject({ limit, atLimit: true });
       expect(at.ageWindow?.confirmation).toBe(ageRule.confirmAtMax);
@@ -77,4 +79,22 @@ test("members sharing an office keep separate alerts and cutoff questions", () =
   expect(confirmations).toHaveLength(1);
   expect(confirmations[0]!.number).toBe(3);
   expect(confirmations[0]!.questions[0]!.ageWindow?.confirmation).toContain("40th birthday");
+});
+
+test("nearer birthdays require provider confirmation before planning or restoring an application", () => {
+  for (const [id, ages] of [["pmjjby", [50]], ["pmsby", [69, 70]]] as const) {
+    const scheme = catalog.find(s => s.id === id)!;
+    for (const age of ages) {
+      const checks = checkFamily([scheme], [{ number: 1, answers: { ...profile, age }, documents: {} }]);
+      const result = checks[0]!.results[0]!;
+      expect(result.status).toBe("Need more information");
+      expect(result.reasons[0]?.reason).toMatch(/nearer birthday/);
+      expect(result.ageWindow?.confirmation).toBe(result.reasons[0]?.reason);
+      expect(planVisits(checks).stops).toEqual([]);
+      expect(planVisits(checks).confirmations).toHaveLength(1);
+      expect(encodeSheet(checks)).toBe("SS1:[[1],[]]");
+      expect(evaluate([scheme], { ...profile, age, participatingAccount: false })[0]?.status).toBe("Not eligible");
+    }
+    expect(evaluate([scheme], { ...profile, age: ages[0] - 1 })[0]?.status).toBe("Likely eligible");
+  }
 });

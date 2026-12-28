@@ -37,8 +37,8 @@ test("a catalog update is saved for the next family and survives an outage", asy
   await expect(badge).toHaveText("Likely eligible");
   release();
   await expect.poll(() => page.evaluate(async () => {
-    const cache = await caches.open("scheme-public-v3");
-    const response = await cache.match("/public-data/catalog-v3.json");
+    const cache = await caches.open("scheme-public-v4");
+    const response = await cache.match("/public-data/catalog-v4.json");
     return response ? (await response.json()).revision : null;
   })).toBe(data.revision);
   await expect(page.locator("footer")).toContainText("Bundled schemes");

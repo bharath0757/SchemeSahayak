@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { catalogSchema, schemeSchema } from "../src/domain/schema.ts";
 
-export const bundledRevision = 5;
+export const bundledRevision = 7;
 
 export function loadCatalog() {
   const dir = new URL("../data/schemes/", import.meta.url);

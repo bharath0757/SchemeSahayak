@@ -38,7 +38,20 @@ test("Telugu approval changes only the review flag and version; guides stay draf
   const old = JSON.parse(oldSql.split("$catalog$")[1]!) as typeof source;
   const book = guideBook.parse(JSON.parse(readFileSync(new URL("../../data/guides.json",import.meta.url),"utf8")));
   expect(old.every(row=>row.teluguReviewRequired)).toBe(true);
-  expect(source).toEqual(old.map(row=>({...row,version:row.version+1,teluguReviewRequired:false})));
+  const v6Sql = readFileSync(new URL("../../migrations/20261228164143_publish_reviewed_catalog_v6.sql", import.meta.url),"utf8");
+  const v6 = JSON.parse(v6Sql.split("$catalog$")[1]!) as typeof source;
+  expect(v6).toEqual(old.map(row=>({...row,version:row.version+1,teluguReviewRequired:false})));
+  const changed = ["pmjjby","pmsby","pm-sym"];
+  for (const prior of v6) {
+    const current = source.find(row => row.id === prior.id)!;
+    if (!changed.includes(prior.id)) expect(current).toEqual(prior);
+    else {
+      expect(current.version).toBe(prior.version + 1);
+      expect(current.exclusions).toEqual(prior.exclusions);
+      expect(current.documents).toEqual(prior.documents);
+    }
+  }
+  expect(accept(bundled,{revision:6,schemes:v6,reviewed:true})).toBe(bundled);
   expect(source.every(row=>!row.teluguReviewRequired)).toBe(true);
   for (const row of source) {
     expect(book.records[row.id]?.status).toBe("draft");

@@ -23,9 +23,9 @@ export function accept(current: Release, candidate: unknown): Release {
   return next;
 }
 
-// Keep both previous caches untouched: v2 clients reject approved (false) Telugu flags.
-const cacheName = "scheme-public-v3";
-const cacheKey = "/public-data/catalog-v3.json";
+// Older clients reject the extended age rule. Keep their compatible catalogs intact.
+const cacheName = "scheme-public-v4";
+const cacheKey = "/public-data/catalog-v4.json";
 export async function readCache() {
   try {
     const cache = await caches.open(cacheName);

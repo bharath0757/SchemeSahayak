@@ -45,3 +45,16 @@ describe("draft guides", () => {
     }
   });
 });
+
+test("pension referrals retain provider checks without inventing an exclusion or online route", () => {
+  const worker = loadCatalog().find(s => s.id === "pm-sym")!;
+  const step = worker.steps[0]!;
+  expect(step).toContain("another government pension");
+  expect(guides.records["pm-sym"]!.steps[0]).toContain("workerEntry");
+  expect(en.guidance.symOffice).toContain(step);
+  expect(te.guidance.symOffice).toContain(te.catalog[step]!);
+  for (const t of [en, te]) {
+    expect(t.guidance.traderOnline).not.toContain("/vyapari");
+  }
+  expect(en.guidance.traderOffice).toContain("PM-KMY");
+});
