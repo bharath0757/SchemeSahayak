@@ -3,9 +3,9 @@ import { z } from "zod";
 import { catalogSchema } from "../domain/schema";
 import snapshot from "../generated/snapshot.json";
 
-const release = z.strictObject({ revision: z.int().positive(), schemes: catalogSchema });
+const release = z.strictObject({ revision: z.int().positive().max(2147483647), schemes: catalogSchema, reviewed: z.literal(true) });
 export type Release = z.infer<typeof release>;
-export const bundled = release.parse(snapshot);
+export const bundled = release.parse({ ...snapshot, reviewed: true });
 
 // Never replace an entire reviewed set with a partial or incompatible response.
 export function accept(current: Release, candidate: unknown): Release {
@@ -23,10 +23,12 @@ export function accept(current: Release, candidate: unknown): Release {
   return next;
 }
 
-const cacheKey = "/public-data/catalog-v1.json";
+// Do not overwrite the v1 cache still in use by older open tabs.
+const cacheName = "scheme-public-v2";
+const cacheKey = "/public-data/catalog-v2.json";
 export async function readCache() {
   try {
-    const cache = await caches.open("scheme-public-v1");
+    const cache = await caches.open(cacheName);
     const response = await cache.match(cacheKey);
     return response ? accept(bundled, await response.json()) : bundled;
   } catch {
@@ -38,14 +40,14 @@ export async function refresh(current: Release, checked?: () => void) {
   if (!navigator.onLine || !configured) return current;
   try {
     const client = await openClient();
-    const { data, error } = await client.from("scheme_catalog").select("revision,schemes");
+    const { data, error } = await client.from("scheme_catalog").select("revision,schemes,reviewed");
     if (error || !Array.isArray(data) || data.length !== 1) return current;
     const next = accept(current, data[0]);
     if (next !== current || (data[0]?.revision === current.revision &&
       JSON.stringify(release.safeParse(data[0]).data?.schemes) === JSON.stringify(current.schemes))) checked?.();
     if (next !== current) {
       try {
-        const cache = await caches.open("scheme-public-v1");
+        const cache = await caches.open(cacheName);
         await cache.put(cacheKey, Response.json(next));
       } catch {
         // Private browsing or quota limits must not prevent this session's check.

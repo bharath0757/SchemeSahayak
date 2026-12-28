@@ -70,6 +70,16 @@ jobs:
           --health-cmd pg_isready --health-interval 3s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v6
+      - name: Apply catalog migrations and test public access in disposable PostgreSQL
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.database.id }}
+        run: |
+          cat migrations/*_public_probe.sql migrations/*_public_catalog.sql > /tmp/baseline.sql
+          cat migrations/*_publish_reviewed_catalog_v*.sql migrations/*_retire_synthetic_access_probe.sql > /tmp/publication.sql
+          for file in baseline publication; do
+            docker cp "/tmp/$file.sql" "$POSTGRES_CONTAINER:/tmp/$file.sql"
+          done
+          docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -v ON_ERROR_STOP=1 < tests/security/catalog.sql
       - name: Verify volunteer isolation with synthetic database roles
         env:
           POSTGRES_CONTAINER: ${{ job.services.database.id }}

@@ -19,7 +19,7 @@ test("four paths, sample debits and Back work without sending an observation", a
   const response = await startup;
   if (response) {
     expect(response.request().postData()).toBeNull();
-    expect([...new URL(response.url()).searchParams.entries()]).toEqual([["select", "revision,schemes"]]);
+    expect([...new URL(response.url()).searchParams.entries()]).toEqual([["select", "revision,schemes,reviewed"]]);
   }
   await expect(page.getByText(/Ready offline/)).toBeVisible({ timeout: 15000 });
   const choices = page.locator(".paths button");

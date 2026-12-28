@@ -9,7 +9,11 @@ const expanded = snapshot("");
 expect(previous.schemes).toHaveLength(5);
 expect(expanded.schemes).toHaveLength(8);
 previous.revision++;
-expanded.revision = previous.revision + 1;
+// Mirror a legacy client's revision,schemes projection of the real SQL release.
+const sql = readFileSync("migrations/20261228063423_publish_reviewed_catalog_v4.sql","utf8");
+expanded.schemes = JSON.parse(sql.split("$catalog$")[1]);
+expanded.revision = 4;
+expect(expanded.revision).toBeGreaterThan(previous.revision);
 const server = await preview({
   root: ".compat", configFile: false, preview: { host: "127.0.0.1", port: 4184, strictPort: true },
 });
