@@ -8,17 +8,42 @@
 
 Solo entry by G Bharath for AWS Amplify Your Ideas · **#social-good**
 
-The [production app](https://schemesahayak.amplify.app) screens up to eight people independently across seven Central schemes and one Andhra Pradesh scheme. The Data API publishes catalog revision 4, with eight reviewed screening records matching bundled revision 3. The same release is in preview. Anyone can try it without an account. It is an independent screening aid. Only the responsible provider can confirm eligibility.
+## Problem and approach
+
+A welfare visit can involve separate eligibility rules, document requirements, insurance questions and trips to several offices. A volunteer may also have an unreliable connection. SchemeSahayak brings these checks together, explains what to confirm and prepares a practical checklist without creating a family profile on a server.
+
+The app screens up to eight numbered family members across seven Central schemes and one Andhra Pradesh scheme. Visitors can use all four home paths without an account. SchemeSahayak is an independent screening and guidance aid, not an official government service or insurance verification service. The responsible provider must confirm eligibility and cover.
+
+## Live release
+
+| Environment | Public URL | Deployment | Published catalog |
+| --- | --- | --- | --- |
+| **Production — use for judging and the demo** | [schemesahayak.amplify.app](https://schemesahayak.amplify.app) | `zd7sqvochd` | Revision 4, 8 records |
+| Preview — test before an approved release | [Preview app](https://preview-ljj4--schemesahayak.amplify.app) | `336madg2di` | Revision 4, 8 records |
+
+**Parity verified on 28 December 2026:** fresh signed-out browsers loaded both sites and their public Data APIs (HTTP 200), returned identical catalog records and home text, produced identical eligibility statuses for the invented Shopkeeper sample, and reopened revision 4 after an offline reload. Both report **Downloaded schemes / Catalog version 4**. The bundle fallback is revision 3 with the same eight records.
+
+The two environments serve the same tested release behaviour but are not the same deployment. Preview uses the `source-upload` backend branch; production uses the separate `production` branch. Their backend origins and hashed entry scripts differ. A new preview release does not automatically update production. Reports and sign-in data should not be expected to transfer between environments. Use production for public links, and preview for testing. See the [live comparison evidence](docs/evidence/release-parity.md).
+
+## Main features
+
+- **Find eligible schemes:** adaptive questions, explained outcomes, document readiness and age-window reminders for multiple numbered members.
+- **Check existing insurance:** local Passbook Detective and separate Family Cover Card; a matching debit is only possible cover, never confirmation.
+- **Get help with a claim:** direct PMJJBY and PMSBY claim guidance, separate from enrolment and questionnaire answers.
+- **Continue a previous visit:** decode a checklist QR locally using camera or image, restore pending items and flag changed scheme rules.
+- **From result to action:** prioritised visits, bilingual printable family sheets, opt-in checklist sharing, local Telugu voice when available and validated offline fallback. Optional volunteer reports are separate from family sessions.
 
 **Separate local draft — not included in the eight published schemes** · Choose **Retired couple** and open **NTR Bharosa · Old Age Pension** for a separate Andhra Pradesh household check. [Review the sources, decisions and draft Telugu](docs/evidence/ntr-bharosa.md). The office must confirm disputed cases.
 
-## Try it in one minute
+## Quick demo
 
 1. Choose **Check existing insurance**, then **Try the invented passbook**. Tap its highlighted debit. The result is only **Possible cover found. Confirm with your bank.** A matching debit is not confirmation. Enter an invented observation to see the separate Family Cover Card.
 2. Return home. Choose **Shopkeeper** and open the trader pension details. Mark its missing passbook **Ready**. The checklist changes; eligibility does not. Edit the age or select **Not sure** to see which rule changes the result.
 3. Open the **Visit planner** and read the ranked actions, which count distinct applications and prioritise nearby entry-age limits. Open the **Family Action Sheet**, switch to draft Telugu and preview printing. Scan its main continuation QR from another screen or an image via **Continue a previous visit**.
 4. Choose **Get help with a claim** from home for PMJJBY or PMSBY guidance without filling the questionnaire. Enrolment and claims are separate. Never share an OTP or PIN. The guidance and Telugu are drafts.
 5. Choose **Next family** to clear the visit. Try **Three generations** to see individual results and shared visits.
+
+For the competition recording, use the [passbook-first demo script](docs/demo.md) and [article draft](docs/builder-article.md).
 
 For an offline demonstration, wait for **Ready offline**, disconnect, then reload the same URL. The status requires checked copies of this build’s rules, guides, samples, fonts, Telugu dictionary, visit planner, scanner and print files. Cached rules may be old. Government portals and reports need a connection. If a file is missing, reconnect and select **Repair offline files**. An update waits for open visits to finish. Close all app tabs and reopen after finishing the family.
 
@@ -51,7 +76,7 @@ The form drops questions that cannot affect the remaining checks. It asks about 
 
 The official sources were checked on 26 December 2026. Each [record](data/schemes) includes its version, source, date, criteria, exclusions, items, an office code and next steps. The action sheet uses the office code to choose a bilingual direction. Here, verified means a government source was consulted. It does not mean government endorsement. At age 40 for APY and 70 for PMSBY, confirm the precise cutoff with the provider. Scheme rules can change. The owner approved publication of the eight existing screening records, not final accuracy of every rule, guide or Telugu line. The [28 December source recheck and bilingual review](docs/owner-review.md) identifies unresolved pension exclusions, nearer-birthday entry cutoffs, school categories and source access problems, including the trader online link. Confirm these with providers before acting. The NTR Bharosa pension is not counted in the eight published schemes.
 
-Use the language selector to switch between English and draft Telugu during a check. The action sheet starts in the selected language and can be switched separately. The [Telugu review file](src/i18n/te.ts) covers all screens, sample labels and the eight bundled scheme records. When a rule changes, the app flags any missing translation and retains the source wording. The visit planner groups likely matches by office. Review missing items by member, update the checklist, or print the plan. Unresolved questions appear separately. Offline use requires a successful first load and available browser storage. Clearing site data can remove offline access. Close older tabs to let a waiting service worker update. The pilot has no application submission service, automatic official-data feed, or measured field impact.
+Use the language selector to switch between English and draft Telugu during a check. The action sheet starts in the selected language and can be switched separately. The [Telugu review file](src/i18n/te.ts) covers all screens, sample labels and the eight bundled scheme records. When a rule changes, the app flags any missing translation and retains the source wording. The visit planner groups likely matches by office. Review missing items by member, update the checklist, or print the plan. Unresolved questions appear separately. Offline use requires a successful first load and available browser storage. Clearing site data can remove offline access. Close older tabs to let a waiting service worker update. The app does not submit scheme applications or claims, automatically verify insurance, or fetch official government rule changes. Field impact has not yet been measured.
 
 ## Run locally
 
@@ -64,7 +89,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. Local screening needs no AWS credentials. Reporting requires a configured backend. Use the built version for the service worker.
+Open the URL printed by Vite. Local screening needs no AWS credentials. Reporting requires a configured Amplify backend. Without injected `AMPLIFY_BACKEND_URL` and `AMPLIFY_BACKEND_PUBLISHABLE_KEY`, the app uses the validated bundled catalog. Use the built version for the service worker; do not put an administrative key or credentials in a local environment file that could be uploaded.
 
 ```sh
 npm run lint
@@ -78,6 +103,10 @@ npm audit --audit-level=high
 ```
 
 Run `npm run preview` separately for a manual check. Playwright starts its own local preview unless `PREVIEW_URL` is set. Use an isolated test browser. `npm run build-snapshot` validates JSON and generates the bundled snapshot. Development, type checks, tests and builds run it automatically.
+
+## Design and screenshots
+
+The app is mobile-first, using numbered members, touch-sized controls, a one-question flow and a ruled bank-passbook treatment. It bundles Noto Sans and Noto Sans Telugu, supports reduced motion, and uses text as well as colour for statuses. [Earlier mobile and desktop design review screenshots](docs/screenshots) document the design iteration; the current live behaviour is recorded separately in the [release evidence](docs/evidence/final-release.md).
 
 ## How the project is organised
 
@@ -97,7 +126,7 @@ The action sheet uses `qrcode.react` 4.2.0 for printable SVG codes without a net
 
 ## Measured results
 
-[Release CI run 52241473191](https://github.com/bharath0757/SchemeSahayak/actions/runs/52241473191) tested the code deployed on 28 December 2026. The results below are from that run, not estimates.
+[Deployment CI run 52241473191](https://github.com/bharath0757/SchemeSahayak/actions/runs/52241473191) tested the code deployed on 28 December 2026. The unchanged app code passed again in [CI run 52243512928](https://github.com/bharath0757/SchemeSahayak/actions/runs/52243512928) after the submission documentation update. The results below are from the latter run, not estimates.
 
 | Check | Result |
 | --- | --- |
@@ -106,14 +135,14 @@ The action sheet uses `qrcode.react` 4.2.0 for printable SVG codes without a net
 | Unit tests | 108 passed |
 | Domain coverage | 100% statements, functions and lines; 98.66% branches |
 | End-to-end tests | 41 passed, 3 conditional skips on unconfigured build; 34 passed on SDK-configured build |
-| Eight-scheme evaluation | 1.380 ms p95 on CI |
+| Eight-scheme evaluation | 0.803 ms p95 on CI |
 | Initial JS with SDK configured | 169,959 gzip bytes (<200 KB) |
 | Mobile Lighthouse 13.9.1 | Performance 99, accessibility 100 |
 | npm audit | 0 vulnerabilities reported |
 | Offline compatibility | Previous five-scheme app retained compatible cache; failed installation preserved active build |
 | Catalog release protection | Reviewed full-set validation, migration/snapshot equality, isolated rule-change fixture, stale and incomplete-release rejection |
 
-Production deploy **zd7sqvochd** succeeded. The owner's production database lint returned zero rows (catalog and security checks ran; PL/pgSQL function checks unavailable). A fresh signed-out browser returned one reviewed row containing eight identical screening records, displayed **Downloaded schemes · Catalog version 4**, then reopened that data offline. Hosted browser checks also exercised all four home paths, Telugu print rendering, QR image restoration, reset and claim routes. [Full release evidence](docs/evidence/final-release.md).
+Production deploy **zd7sqvochd** and preview deploy **336madg2di** succeeded. The owner's production database lint returned zero rows (catalog and security checks ran; PL/pgSQL function checks unavailable). A fresh signed-out browser returned one reviewed row containing eight identical screening records, displayed **Downloaded schemes · Catalog version 4**, then reopened that data offline. Hosted browser checks also exercised all four home paths, Telugu print rendering, QR image restoration, reset and claim routes. [Full release evidence](docs/evidence/final-release.md).
 
 Lighthouse measured a local SDK-configured build with a dummy backend. Physical phone scanning, native print/share, local Telugu voice quality and assistive technology remain to be reviewed. No field-pilot outcomes have been measured.
 
@@ -130,11 +159,20 @@ Use a current AWS CLI v2 and an authenticated owner session. Verify the Basic pl
 ```sh
 aws amplifygen3 app list
 aws amplifygen3 app get --app schemesahayak
-aws amplifygen3 deploy
+aws amplifygen3 deploy --env preview
 aws amplifygen3 db lint --env preview
 ```
 
-The default deployment targets preview and applies pending migrations. For reviewed releases, follow [catalog publishing](docs/publish-catalog.md). Run lint with Docker or a supported local PostgreSQL client. Check the returned Visit URL in a clean browser. A production release requires explicit owner approval. Follow the [release checklist](docs/submission.md) and record the results. No auto-deployment from main is configured by this repository.
+A preview deployment applies pending migrations to the preview backend. For reviewed releases, follow [catalog publishing](docs/publish-catalog.md). Run database lint with Docker or a supported local PostgreSQL client. Check the returned Visit URL in a clean browser and use the [release checklist](docs/submission.md).
+
+Only after explicit owner approval (including any pending migration or destructive change), deploy the exact tested source from the working tree to production:
+
+```sh
+aws amplifygen3 deploy --env production
+aws amplifygen3 db lint --env production
+```
+
+Check the production URL in a fresh signed-out browser. Verify the catalog count, revision and origin, then wait for Ready offline and reload disconnected. These commands are documented for future releases, not a request to redeploy an unchanged app. GitHub CI runs checks, not an automatic production deployment. Source uploads build from the local working tree rather than from the README or the latest GitHub commit alone. See the [official deployment reference](https://docs.aws.amazon.com/cli/latest/reference/amplifygen3/deploy.html).
 
 **Running cost** is USD 0 per month at the published [Amplify Basic plan price](https://aws.amazon.com/amplify/pricing/) for the included hosting, database, authentication and Data API. A resource may pause at its allowance. This is a plan-based estimate, not an audited AWS bill. No paid plan or additional cloud integration is required. Actual project billing remains for the owner to confirm.
 
@@ -238,7 +276,7 @@ flowchart TD
   PR --> X["One reviewed published release · RLS"]
 ```
 
-The release generator and snapshot share the same loader. The reviewed records in revision 4 are identical to bundle revision 3; individual rule versions have not changed. The migration retires earlier published rows and inserts the reviewed release atomically. A unique partial index enforces one published row; RLS exposes only published and reviewed rows. A separate guarded migration removes the two synthetic access probe rows and table. Earlier applied migrations remain unchanged. See [release process](publish-catalog.md), [owner review](owner-review.md) and [production evidence](evidence/final-release.md).
+The release generator and snapshot share the same loader. The reviewed records in revision 4 are identical to bundle revision 3; individual rule versions have not changed. The migration retires earlier published rows and inserts the reviewed release atomically. A unique partial index enforces one published row; RLS exposes only published and reviewed rows. A separate guarded migration removes the two synthetic access probe rows and table. Earlier applied migrations remain unchanged. See [release process](docs/publish-catalog.md), [owner review](docs/owner-review.md) and [production evidence](docs/evidence/final-release.md).
 
 ## Offline and fallback
 
