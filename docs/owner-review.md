@@ -1,7 +1,7 @@
 # SchemeSahayak owner checklist · Eight schemes
 
-**Review date 28 December 2026 · All decisions pending**  
-Compared with [main at f7a8be4](https://github.com/bharath0757/SchemeSahayak/tree/f7a8be43b15ec0227e5633fc51bf9aea0e995728). This review covers the eight standard records in the app. It does not attest to a database release. [NTR Bharosa](evidence/ntr-bharosa.md) remains a separate draft.
+**Review date 28 December 2026 · Detailed wording decisions pending**  
+Compared with [main at f7a8be4](https://github.com/bharath0757/SchemeSahayak/tree/f7a8be43b15ec0227e5633fc51bf9aea0e995728). This review covers the eight standard records in the app. The owner separately approved publishing these unchanged screening records to preview and then production as revision 4. [Release evidence](evidence/final-release.md). That approval does not close individual source discrepancies, approve guides or approve Telugu. Keep the pending checkboxes below until explicit approval of those items. [NTR Bharosa](evidence/ntr-bharosa.md) remains a separate draft.
 
 **Scope** · 22 requirements, 9 exclusions, 11 document items, 15 next steps and 96 guide fields including 23 unavailable entries. The shared insurance review covers all 10 debit amounts.
 

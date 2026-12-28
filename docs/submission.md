@@ -1,65 +1,76 @@
 # SchemeSahayak submission checklist
 
-**Solo entry · G Bharath · Social Good · #social-good**
+**Solo entry · G Bharath · #social-good**
 
-Freeze features on 8 January 2027. Target completion on 14 January 2027. The [official competition rules](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas?tab=rules) give a deadline of 15 January 2027 at 11:59 PM Pacific time, which is 16 January at 1:29 PM in India. Recheck the rules before submission. Only the participant can confirm eligibility, originality and the right to publish every item.
+Feature freeze 8 January 2027. Target submit 14 January. The [AWS Builder Center competition page](https://builder.aws.com/build/hackathons/f6996585-e410-3e91-911c-cffaf779e7ae/amplify-your-ideas?tab=rules), rechecked on 28 December, lists the hard deadline as 15 January 2027, 11:59 PM PST (16 January 2027, 1:29 PM IST). Recheck the complete official rules before submitting. Only the participant can attest to eligibility, originality and rights.
 
 ## Copy for the project form
 
 **Title** — SchemeSahayak
 
-**Short description** — A village or ward volunteer can screen up to eight family members across eight Central and AP schemes, explain what remains uncertain and hand over a checklist in English or Telugu. A missing document never changes the eligibility decision. After the first successful load, the checker can reopen offline. Family answers stay in memory.
+**Short description** — From eligibility to action. A mobile-first offline screening aid for village and ward volunteers. Check eight Central and Andhra Pradesh schemes for up to eight numbered family members, recognise possible insurance deductions, find claim guidance and prepare a prioritised family action sheet. The app works without sign-in and keeps family answers and passbook observations on the device. An independent tool, not a government service or an insurance verification service.
 
-| Submission item | Status or link |
+| Submission item | State |
 | --- | --- |
 | Category | #social-good |
-| [Public app](https://schemesahayak.amplify.app) | [Earlier production check](evidence/phase-6.md). Confirm the approved eight-scheme release before submission. |
-| [Public repository](https://github.com/bharath0757/SchemeSahayak) | [README](../README.md) and [MIT licence](../LICENSE) |
-| [Toolkit evidence](evidence/phase-1.md) | Local metadata, checksum, commands and implementation decisions |
-| [Video script](demo.md) | Record and upload publicly, then copy the watch URL |
-| [Article draft](builder-article.md) | Add the watch link, review and publish on AWS Builder Center |
-| Running cost | USD 0/month at the published Basic price. Confirm the account plan and actual project costs before publication. |
+| [Public app](https://schemesahayak.amplify.app) | Verified in fresh browser — 8 records, downloaded revision 4 |
+| [Public repository](https://github.com/bharath0757/SchemeSahayak) | Main; [MIT licence](../LICENSE); [README](../README.md) |
+| [Amplify skill evidence](evidence/phase-1.md) | Installed and used, documented commands and checksum |
+| [Release evidence](evidence/final-release.md) | Production deployed and independently checked; database lint warnings documented |
+| [Video recording guide](demo.md) | Draft ready; record and add public URL |
+| [Builder Center article](builder-article.md) | Draft over 500 words; confirm author statements and add video link |
+| Running cost | Published Basic price USD 0/month; owner must confirm actual plan and billed project amount |
+| [Owner review](owner-review.md) | Publication of 8 screening records approved; individual wording, guide and Telugu approval pending; NTR Bharosa remains draft |
+| Pilot | Not conducted or measured; use blank sheet below |
 
-## Verify the handoff on a phone
+## Final phone checks
 
-- [ ] Open **Scheme rules** and check the catalog origin, version, last-checked dates and source links. Repeat offline after installation.
-- [ ] Print the three-generation example on A4 in each language. Scan the primary and supplementary QR codes with a phone. Confirm the displayed URL before opening it.
-- [ ] Review the checklist. Confirm ages, income, relations and readiness are absent. Try cancelling native sharing, then copying an invented example.
-- [ ] Verify Telugu playback and Stop with an installed local voice. Check that the control disappears without a local Telugu voice.
-- [ ] Resolve every **[Author to confirm]** label in the article before publishing it.
+Use the public production URL in a fresh signed-out browser. Do not use real family details.
 
-## Review the eight schemes
+- [ ] Find eligible schemes: sample, whole family, edit, missing document vs eligibility, age alert, visit planner and ranked actions.
+- [ ] Check existing insurance: invented passbook, possible-cover warning, bank questions, separate Cover Card and reset. Never suggest insurance is confirmed.
+- [ ] Get help with a claim: both PMJJBY and PMSBY paths without filling a questionnaire. Never enter or share an OTP or PIN.
+- [ ] Continue a previous visit: make an invented sheet, scan its primary QR by camera, then choose a saved image of the same code. Check the privacy warning, restored checklist and rule versions. Confirm links do not open automatically.
+- [ ] Scheme rules: eight downloaded records, catalog revision 4, source links and dates. Wait for Ready offline, turn connectivity off, reload and repeat the four paths. Confirm portals need a connection. Repair missing files only when online.
+- [ ] English and draft Telugu: inspect text, line breaks, buttons and focus. Use a fluent reader. Check local Telugu voice only when available.
+- [ ] Print preview the sheet and Cover Card in both languages. Inspect clean page breaks, grayscale labels, disclaimer, QR readability and separation of insurance from the family sheet.
+- [ ] Review share/copy preview with permission. Confirm no ages, incomes, relations or passbook observations. Cancel sharing and confirm it does not copy automatically.
+- [ ] Next family: clear every member, household draft, prior checklist and passbook observation. Opening a new questionnaire must be blank. The public data cache can remain.
+- [ ] Review the unresolved official sources and proposed wording in [owner-review.md](owner-review.md). Do not mark a guide or Telugu as final without explicit approval. Try links without bypassing security warnings.
 
-Use [the source list](../README.md#data-and-limitations) and the JSON together. For each, check enrolment scope, dates, all criteria and exclusions, required items, official URL, next steps and Telugu scheme name. A tick here is an owner review, separate from the recorded source check.
+## Demo, article and submission
 
-- [ ] PMJJBY — confirm the new-entry age rule, one-account restriction and consent form.
-- [ ] PMSBY — check the provider-confirmation message at age 70 and the cover termination wording.
-- [ ] APY — confirm the birthday cutoff, single account and former taxpayer rule.
-- [ ] PM-SYM — check personal monthly income, worker category and social insurance exclusions.
-- [ ] Trader pension — check turnover boundaries, the conditional GSTIN item and PM-SYM exclusion.
-- [ ] Ayushman Bharat 70+ — verify recorded age, e-KYC and cautions about other health plans.
-- [ ] PM POSHAN — check Balvatika, class, eligible school categories and attendance.
-- [ ] Stree Shakti — check AP domicile, passenger groups, proof of ID and bus restrictions.
-- [ ] Review [Telugu labels](../src/i18n/te.ts) and [sheet text](../src/features/action-sheet/ActionSheet.tsx) with a fluent reader. Check the distinction between missing and unknown items, then inspect an A4 print.
-- [ ] If a correction is needed, update the source record, check date and versions. Rerun tests and preview before seeking fresh production approval. Do not publish an unreviewed database release.
+- [ ] Rehearse the [passbook-first demo](demo.md) with one invented family. Check the actual video is strictly under 3 minutes and the competition name is spoken.
+- [ ] Use own narration and original or permitted visual material. Remove third-party logos, real accounts, notifications and unlicensed music.
+- [ ] Start the video description with `#AWSAmplifyCompetition`; upload publicly to a permitted platform and check signed-out playback.
+- [ ] Read the [article draft](builder-article.md), confirm each `[Author to confirm]` statement, insert billed cost and actual plan from the AWS console, and add the public video link. Keep 500+ words after editing.
+- [ ] Publish the article on AWS Builder Center. Confirm it contains app, repo and video links, cost, overview, problem, insight, tip, lessons, what to change and #social-good.
+- [ ] Verify eligibility and registration; submit all required public links and proof before the deadline. Save the confirmation privately.
+- [ ] Check the public app in a fresh signed-out browser during judging and monitor Basic allowances. Do not enable paid capacity.
 
-## Demo and article
+## Pilot sheet — no results yet
 
-- [ ] Follow the [timed recording guide](demo.md). Use invented examples. Stay under three minutes and name the competition out loud.
-- [ ] Start the video description with `#AWSAmplifyCompetition`. Use only original or permitted material. Avoid third-party marks. Verify the video is public while signed out.
-- [ ] Replace the video reminder at the end of the draft with the public watch link. Keep the app, repository and video links together.
-- [ ] Retain at least 500 words in the published article. Cover the problem and user, the passbook insight, the offline reload tip, the AWS resource, lessons, what to change, running cost and category.
-- [ ] Review first-person statements, confirm pricing against the account and publish the article on AWS Builder Center. Copy its public URL.
-- [ ] Check the participant profile and competition registration. Submit the project with the single category tag, app, code, video, article and skill proof. Save the confirmation privately.
-- [ ] Keep the public app and links available during judging. Check Basic allowances and a fresh signed-out browser regularly. A cached tab cannot prove a new visitor can load the app.
+**Purpose:** Compare retrieval of information and checklist creation, not official eligibility or health/insurance decisions. Use the same fabricated family on both routes. Use the Shopkeeper sample's fixed answers plus the invented passbook observation. Create a reference rubric from the checked official sources and confirm ambiguities before timing; leave uncertain facts marked “confirm with provider”. No participant names, real family data, contact details or bank identifiers.
 
-## Release verification
+Give both participants the same task: identify possible matches, one eligibility uncertainty, missing papers, where to go, and what to ask about the invented insurance debit. One participant starts with official sources and then uses the app; the other uses the app first and official pages second. Use equivalent instructions and a stopwatch. Record confusion and mistakes according to a consistent rubric. The second attempt can benefit from practice; swapped order reduces but cannot eliminate that effect. Use separate sessions and clear the app between attempts. Do not make causal or population-wide claims from a tiny pilot.
 
-For the approved release, the owner ran the commands below in the tested project directory. They are recorded for reproducibility. Do not repeat them for another production release without a new approval.
+| Anonymous participant | Order | Method | Time (seconds) | Missed/incorrect actions | Confusion notes |
+| --- | --- | --- | --- | --- | --- |
+| A | 1 | Official pages | | | |
+| A | 2 | SchemeSahayak | | | |
+| B | 1 | SchemeSahayak | | | |
+| B | 2 | Official pages | | | |
 
-```powershell
-aws amplifygen3 deploy --env production
-aws amplifygen3 db lint --env production
-```
+Reference rubric, observations and actual totals (owner to fill after pilot):
 
-Check the returned Visit URL. Test a clean browser, examples, edits, a disconnected reload, print and reset. Review the lint result separately from the deployment summary. Keep identifiers and secrets out of public evidence.
+| Item | Result / note |
+| --- | --- |
+| Rubric version and source review date | |
+| Official pages baseline time and mistakes | |
+| App time and mistakes | |
+| Common confusion or unexpected behaviour | |
+| Limits and lessons | |
+
+## Release and maintenance
+
+The 28 December owner-run production deployment and database lint are complete (see [evidence](evidence/final-release.md)). No redeploy is needed for documentation-only edits. For future releases, use [catalog publishing](publish-catalog.md). Never edit an applied migration or deploy a new revision to production without approval.

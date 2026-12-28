@@ -1,125 +1,121 @@
 # SchemeSahayak architecture
 
+**Release 4** — eight public screening records; bundled fallback revision 3. NTR Bharosa is a separate local draft, excluded from the catalog. Guides and Telugu remain draft.
+
 ## System architecture
 
 ```mermaid
 flowchart TB
   subgraph Device["Volunteer’s phone (PWA)"]
-    UI["React screens in English or draft Telugu"]
-    ENG["Rules engine (src/domain)"]
-    SVC["Services (src/services)"]
-    CACHE[("Device cache")]
-    SNAP["Bundled snapshot"]
-    AP["Bundled AP pension draft and cited guide"]
-    RULES["Scheme rules and catalog origin"]
-    SHEET["Family sheet, checklist QR and source links"]
-    VOICE["Local Telugu voice if available"]
+    UI["Four home paths · React · English and draft Telugu"]
+    MEM["Answers and passbook observations in memory"]
+    ENG["Pure TypeScript rules and priorities"]
+    SHEET["Family sheet · local QR encode and decode"]
+    COVER["Separate Cover Card and claim help"]
+    SVC["Validated public catalog service"]
+    CACHE[("Public cache v2 and offline assets")]
+    SNAP["Bundled revision 3 · guides · invented samples"]
   end
-  subgraph Cloud["AWS Amplify, free Basic plan"]
-    HOST["Hosting"]
-    AUTH["Sign-in"]
-    API["Data API with row-level security"]
-    DB[("Postgres")]
+  subgraph Cloud["AWS Amplify Gen 3 · Basic plan"]
+    HOST["Public hosting"]
+    AUTH["Optional volunteer sign-in"]
+    API["Data API · grants and RLS"]
+    DB[("Postgres · catalog and reports")]
   end
-  HOST -->|serves the app| UI
-  UI -->|answers, in memory only| ENG
-  ENG -->|results| UI
-  SVC -->|validated rules| UI
-  AP -->|optional household check| ENG
-  UI -->|public data| RULES
-  UI -->|member results| SHEET
-  SHEET -->|on request| VOICE
-  SHEET -->|review and tap| OS["System share menu or clipboard"]
+  HOST --> UI
+  UI <--> MEM
+  MEM --> ENG
+  ENG --> SHEET
+  MEM --> COVER
+  SNAP --> SVC
   SVC <--> CACHE
-  SNAP -->|fallback| SVC
-  SVC <-->|public schemes and rule reports| API
-  UI -->|optional reporting| SVC
-  SVC -->|volunteer sign-in| AUTH
+  SVC --> ENG
+  SVC <-->|public catalog reads| API
+  UI -->|fixed-choice reports only| SVC
+  SVC -->|reports| API
+  SVC -->|optional volunteer account| AUTH
   API <--> DB
 ```
 
-The optional NTR Bharosa draft reuses age and stores a single household questionnaire with separate applicant answers and document checklists in memory. Removing a member clears their individual record. Next family clears the household. The planner and printed sheet show the draft separately. The QR code, system share text, rankings, rule reports and catalog API exclude it.
+Only service modules interact with the backend. Family answers, checklist state and insurance observations never go there. Application data stays in memory. Offline storage contains public assets and accepted public scheme records. The report API uses separate, fixed-choice inputs. The optional NTR Bharosa household draft shares household prompts across the members and has separate applicant checks. Its output is labelled draft and excluded from the published catalog, priorities, report choices and continuation QR.
 
 ## Volunteer workflow
 
 ```mermaid
 flowchart TD
-  A["New or sample family"] --> B["Select or add a numbered member"]
-  B --> C["Answer relevant questions as each prerequisite is met"]
-  C --> D["Check all schemes on device"]
-  D --> E["Member results, age reminders and documents"]
-  E --> F["Family summary and entry age reminders"]
-  F -->|Add or edit| B
-  F -->|Remove and confirm| G["Clear that member"]
-  G --> F
-  F --> V["Visit planner for likely results"]
-  V --> Q["Confirm unresolved questions separately"]
-  Q --> C
-  V -->|Print plan| I
-  V --> H["Open family plan and checklist QR"]
-  F --> H
-  E --> H
-  H --> T{"Choose an action"}
-  T -->|Print| I["Next family clears all members"]
-  T -->|Read checklist| L["Use a local Telugu voice"]
-  T -->|Share| R["Review plain text and tap Share or Copy"]
-  L --> I
-  R --> I
-  I --> A
+  H["Home"] --> S["Find eligible schemes"]
+  H --> I["Check existing insurance"]
+  H --> C["Get help with a claim"]
+  H --> R["Continue a previous visit"]
+  S --> M["Numbered members · adaptive questions"]
+  M --> E["Member results · family summary · age alerts"]
+  E -->|Edit or add| M
+  E --> P["Visit planner and ranked actions"]
+  P --> A["Family Action Sheet"]
+  I --> K["Possible cover · Family Cover Card"]
+  I --> G["Official claim guide"]
+  C --> G
+  R --> V["Decode locally · restore checklist · flag rule changes"]
+  A --> N["Next family · clear"]
+  K --> N
+  V --> N
+  N --> H
 ```
+
+The ranked plan counts distinct member–scheme applications an action affects, then favours the nearest entry-age limit. Pending forms are not merged across schemes and a person's documents are not attributed to a different member. Claim routes are offered separately and immediately; they are not insurance enrolment actions. The separate Cover Card shows what to ask the bank, not confirmation of cover.
+
+The action sheet previews the plan and offers printing, opt-in plain-text sharing or copying, and Telugu read-aloud when a local voice is available. Its continuation QR contains member numbers, scheme IDs, versions and pending document codes. Anyone holding it can read these fields. Source QRs contain official URLs only. The scanner needs a user tap for camera access, also accepts an image, decodes on the device and rejects unsupported payloads and links. The sheet does not restore questionnaire answers or insurance observations.
 
 ## Eligibility decision for each scheme
 
 ```mermaid
 flowchart TD
-  A["Evaluate all rules and exclusions"] --> B{"Any rule fails or exclusion applies?"}
-  B -->|Yes| N["Not eligible: show which"]
+  A["Evaluate requirements and exclusions"] --> B{"Known failure or applicable exclusion?"}
+  B -->|Yes| N["Not eligible · reason"]
   B -->|No| C{"Unknown answer or cutoff to confirm?"}
-  C -->|Yes| M["Need more information"]
-  C -->|No| L["Likely eligible"]
-  L --> D["List missing documents separately"]
-  M --> D
+  C -->|Yes| M["Need more information · reason"]
+  C -->|No| L["Likely eligible · supporting rules"]
+  M --> D["Document readiness separately"]
+  L --> D
 ```
 
-For eligible or unresolved checks, the app shows an entry age reminder at the scheme’s maximum or one completed year below it. It keeps special cutoff instructions at the maximum. Unknown ages, checks without an upper entry age and failed checks produce no reminder. It does not estimate a deadline or change eligibility.
+Age alerts apply at the maximum entry age or one completed year below, only where the other known rules do not exclude the member. Specific cutoff referrals remain intact. Alerts never predict an exact date. Missing papers do not change the screening decision.
 
 ## Data publishing
 
 ```mermaid
 flowchart TD
-  S["Official source"] --> J["Scheme JSON"]
-  J --> R["My review"]
-  R --> V["Validate and test a reviewed release"]
-  V --> M["SQL migration for database releases"]
-  V --> B["Bundled snapshot"]
-  M --> P["Deploy to preview"]
-  B --> P
-  P --> Q{"I approve?"}
-  Q -->|Yes| PR["Deploy to production"]
+  S["Official source and recorded review"] --> J["Eight approved scheme JSON records"]
+  J --> T["Validate and test · one catalog loader"]
+  T --> B["Bundled snapshot v3"]
+  T --> M["Pinned digest · generated SQL revision 4"]
+  B --> P["Preview build"]
+  M --> P
+  P --> V["Signed-out read · offline · lint · CI"]
+  V --> Q{"Owner approves production?"}
+  Q -->|Yes| PR["Production deploy"]
   Q -->|No| J
+  PR --> X["One reviewed published release · RLS"]
 ```
+
+The release generator and snapshot share the same loader. The reviewed records in revision 4 are identical to bundle revision 3; individual rule versions have not changed. The migration retires earlier published rows and inserts the reviewed release atomically. A unique partial index enforces one published row; RLS exposes only published and reviewed rows. A separate guarded migration removes the two synthetic access probe rows and table. Earlier applied migrations remain unchanged. See [release process](publish-catalog.md), [owner review](owner-review.md) and [production evidence](evidence/final-release.md).
 
 ## Offline and fallback
 
 ```mermaid
 flowchart TD
-  A["Start from bundled snapshot"] --> B{"Valid newer cached release?"}
-  B -->|Yes| C["Use cached release"]
-  B -->|No| D["Keep bundled release"]
-  C --> E{"Newer valid public release online?"}
+  A["Start from bundle v3"] --> B{"Valid newer cached release?"}
+  B -->|Yes| C["Use cache v2"]
+  B -->|No| D["Keep bundle"]
+  C --> E{"Exactly one compatible reviewed newer release online?"}
   D --> E
-  E -->|Yes| F["Update in memory and try to cache"]
-  E -->|No| G["Keep last good release"]
-  G --> H["Use for next check"]
-  F --> H
-  A --> I["Family starts with current rules"]
-  I --> J["Keep those rules until Next family"]
+  E -->|Yes| F["Validate whole set · save v2"]
+  E -->|No| G["Keep last good data"]
+  F --> H["Use for next family"]
+  G --> H
+  H --> I["Pin release during current visit"]
 ```
 
-The build checks that the app includes the scheme snapshot, guide book and invented families. It records the exact revisions of the scripts, styles and fonts needed offline. The device verifies each cached response before showing **Ready offline**. The samples must be valid and the guides must match the active schemes. Cached rules can be old.
+The browser rejects partial, unreviewed, incompatible and older releases. A valid newer release is used for the next family, not in the middle of a check. Version 2 public cache keys leave older clients' v1 cache alone. A mismatched guide is withheld. New IDs or changed schema need an explicit compatibility review.
 
-A working version stays active while an update downloads. A failed installation leaves the previous worker available. A complete update waits for the old tabs to close. Finish the family before closing them. If a file is missing or corrupt, reconnect and choose **Repair offline files**. The app requests only affected public files and verifies their contents before saving. A different version cannot fill a gap. If the app itself cannot open, reconnect and reopen the site.
-
-The action sheet has a continuation QR for member numbers, likely scheme IDs, rule versions and pending document codes. Anyone with the code can read them. Separate source codes contain public URLs. Camera frames and QR images are processed locally. The scanner rejects URLs. The Cover Card keeps passbook observations separate. Neither app files nor the public catalog cache contain family answers or passbook entries. Reporting and government portals require internet.
-
-The publishing diagram describes the review process. The build generates a snapshot from JSON. A database release is a separate, manually authored migration. Snapshot v3 bundles eight records. The public catalog table was created empty. A release must have the same IDs, a higher revision and higher versions for changed records. New IDs require code, translation, print and database allowlist changes. The Phase 5 migration extends the rule report constraint without publishing a catalog. CI runs the Phase 4 app against a simulated eight-record update and verifies that it can still reopen its compatible five-record cache offline.
+The offline readiness manifest covers the deployed scripts, styles, fonts, snapshot, guides, samples, scanner and print files. Ready offline requires verified cached resources, compatible guides and valid sample data. A failed service worker update keeps the earlier version available; a complete update waits for older tabs to close. Finish the family before closing tabs. Repair offline files requests the affected public files and verifies them before saving. Cached rules may be old. Official portals and reports require internet. A first visit cannot load from a cache the device has never made.

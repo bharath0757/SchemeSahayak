@@ -1,49 +1,54 @@
 # SchemeSahayak demo recording
 
-Target 2 minutes 35 seconds. Record only the app viewport, using the fictional Shopkeeper and Three generations examples. Collect a clean take before adding narration. Leave the screen still for a few seconds after each change so viewers can read it.
+**Target 2:45 (strictly under 3:00)**. Record the production site after confirming the checklist below. One invented family, the Shopkeeper example, throughout. Treat the supplied invented passbook as an illustration for member 1 of that same family; no real passbooks or family data. The timing is a proposed recording schedule, not a measured final video.
 
 ## Narration and screen actions
 
-### 0:00–0:17 · Start on the home screen
+### 0:00–0:27 · Start with Passbook Detective
 
-“I’m G Bharath. I built SchemeSahayak for the AWS Amplify Your Ideas Competition. A family wants to know whether they can apply for a pension, but their passbook is missing. Should a volunteer rule them out?”
+Pre-open **Check existing insurance**, choose **Try the invented passbook**, and frame its ruled rows and highlighted June 2026 debit. Tap the row.
 
-### 0:17–0:44 · Choose Shopkeeper and open the trader pension checklist
+“Imagine a volunteer finds this debit in a family's passbook. It might be insurance, but an amount cannot confirm cover. I’m G Bharath, and this is SchemeSahayak, my Social Good entry for the AWS Amplify Your Ideas competition. Everything here is invented.”
 
-“Here’s an invented example. This shopkeeper appears to meet the rules. The passbook is listed separately. Watch what happens when I mark it ready. The checklist changes. The eligibility decision stays the same. We can also see the next step, the official source and when it was checked.”
+### 0:27–0:50 · Show the next question, not a promise
 
-### 0:44–1:10 · Edit answers, select Not sure for age, then enter 72
+Point to “Possible cover found. Confirm with your bank.” In the form, enter the same invented ₹20 June 2026 observation for member 1, account 1. Open **Family Cover Card**.
 
-“When the volunteer doesn’t know the person’s age, the app explains what information is missing. Now I’ll change the age to 72. The trader pension no longer matches, and the senior health scheme now looks likely. Each result explains which rule decided it. The person can confirm the details with the official provider.”
+“The Cover Card tells the volunteer what to ask the bank about the insurer, renewal and nominee. The claim guidance is available immediately, without first qualifying for anything. The debit never verifies insurance.”
 
-### 1:10–1:40 · Choose Next family and wait for Ready offline
+### 0:50–1:22 · Return home and load Shopkeeper
 
-“I’ll clear this session. The answers only lived in this tab. Now I’m disconnecting and reloading the page. Scheme rules shows which data is on this device and when each source was checked. Here are three generations, with separate steps for school meals, bus travel and senior health enrolment.”
+Use the same invented family, not a new unrelated sample. Open the trader pension result and passbook checklist. Mark the passbook ready.
 
-Disconnect outside the recorded viewport. Reload the same URL. Open Scheme rules, expand a record and go back. Choose Three generations. Open Visit planner and point to the school and bus service for the child.
+“Let's check welfare schemes for this same invented family. The app screens eight published schemes on the phone. A missing passbook is a document issue, not an eligibility failure. When I mark it ready, the checklist changes, not the decision. These are likely matches, with official sources and reasons.”
 
-### 1:40–2:04 · Open the family action sheet and switch to Telugu
+### 1:22–1:48 · Rank actions and preview the family sheet
 
-“Each person gets a page. The QR codes contain only official links. I can review a shorter checklist before sharing it. It leaves out ages, incomes and document readiness. Here is the Telugu draft, still offline.”
+Open Visit planner. Point to ranked actions and the reason for a priority. Open the Family Action Sheet.
 
-Show a QR code, expand Review and share checklist, then switch the sheet to Telugu. Keep the system share menu closed. Avoid recording the operating system print interface.
+“The planner groups visits and ranks actions that help the most distinct applications, then the nearest entry-age limit. The family sheet gives the volunteer a practical next step. It is not an official certificate.”
 
-### 2:04–2:35 · Reconnect, choose Next family and open the reporting dialog
+### 1:48–2:16 · Show a real offline reload
 
-“Screening is public. Sign-in is optional for a volunteer who spots an incorrect rule. A report identifies the scheme, rule and issue. It leaves the family out. I used the AWS Amplify skill to build with Amplify hosting, Postgres, authentication and the Data API. SchemeSahayak is my Social Good entry. Try the shopkeeper example and see what changes when you find the passbook.”
+Wait for Ready offline before recording this section. Disconnect outside the frame and reload the same URL. Open Scheme rules and show downloaded revision 4. Reload clears visit data, so reopen the same Shopkeeper example. Switch the sheet to Telugu.
 
-Close the dialog without typing credentials. End on the home screen.
+“After a successful first load, I can disconnect and reload. The public rules and print files are available offline. The current catalog is revision four. Here is the same family's checklist in draft Telugu. Government portals still need internet, and cached rules can be old.”
+
+### 2:16–2:45 · Continue the visit, clear and finish
+
+Briefly show the continuation QR; if QR image restore is fast in rehearsal, use a prepared screenshot of this invented sheet through Continue a previous visit. Otherwise show the scanner's two input options. Next family clears the checklist.
+
+“The continuation QR restores a checklist, not answers or passbook observations. Anyone scanning it can see the listed schemes and documents. Family answers remain on the device and Next family clears them. AWS Amplify Gen 3 provides hosting, Postgres and the Data API on the Basic plan. SchemeSahayak: from eligibility to action.”
 
 ## Suggested title
 
-SchemeSahayak | An offline welfare checker for village volunteers
+SchemeSahayak | From eligibility to action | AWS Amplify Your Ideas
 
 ## Video description to paste
 
 ```text
 #AWSAmplifyCompetition
-SchemeSahayak helps a village or ward volunteer check eight Central and AP schemes, explain a decision and print the next steps in English or Telugu. The demonstration uses invented examples. This is an independent screening tool.
-
+SchemeSahayak helps a village or ward volunteer discover likely welfare schemes, recognise possible insurance debits, find claim guidance, and continue with an offline family checklist. This demo uses one invented family. An independent screening aid, not a government or insurance verification service. Guides and Telugu are drafts for review.
 Category #social-good
 App https://schemesahayak.amplify.app
 Code https://github.com/bharath0757/SchemeSahayak
@@ -51,9 +56,9 @@ Code https://github.com/bharath0757/SchemeSahayak
 
 ## Before uploading
 
-- [ ] Verify the production URL and record the working release. Use only the supplied sample families.
-- [ ] Say the competition name aloud and check the recording is strictly under 3 minutes.
-- [ ] Crop browser chrome, other apps, third-party logos, personal details and notifications. Keep source websites and developer tools off camera.
-- [ ] Use your own narration. No unlicensed music, logos, footage or other third-party material. Check captions and audio.
-- [ ] Start the description with the hashtag exactly as shown. Make the video public on YouTube, Vimeo, Facebook Video or Youku. Test the viewing link while signed out.
-- [ ] Copy the public watch link into the Builder Center article and project entry.
+- [ ] Confirm the final production URL, eight downloaded records and current revision 4 in a fresh signed-out browser.
+- [ ] Rehearse all steps with one invented family. Verify the possible-cover warning and the draft labels. If the current date changes the invented debit's outcome, show the actual warning rather than portraying an active policy.
+- [ ] Say the competition name aloud and check actual final runtime is under 3 minutes. Confirm narration, captions and legibility.
+- [ ] Crop other apps, browser chrome, personal information, notifications, third-party logos and account screens. Show no actual documents. Use original narration; no unlicensed music or other footage.
+- [ ] Start the description with the exact hashtag. Upload publicly to a competition-allowed video platform (recheck the current rules). Test playback while signed out.
+- [ ] Copy the public watch URL into the article and submission form.

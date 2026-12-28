@@ -1,24 +1,24 @@
 # SchemeSahayak
 
-**A family can meet a pension scheme’s rules and still be missing a passbook.** SchemeSahayak helps a village or ward volunteer explain both facts and give the family a short list of things to do next.
+**From eligibility to action.** SchemeSahayak helps a village or ward volunteer discover likely welfare schemes, understand a possible insurance debit, prepare next steps and continue a visit without sending family answers to a server.
 
-[Try the checker](https://schemesahayak.amplify.app) · [Submission guide](docs/submission.md) · [Security](SECURITY.md) · [Phase 6 checks](docs/evidence/phase-6-handoff.md)
+[Try the checker](https://schemesahayak.amplify.app) · [Submission guide](docs/submission.md) · [Security](SECURITY.md) · [Owner review](docs/owner-review.md)
 
-[Production checks](docs/evidence/phase-6.md) · [Architecture](docs/architecture.md) · [Preview](https://preview-ljj4--schemesahayak.amplify.app)
+[Final production checks](docs/evidence/final-release.md) · [Architecture](docs/architecture.md) · [Preview](https://preview-ljj4--schemesahayak.amplify.app)
 
 Solo entry by G Bharath for AWS Amplify Your Ideas · **#social-good**
 
-The [preview](https://preview-ljj4--schemesahayak.amplify.app) screens up to eight people independently across seven Central schemes and one Andhra Pradesh scheme. Production remains on the earlier release until approval. Anyone can try it without an account. It is an independent screening aid. Only the responsible provider can confirm eligibility.
+The [production app](https://schemesahayak.amplify.app) screens up to eight people independently across seven Central schemes and one Andhra Pradesh scheme. The Data API publishes catalog revision 4, with eight reviewed screening records matching bundled revision 3. The same release is in preview. Anyone can try it without an account. It is an independent screening aid. Only the responsible provider can confirm eligibility.
 
-**Draft for review on main** · Choose **Retired couple** and open **NTR Bharosa · Old Age Pension** for a separate Andhra Pradesh household check. [Review the sources, decisions and draft Telugu](docs/evidence/ntr-bharosa.md). The office must confirm disputed cases.
+**Separate local draft — not included in the eight published schemes** · Choose **Retired couple** and open **NTR Bharosa · Old Age Pension** for a separate Andhra Pradesh household check. [Review the sources, decisions and draft Telugu](docs/evidence/ntr-bharosa.md). The office must confirm disputed cases.
 
 ## Try it in one minute
 
-1. Select **Shopkeeper**. Switch to తెలుగు or back to English at any time. Find the trader pension card and read why the applicant likely qualifies.
-2. Open **Documents & next steps**. Mark the missing passbook **Ready**. The checklist changes while the eligibility result stays the same.
-3. Choose **Open action sheet**. Switch to Telugu or print an A4 sheet. Telugu is a draft for review.
-4. Go back and **Edit answers**. Enter 72 for age. The five pension and insurance entry checks fail. The senior health check now shows a likely match. Choose **Not sure** to see what still needs confirmation.
-5. Select **Next family** to clear the session. Try **Three generations** for a family summary. Open **Visit planner** to see the parent’s Ayushman enrolment and the child’s school meal and bus travel steps. The family plan comes first. Each member’s details start on a fresh printed page.
+1. Choose **Check existing insurance**, then **Try the invented passbook**. Tap its highlighted debit. The result is only **Possible cover found. Confirm with your bank.** A matching debit is not confirmation. Enter an invented observation to see the separate Family Cover Card.
+2. Return home. Choose **Shopkeeper** and open the trader pension details. Mark its missing passbook **Ready**. The checklist changes; eligibility does not. Edit the age or select **Not sure** to see which rule changes the result.
+3. Open the **Visit planner** and read the ranked actions, which count distinct applications and prioritise nearby entry-age limits. Open the **Family Action Sheet**, switch to draft Telugu and preview printing. Scan its main continuation QR from another screen or an image via **Continue a previous visit**.
+4. Choose **Get help with a claim** from home for PMJJBY or PMSBY guidance without filling the questionnaire. Enrolment and claims are separate. Never share an OTP or PIN. The guidance and Telugu are drafts.
+5. Choose **Next family** to clear the visit. Try **Three generations** to see individual results and shared visits.
 
 For an offline demonstration, wait for **Ready offline**, disconnect, then reload the same URL. The status requires checked copies of this build’s rules, guides, samples, fonts, Telugu dictionary, visit planner, scanner and print files. Cached rules may be old. Government portals and reports need a connection. If a file is missing, reconnect and select **Repair offline files**. An update waits for open visits to finish. Close all app tabs and reopen after finishing the family.
 
@@ -49,7 +49,7 @@ The form drops questions that cannot affect the remaining checks. It asks about 
 - [PM POSHAN, section 1.5](https://pmposhan.education.gov.in/Files/Guidelines/2023/Guidelines%20on%20PM%20POSHAN%20SCHEME.pdf) · Check class, school and attendance. Ask the school about special training centres. The app lists no paperwork for this check.
 - [Stree Shakti](https://apsrtc.ap.gov.in/coverage.php) · The check covers passengers. Confirm that the bus service qualifies before travel. See service restrictions in the planner.
 
-The official sources were checked on 26 December 2026. Each [record](data/schemes) includes its version, source, date, criteria, exclusions, items, an office code and next steps. The action sheet uses the office code to choose a bilingual direction. Here, verified means a government source was consulted. It does not mean government endorsement. At age 40 for APY and 70 for PMSBY, confirm the precise cutoff with the provider. Scheme rules can change. All eight records and draft Telugu wording need owner review.
+The official sources were checked on 26 December 2026. Each [record](data/schemes) includes its version, source, date, criteria, exclusions, items, an office code and next steps. The action sheet uses the office code to choose a bilingual direction. Here, verified means a government source was consulted. It does not mean government endorsement. At age 40 for APY and 70 for PMSBY, confirm the precise cutoff with the provider. Scheme rules can change. The owner approved publication of the eight existing screening records, not final accuracy of every rule, guide or Telugu line. The [28 December source recheck and bilingual review](docs/owner-review.md) identifies unresolved pension exclusions, nearer-birthday entry cutoffs, school categories and source access problems, including the trader online link. Confirm these with providers before acting. The NTR Bharosa pension is not counted in the eight published schemes.
 
 Use the language selector to switch between English and draft Telugu during a check. The action sheet starts in the selected language and can be switched separately. The [Telugu review file](src/i18n/te.ts) covers all screens, sample labels and the eight bundled scheme records. When a rule changes, the app flags any missing translation and retains the source wording. The visit planner groups likely matches by office. Review missing items by member, update the checklist, or print the plan. Unresolved questions appear separately. Offline use requires a successful first load and available browser storage. Clearing site data can remove offline access. Close older tabs to let a waiting service worker update. The pilot has no application submission service, automatic official-data feed, or measured field impact.
 
@@ -97,24 +97,25 @@ The action sheet uses `qrcode.react` 4.2.0 for printable SVG codes without a net
 
 ## Measured results
 
-[Phase 6 CI run 51973043750](https://github.com/bharath0757/SchemeSahayak/actions/runs/51973043750) tested the eight-scheme preview code. Two tests that require a configured backend were skipped in the first browser run and executed in the SDK run. The SDK run also repeated offline, language and planner checks.
+[Release CI run 52241473191](https://github.com/bharath0757/SchemeSahayak/actions/runs/52241473191) tested the code deployed on 28 December 2026. The results below are from that run, not estimates.
 
 | Check | Result |
 | --- | --- |
-| Lint, strict types, scheme validation, builds and secret scan | Passed |
-| Unit tests and domain coverage | 76 passed, 100% lines, branches, statements and functions |
-| Browser checks | 22 passed in the first build and 18 passed with the SDK, including accessibility checks |
-| Older client | Phase 4 retained five cached schemes after a simulated eight-scheme update and an offline reload |
-| Eight schemes, 100 synthetic evaluations | 0.873 ms at p95 on the CI runner |
-| Entry script with the SDK configured | 112.47 kB gzip |
-| All JavaScript chunks under dist/assets, including lazy chunks | 199,309 gzip bytes |
-| Mobile Lighthouse 13.9.1 | Performance 100, accessibility 100 |
-| Largest contentful paint, blocking time, layout shift | 1.8 s, 0 ms, 0.015 |
-| PostgreSQL owner isolation and npm audit | Passed, zero reported vulnerabilities |
+| Lint, strict type check, validation, builds, secret scan and SQL policy tests | Passed |
+| Validated data | 8 schemes, 8 guides, 37 guide source records; separate AP draft |
+| Unit tests | 108 passed |
+| Domain coverage | 100% statements, functions and lines; 98.66% branches |
+| End-to-end tests | 41 passed, 3 conditional skips on unconfigured build; 34 passed on SDK-configured build |
+| Eight-scheme evaluation | 1.380 ms p95 on CI |
+| Initial JS with SDK configured | 169,959 gzip bytes (<200 KB) |
+| Mobile Lighthouse 13.9.1 | Performance 99, accessibility 100 |
+| npm audit | 0 vulnerabilities reported |
+| Offline compatibility | Previous five-scheme app retained compatible cache; failed installation preserved active build |
+| Catalog release protection | Reviewed full-set validation, migration/snapshot equality, isolated rule-change fixture, stale and incomplete-release rejection |
 
-The offline browser tests decoded all 11 source codes and checked that cancelled sharing leaves the clipboard alone. The share and speech tests use simulated browser APIs. Physical scans, native share targets and Telugu pronunciation still need device review.
+Production deploy **zd7sqvochd** succeeded. The owner's production database lint returned zero rows (catalog and security checks ran; PL/pgSQL function checks unavailable). A fresh signed-out browser returned one reviewed row containing eight identical screening records, displayed **Downloaded schemes · Catalog version 4**, then reopened that data offline. Hosted browser checks also exercised all four home paths, Telugu print rendering, QR image restoration, reset and claim routes. [Full release evidence](docs/evidence/final-release.md).
 
-Lighthouse tested a local build with a dummy backend origin. Scores vary by device and network. Automated checks cannot replace assistive-technology testing or a field trial. See the [offline verification](docs/evidence/phase-4.md) and [live preview report checks](docs/evidence/phase-5.md).
+Lighthouse measured a local SDK-configured build with a dummy backend. Physical phone scanning, native print/share, local Telugu voice quality and assistive technology remain to be reviewed. No field-pilot outcomes have been measured.
 
 ## Amplify deployment and running cost
 
@@ -133,9 +134,9 @@ aws amplifygen3 deploy
 aws amplifygen3 db lint --env preview
 ```
 
-The default deployment targets preview and applies pending migrations. Run lint with Docker or a supported local PostgreSQL client. Check the returned Visit URL in a clean browser. A production release requires explicit owner approval. Follow the [release checklist](docs/submission.md) and record the results. No auto-deployment from main is configured by this repository.
+The default deployment targets preview and applies pending migrations. For reviewed releases, follow [catalog publishing](docs/publish-catalog.md). Run lint with Docker or a supported local PostgreSQL client. Check the returned Visit URL in a clean browser. A production release requires explicit owner approval. Follow the [release checklist](docs/submission.md) and record the results. No auto-deployment from main is configured by this repository.
 
-**Running cost** is USD 0 per month at the published [Amplify Basic plan price](https://aws.amazon.com/amplify/pricing/) for the included hosting, database, authentication and Data API. A resource may pause at its allowance. This is a plan-based estimate, not an audited AWS bill. No paid plan or additional cloud integration is required.
+**Running cost** is USD 0 per month at the published [Amplify Basic plan price](https://aws.amazon.com/amplify/pricing/) for the included hosting, database, authentication and Data API. A resource may pause at its allowance. This is a plan-based estimate, not an audited AWS bill. No paid plan or additional cloud integration is required. Actual project billing remains for the owner to confirm.
 
 ## Licence
 
@@ -146,121 +147,115 @@ The default deployment targets preview and applies pending migrations. Run lint 
 ```mermaid
 flowchart TB
   subgraph Device["Volunteer’s phone (PWA)"]
-    UI["React screens in English or draft Telugu"]
-    ENG["Rules engine (src/domain)"]
-    SVC["Services (src/services)"]
-    CACHE[("Device cache")]
-    SNAP["Bundled snapshot"]
-    AP["Bundled AP pension draft and cited guide"]
-    RULES["Scheme rules and catalog origin"]
-    SHEET["Family sheet, checklist QR and source links"]
-    VOICE["Local Telugu voice if available"]
+    UI["Four home paths · React · English and draft Telugu"]
+    MEM["Answers and passbook observations in memory"]
+    ENG["Pure TypeScript rules and priorities"]
+    SHEET["Family sheet · local QR encode and decode"]
+    COVER["Separate Cover Card and claim help"]
+    SVC["Validated public catalog service"]
+    CACHE[("Public cache v2 and offline assets")]
+    SNAP["Bundled revision 3 · guides · invented samples"]
   end
-  subgraph Cloud["AWS Amplify, free Basic plan"]
-    HOST["Hosting"]
-    AUTH["Sign-in"]
-    API["Data API with row-level security"]
-    DB[("Postgres")]
+  subgraph Cloud["AWS Amplify Gen 3 · Basic plan"]
+    HOST["Public hosting"]
+    AUTH["Optional volunteer sign-in"]
+    API["Data API · grants and RLS"]
+    DB[("Postgres · catalog and reports")]
   end
-  HOST -->|serves the app| UI
-  UI -->|answers, in memory only| ENG
-  ENG -->|results| UI
-  SVC -->|validated rules| UI
-  AP -->|optional household check| ENG
-  UI -->|public data| RULES
-  UI -->|member results| SHEET
-  SHEET -->|on request| VOICE
-  SHEET -->|review and tap| OS["System share menu or clipboard"]
+  HOST --> UI
+  UI <--> MEM
+  MEM --> ENG
+  ENG --> SHEET
+  MEM --> COVER
+  SNAP --> SVC
   SVC <--> CACHE
-  SNAP -->|fallback| SVC
-  SVC <-->|public schemes and rule reports| API
-  UI -->|optional reporting| SVC
-  SVC -->|volunteer sign-in| AUTH
+  SVC --> ENG
+  SVC <-->|public catalog reads| API
+  UI -->|fixed-choice reports only| SVC
+  SVC -->|reports| API
+  SVC -->|optional volunteer account| AUTH
   API <--> DB
 ```
 
-The optional NTR Bharosa draft reuses age and stores a single household questionnaire with separate applicant answers and document checklists in memory. Removing a member clears their individual record. Next family clears the household. The planner and printed sheet show the draft separately. The QR code, system share text, rankings, rule reports and catalog API exclude it.
+Only service modules interact with the backend. Family answers, checklist state and insurance observations never go there. Application data stays in memory. Offline storage contains public assets and accepted public scheme records. The report API uses separate, fixed-choice inputs. The optional NTR Bharosa household draft shares household prompts across the members and has separate applicant checks. Its output is labelled draft and excluded from the published catalog, priorities, report choices and continuation QR.
 
 ## Volunteer workflow
 
 ```mermaid
 flowchart TD
-  A["New or sample family"] --> B["Select or add a numbered member"]
-  B --> C["Answer relevant questions as each prerequisite is met"]
-  C --> D["Check all schemes on device"]
-  D --> E["Member results, age reminders and documents"]
-  E --> F["Family summary and entry age reminders"]
-  F -->|Add or edit| B
-  F -->|Remove and confirm| G["Clear that member"]
-  G --> F
-  F --> V["Visit planner for likely results"]
-  V --> Q["Confirm unresolved questions separately"]
-  Q --> C
-  V -->|Print plan| I
-  V --> H["Open family plan and checklist QR"]
-  F --> H
-  E --> H
-  H --> T{"Choose an action"}
-  T -->|Print| I["Next family clears all members"]
-  T -->|Read checklist| L["Use a local Telugu voice"]
-  T -->|Share| R["Review plain text and tap Share or Copy"]
-  L --> I
-  R --> I
-  I --> A
+  H["Home"] --> S["Find eligible schemes"]
+  H --> I["Check existing insurance"]
+  H --> C["Get help with a claim"]
+  H --> R["Continue a previous visit"]
+  S --> M["Numbered members · adaptive questions"]
+  M --> E["Member results · family summary · age alerts"]
+  E -->|Edit or add| M
+  E --> P["Visit planner and ranked actions"]
+  P --> A["Family Action Sheet"]
+  I --> K["Possible cover · Family Cover Card"]
+  I --> G["Official claim guide"]
+  C --> G
+  R --> V["Decode locally · restore checklist · flag rule changes"]
+  A --> N["Next family · clear"]
+  K --> N
+  V --> N
+  N --> H
 ```
+
+The ranked plan counts distinct member–scheme applications an action affects, then favours the nearest entry-age limit. Pending forms are not merged across schemes and a person's documents are not attributed to a different member. Claim routes are offered separately and immediately; they are not insurance enrolment actions. The separate Cover Card shows what to ask the bank, not confirmation of cover.
+
+The action sheet previews the plan and offers printing, opt-in plain-text sharing or copying, and Telugu read-aloud when a local voice is available. Its continuation QR contains member numbers, scheme IDs, versions and pending document codes. Anyone holding it can read these fields. Source QRs contain official URLs only. The scanner needs a user tap for camera access, also accepts an image, decodes on the device and rejects unsupported payloads and links. The sheet does not restore questionnaire answers or insurance observations.
 
 ## Eligibility decision for each scheme
 
 ```mermaid
 flowchart TD
-  A["Evaluate all rules and exclusions"] --> B{"Any rule fails or exclusion applies?"}
-  B -->|Yes| N["Not eligible: show which"]
+  A["Evaluate requirements and exclusions"] --> B{"Known failure or applicable exclusion?"}
+  B -->|Yes| N["Not eligible · reason"]
   B -->|No| C{"Unknown answer or cutoff to confirm?"}
-  C -->|Yes| M["Need more information"]
-  C -->|No| L["Likely eligible"]
-  L --> D["List missing documents separately"]
-  M --> D
+  C -->|Yes| M["Need more information · reason"]
+  C -->|No| L["Likely eligible · supporting rules"]
+  M --> D["Document readiness separately"]
+  L --> D
 ```
 
-For eligible or unresolved checks, the app shows an entry age reminder at the scheme’s maximum or one completed year below it. It keeps special cutoff instructions at the maximum. Unknown ages, checks without an upper entry age and failed checks produce no reminder. It does not estimate a deadline or change eligibility.
+Age alerts apply at the maximum entry age or one completed year below, only where the other known rules do not exclude the member. Specific cutoff referrals remain intact. Alerts never predict an exact date. Missing papers do not change the screening decision.
 
 ## Data publishing
 
 ```mermaid
 flowchart TD
-  S["Official source"] --> J["Scheme JSON"]
-  J --> R["My review"]
-  R --> V["Validate and test a reviewed release"]
-  V --> M["SQL migration for database releases"]
-  V --> B["Bundled snapshot"]
-  M --> P["Deploy to preview"]
-  B --> P
-  P --> Q{"I approve?"}
-  Q -->|Yes| PR["Deploy to production"]
+  S["Official source and recorded review"] --> J["Eight approved scheme JSON records"]
+  J --> T["Validate and test · one catalog loader"]
+  T --> B["Bundled snapshot v3"]
+  T --> M["Pinned digest · generated SQL revision 4"]
+  B --> P["Preview build"]
+  M --> P
+  P --> V["Signed-out read · offline · lint · CI"]
+  V --> Q{"Owner approves production?"}
+  Q -->|Yes| PR["Production deploy"]
   Q -->|No| J
+  PR --> X["One reviewed published release · RLS"]
 ```
+
+The release generator and snapshot share the same loader. The reviewed records in revision 4 are identical to bundle revision 3; individual rule versions have not changed. The migration retires earlier published rows and inserts the reviewed release atomically. A unique partial index enforces one published row; RLS exposes only published and reviewed rows. A separate guarded migration removes the two synthetic access probe rows and table. Earlier applied migrations remain unchanged. See [release process](publish-catalog.md), [owner review](owner-review.md) and [production evidence](evidence/final-release.md).
 
 ## Offline and fallback
 
 ```mermaid
 flowchart TD
-  A["Start from bundled snapshot"] --> B{"Valid newer cached release?"}
-  B -->|Yes| C["Use cached release"]
-  B -->|No| D["Keep bundled release"]
-  C --> E{"Newer valid public release online?"}
+  A["Start from bundle v3"] --> B{"Valid newer cached release?"}
+  B -->|Yes| C["Use cache v2"]
+  B -->|No| D["Keep bundle"]
+  C --> E{"Exactly one compatible reviewed newer release online?"}
   D --> E
-  E -->|Yes| F["Update in memory and try to cache"]
-  E -->|No| G["Keep last good release"]
-  G --> H["Use for next check"]
-  F --> H
-  A --> I["Family starts with current rules"]
-  I --> J["Keep those rules until Next family"]
+  E -->|Yes| F["Validate whole set · save v2"]
+  E -->|No| G["Keep last good data"]
+  F --> H["Use for next family"]
+  G --> H
+  H --> I["Pin release during current visit"]
 ```
 
-The build checks that the app includes the scheme snapshot, guide book and invented families. It records the exact revisions of the scripts, styles and fonts needed offline. The device verifies each cached response before showing **Ready offline**. The samples must be valid and the guides must match the active schemes. Cached rules can be old.
+The browser rejects partial, unreviewed, incompatible and older releases. A valid newer release is used for the next family, not in the middle of a check. Version 2 public cache keys leave older clients' v1 cache alone. A mismatched guide is withheld. New IDs or changed schema need an explicit compatibility review.
 
-A working version stays active while an update downloads. A failed installation leaves the previous worker available. A complete update waits for the old tabs to close. Finish the family before closing them. If a file is missing or corrupt, reconnect and choose **Repair offline files**. The app requests only affected public files and verifies their contents before saving. A different version cannot fill a gap. If the app itself cannot open, reconnect and reopen the site.
-
-The action sheet has a continuation QR for member numbers, likely scheme IDs, rule versions and pending document codes. Anyone with the code can read them. Separate source codes contain public URLs. Camera frames and QR images are processed locally. The scanner rejects URLs. The Cover Card keeps passbook observations separate. Neither app files nor the public catalog cache contain family answers or passbook entries. Reporting and government portals require internet.
-
-The publishing diagram describes the review process. The build generates a snapshot from JSON. A database release is a separate, manually authored migration. Snapshot v3 bundles eight records. The public catalog table was created empty. A release must have the same IDs, a higher revision and higher versions for changed records. New IDs require code, translation, print and database allowlist changes. The Phase 5 migration extends the rule report constraint without publishing a catalog. CI runs the Phase 4 app against a simulated eight-record update and verifies that it can still reopen its compatible five-record cache offline.
+The offline readiness manifest covers the deployed scripts, styles, fonts, snapshot, guides, samples, scanner and print files. Ready offline requires verified cached resources, compatible guides and valid sample data. A failed service worker update keeps the earlier version available; a complete update waits for older tabs to close. Finish the family before closing tabs. Repair offline files requests the affected public files and verifies them before saving. Cached rules may be old. Official portals and reports require internet. A first visit cannot load from a cache the device has never made.
