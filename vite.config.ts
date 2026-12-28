@@ -1,4 +1,4 @@
-import { offlineBuild } from "./scripts/offline-build";
+import { offlineBuild } from "./scripts/offline-build.ts";
 import { VitePWA } from "vite-plugin-pwa";
 import { defineConfig } from "vite";
 
@@ -41,7 +41,6 @@ export default defineConfig({
         "assets/te-*.js",
         "assets/reader-*.js",
         "assets/Priorities-*.js",
-        "assets/jsQR-*.js",
       ],
       navigateFallback: "index.html",
       navigateFallbackAllowlist: [/^\/(?:index\.html)?(?:\?.*)?$/],

@@ -36,6 +36,7 @@ export function PensionGuide() {
     <summary>{pension.names[locale(t)]} · {d.draftGuide}</summary>
     {open && <>
       <p className="caution">{t.demo} {t.guideWarn}</p>
+      {locale(t) === "te" && pension.teluguReviewRequired && <p>{t.draft}</p>}
       <p>{t.bundled} · {t.schemeVersion} {pension.version} · {t.lastChecked} {pension.lastChecked}</p>
       <h3>{t.guideApply}</h3>
       <dl className="guide-list">

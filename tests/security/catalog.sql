@@ -10,6 +10,7 @@ do $$
 begin
   if to_regclass('public.access_probe') is not null then raise exception 'Probe remains'; end if;
   if not exists (select from public.scheme_catalog where revision = 1 and not published)
+      or not exists (select from public.scheme_catalog where revision = 4 and not published and reviewed)
       or (select count(*) from public.scheme_catalog where published) <> 1 then
     raise exception 'Old publication not safely retired';
   end if;
@@ -26,7 +27,9 @@ do $$
 begin
   if (select count(*) from public.scheme_catalog) <> 1
     or not exists (select from public.scheme_catalog
-      where published and reviewed and revision > 3 and jsonb_array_length(schemes) = 8)
+      where published and reviewed and revision = 6 and jsonb_array_length(schemes) = 8
+        and not exists (select from jsonb_array_elements(schemes) as item
+          where item->'teluguReviewRequired' is distinct from 'false'::jsonb))
     or has_table_privilege(current_user,'public.scheme_catalog','INSERT,UPDATE,DELETE') then
     raise exception 'Anonymous access failed';
   end if;

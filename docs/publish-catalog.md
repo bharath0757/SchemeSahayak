@@ -2,7 +2,9 @@
 
 ## Scope of the December 28 review
 
-The owner approved the eight current screening records for preview on 28 December 2026, then approved the same screening release for production in step 5, after the [review checklist](owner-review.md). This approval covers the catalog data at [20114db](https://github.com/bharath0757/SchemeSahayak/tree/20114dbc99ba62bb29732ac215b9fbd63331e4e7/data/schemes). Outstanding source questions remain in the checklist. Guides and Telugu are still draft. The separate NTR Bharosa draft is excluded. Production release zd7sqvochd succeeded after that separate approval; see [final release evidence](evidence/final-release.md). This is not approval of the outstanding scheme wording, guides or Telugu.
+The owner approved the eight current screening records for preview on 28 December 2026, then approved the same screening release for production in step 5, after the [review checklist](owner-review.md). This approval covers the catalog data at [20114db](https://github.com/bharath0757/SchemeSahayak/tree/20114dbc99ba62bb29732ac215b9fbd63331e4e7/data/schemes). Outstanding source questions remain in the checklist. Guides were still draft and Telugu review was pending at that checkpoint. The separate NTR Bharosa draft is excluded. Production release zd7sqvochd succeeded after that separate approval; see [final release evidence](evidence/final-release.md). This was not approval of the outstanding factual scheme wording or guides.
+
+The owner subsequently approved the main Telugu interface and the eight screening records' Telugu text, with NTR Bharosa still draft. Revision 6 is generated from bundle 5, bumping each scheme version once and matching each guide's version link without changing its draft status or any facts or source dates. Preview must be verified before separate production approval. [Approval and verification](evidence/telugu-approval.md).
 
 The [snapshot builder](../scripts/build-snapshot.ts) and [release generator](../scripts/generate-catalog.ts) use the same [catalog loader](../scripts/catalog.ts). The first publication uses revision 4 with identical records to bundle 3. Record versions have not changed. PostgreSQL stores JSONB, so object key order can differ. Arrays retain their order. The digest in the [release plan](../scripts/catalog-release.ts) pins the contents the owner reviewed. It detects drift during generation and CI. It does not authenticate the person who approved the records.
 
@@ -21,10 +23,10 @@ npm ci
 npm run validate-schemes
 node scripts/generate-catalog.ts --fingerprint
 aws amplifygen3 migration list --env preview
-aws amplifygen3 local migration create --description "publish reviewed catalog v5"
+aws amplifygen3 local migration create --description "publish reviewed catalog v8"
 ```
 
-4. Compare the proposed records against the exact approved revision. In `scripts/catalog-release.ts`, change the plan’s revision, the **new** filename printed by the CLI and the digest of those reviewed records. Keep the filename pattern used by the database test. The generator refuses to overwrite SQL, including past releases. Do not change an applied file even if a correction is needed. Keep the previous-release test pinned to the archived v4 projection.
+4. Compare the proposed records against the exact approved revision. In `scripts/catalog-release.ts`, change the plan’s revision, the **new** filename printed by the CLI and the digest of those reviewed records. Keep the filename pattern used by the database test. The generator refuses to overwrite SQL, including past releases. Do not change an applied file even if a correction is needed. Keep compatibility tests pinned to the archived release projections and explicitly update tests for the next publication.
 5. Generate and inspect the SQL. The first publication added the review column and updated the policy. Later publications only rotate the published data. No test data belongs in the scheme directory, snapshot or migration.
 
 ```powershell

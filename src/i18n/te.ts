@@ -1,4 +1,4 @@
-// DRAFT — Telugu review copy. Check each label and the exact source wording below before approval.
+// OWNER-REVIEWED TELUGU — Approved interface and eight published schemes. NTR Bharosa remains a draft; factual guide review is separate.
 import type { Messages } from "./en";
 
 export const te: Messages = {

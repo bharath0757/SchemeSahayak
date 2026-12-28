@@ -19,11 +19,11 @@ The app screens up to eight numbered family members across seven Central schemes
 | Environment | Public URL | Deployment | Published catalog |
 | --- | --- | --- | --- |
 | **Production — use for judging and the demo** | [schemesahayak.amplify.app](https://schemesahayak.amplify.app) | `zd7sqvochd` | Revision 4, 8 records |
-| Preview — test before an approved release | [Preview app](https://preview-ljj4--schemesahayak.amplify.app) | `336madg2di` | Revision 4, 8 records |
+| Preview — test before an approved release | [Preview app](https://preview-ljj4--schemesahayak.amplify.app) | `336madg2di` (last confirmed) | Revision 4, 8 records; v6 pending verification |
 
-**Parity verified on 28 December 2026:** fresh signed-out browsers loaded both sites and their public Data APIs (HTTP 200), returned identical catalog records and home text, produced identical eligibility statuses for the invented Shopkeeper sample, and reopened revision 4 after an offline reload. Both report **Downloaded schemes / Catalog version 4**. The bundle fallback is revision 3 with the same eight records.
+**Previous parity check (28 December 2026, before Telugu approval):** fresh signed-out browsers loaded both sites and their public Data APIs (HTTP 200), returned identical catalog records and home text, produced identical eligibility statuses for the invented Shopkeeper sample, and reopened revision 4 after an offline reload. At that checkpoint both reported **Downloaded schemes / Catalog version 4**, with bundle revision 3. The current source prepares the owner-approved Telugu interface and catalog revision 6 (bundle 5) for preview; production remains unchanged until separately approved. [Telugu approval and compatibility](docs/evidence/telugu-approval.md).
 
-The two environments serve the same tested release behaviour but are not the same deployment. Preview uses the `source-upload` backend branch; production uses the separate `production` branch. Their backend origins and hashed entry scripts differ. A new preview release does not automatically update production. Reports and sign-in data should not be expected to transfer between environments. Use production for public links, and preview for testing. See the [live comparison evidence](docs/evidence/release-parity.md).
+The two environments matched at the previous checkpoint and can diverge during preview testing. They are not the same deployment. Preview uses the `source-upload` backend branch; production uses the separate `production` branch. Their backend origins and hashed entry scripts differ. A new preview release does not automatically update production. Reports and sign-in data should not be expected to transfer between environments. Use production for public links, and preview for testing. See the [live comparison evidence](docs/evidence/release-parity.md).
 
 ## Main features
 
@@ -39,8 +39,8 @@ The two environments serve the same tested release behaviour but are not the sam
 
 1. Choose **Check existing insurance**, then **Try the invented passbook**. Tap its highlighted debit. The result is only **Possible cover found. Confirm with your bank.** A matching debit is not confirmation. Enter an invented observation to see the separate Family Cover Card.
 2. Return home. Choose **Shopkeeper** and open the trader pension details. Mark its missing passbook **Ready**. The checklist changes; eligibility does not. Edit the age or select **Not sure** to see which rule changes the result.
-3. Open the **Visit planner** and read the ranked actions, which count distinct applications and prioritise nearby entry-age limits. Open the **Family Action Sheet**, switch to draft Telugu and preview printing. Scan its main continuation QR from another screen or an image via **Continue a previous visit**.
-4. Choose **Get help with a claim** from home for PMJJBY or PMSBY guidance without filling the questionnaire. Enrolment and claims are separate. Never share an OTP or PIN. The guidance and Telugu are drafts.
+3. Open the **Visit planner** and read the ranked actions, which count distinct applications and prioritise nearby entry-age limits. Open the **Family Action Sheet**, switch to Telugu and preview printing. Scan its main continuation QR from another screen or an image via **Continue a previous visit**.
+4. Choose **Get help with a claim** from home for PMJJBY or PMSBY guidance without filling the questionnaire. Enrolment and claims are separate. Never share an OTP or PIN. The factual guidance remains draft.
 5. Choose **Next family** to clear the visit. Try **Three generations** to see individual results and shared visits.
 
 For the competition recording, use the [passbook-first demo script](docs/demo.md) and [article draft](docs/builder-article.md).
@@ -74,9 +74,9 @@ The form drops questions that cannot affect the remaining checks. It asks about 
 - [PM POSHAN, section 1.5](https://pmposhan.education.gov.in/Files/Guidelines/2023/Guidelines%20on%20PM%20POSHAN%20SCHEME.pdf) · Check class, school and attendance. Ask the school about special training centres. The app lists no paperwork for this check.
 - [Stree Shakti](https://apsrtc.ap.gov.in/coverage.php) · The check covers passengers. Confirm that the bus service qualifies before travel. See service restrictions in the planner.
 
-The official sources were checked on 26 December 2026. Each [record](data/schemes) includes its version, source, date, criteria, exclusions, items, an office code and next steps. The action sheet uses the office code to choose a bilingual direction. Here, verified means a government source was consulted. It does not mean government endorsement. At age 40 for APY and 70 for PMSBY, confirm the precise cutoff with the provider. Scheme rules can change. The owner approved publication of the eight existing screening records, not final accuracy of every rule, guide or Telugu line. The [28 December source recheck and bilingual review](docs/owner-review.md) identifies unresolved pension exclusions, nearer-birthday entry cutoffs, school categories and source access problems, including the trader online link. Confirm these with providers before acting. The NTR Bharosa pension is not counted in the eight published schemes.
+The official sources were checked on 26 December 2026. Each [record](data/schemes) includes its version, source, date, criteria, exclusions, items, an office code and next steps. The action sheet uses the office code to choose a bilingual direction. Here, verified means a government source was consulted. It does not mean government endorsement. At age 40 for APY and 70 for PMSBY, confirm the precise cutoff with the provider. Scheme rules can change. The owner approved publication of the eight existing screening records, not final accuracy of every rule or guide. The owner has separately approved the Telugu text of the main interface and eight published schemes. NTR Bharosa remains a draft. The [28 December source recheck and bilingual review](docs/owner-review.md) identifies unresolved pension exclusions, nearer-birthday entry cutoffs, school categories and source access problems, including the trader online link. Confirm these with providers before acting. The NTR Bharosa pension is not counted in the eight published schemes.
 
-Use the language selector to switch between English and draft Telugu during a check. The action sheet starts in the selected language and can be switched separately. The [Telugu review file](src/i18n/te.ts) covers all screens, sample labels and the eight bundled scheme records. When a rule changes, the app flags any missing translation and retains the source wording. The visit planner groups likely matches by office. Review missing items by member, update the checklist, or print the plan. Unresolved questions appear separately. Offline use requires a successful first load and available browser storage. Clearing site data can remove offline access. Close older tabs to let a waiting service worker update. The app does not submit scheme applications or claims, automatically verify insurance, or fetch official government rule changes. Field impact has not yet been measured.
+Use the language selector to switch between English and owner-reviewed Telugu during a check. The action sheet starts in the selected language and can be switched separately. The [Telugu review file](src/i18n/te.ts) covers all screens, sample labels and the eight bundled scheme records. When a rule changes, the app flags any missing translation and retains the source wording. The visit planner groups likely matches by office. Review missing items by member, update the checklist, or print the plan. Unresolved questions appear separately. Offline use requires a successful first load and available browser storage. Clearing site data can remove offline access. Close older tabs to let a waiting service worker update. The app does not submit scheme applications or claims, automatically verify insurance, or fetch official government rule changes. Field impact has not yet been measured.
 
 ## Run locally
 
@@ -115,7 +115,7 @@ The app is mobile-first, using numbered members, touch-sized controls, a one-que
 | [src/app](src/app), [src/features](src/features), [src/shared](src/shared) | React screens, adaptive questions, results, printing and reports |
 | [src/domain](src/domain) | Pure TypeScript decisions and strict Zod schemas |
 | [src/services](src/services) | Gen 3 SDK, session lifecycle and public catalog fallback |
-| [src/i18n](src/i18n) | English interface and draft Telugu review copy |
+| [src/i18n](src/i18n) | English and owner-reviewed Telugu (NTR draft excluded) |
 | [data](data), [scripts](scripts) | Scheme sources, fictional examples, snapshot generation and performance checks |
 | [migrations](migrations) | Postgres schema, grants and row-level policies |
 | [tests](tests), [CI](.github/workflows/ci.yml) | Vitest, Playwright, axe, PostgreSQL isolation, Lighthouse, Gitleaks and npm audit |
@@ -191,8 +191,8 @@ flowchart TB
     SHEET["Family sheet · local QR encode and decode"]
     COVER["Separate Cover Card and claim help"]
     SVC["Validated public catalog service"]
-    CACHE[("Public cache v2 and offline assets")]
-    SNAP["Bundled revision 3 · guides · invented samples"]
+    CACHE[("Public cache v3 and offline assets")]
+    SNAP["Bundled revision 5 · guides · invented samples"]
   end
   subgraph Cloud["AWS Amplify Gen 3 · Basic plan"]
     HOST["Public hosting"]
@@ -265,8 +265,8 @@ Age alerts apply at the maximum entry age or one completed year below, only wher
 flowchart TD
   S["Official source and recorded review"] --> J["Eight approved scheme JSON records"]
   J --> T["Validate and test · one catalog loader"]
-  T --> B["Bundled snapshot v3"]
-  T --> M["Pinned digest · generated SQL revision 4"]
+  T --> B["Bundled snapshot v5"]
+  T --> M["Pinned digest · generated SQL revision 6"]
   B --> P["Preview build"]
   M --> P
   P --> V["Signed-out read · offline · lint · CI"]
@@ -276,24 +276,24 @@ flowchart TD
   PR --> X["One reviewed published release · RLS"]
 ```
 
-The release generator and snapshot share the same loader. The reviewed records in revision 4 are identical to bundle revision 3; individual rule versions have not changed. The migration retires earlier published rows and inserts the reviewed release atomically. A unique partial index enforces one published row; RLS exposes only published and reviewed rows. A separate guarded migration removes the two synthetic access probe rows and table. Earlier applied migrations remain unchanged. See [release process](docs/publish-catalog.md), [owner review](docs/owner-review.md) and [production evidence](docs/evidence/final-release.md).
+The release generator and snapshot share the same loader. Revision 6 matches bundle revision 5: the eight Telugu review flags are false and each record version is incremented; the rules, sources, dates, document requirements and instructions are unchanged. The guide version links are updated while guide status stays draft. The migration retires earlier published rows and inserts the reviewed release atomically. A unique partial index enforces one published row; RLS exposes only published and reviewed rows. A separate guarded migration removes the two synthetic access probe rows and table. Earlier applied migrations remain unchanged. See [release process](docs/publish-catalog.md), [owner review](docs/owner-review.md) and [production evidence](docs/evidence/final-release.md).
 
 ## Offline and fallback
 
 ```mermaid
 flowchart TD
-  A["Start from bundle v3"] --> B{"Valid newer cached release?"}
-  B -->|Yes| C["Use cache v2"]
+  A["Start from bundle v5"] --> B{"Valid newer cached release?"}
+  B -->|Yes| C["Use cache v3"]
   B -->|No| D["Keep bundle"]
   C --> E{"Exactly one compatible reviewed newer release online?"}
   D --> E
-  E -->|Yes| F["Validate whole set · save v2"]
+  E -->|Yes| F["Validate whole set · save v3"]
   E -->|No| G["Keep last good data"]
   F --> H["Use for next family"]
   G --> H
   H --> I["Pin release during current visit"]
 ```
 
-The browser rejects partial, unreviewed, incompatible and older releases. A valid newer release is used for the next family, not in the middle of a check. Version 2 public cache keys leave older clients' v1 cache alone. A mismatched guide is withheld. New IDs or changed schema need an explicit compatibility review.
+The browser rejects partial, unreviewed, incompatible and older releases. A valid newer release is used for the next family, not in the middle of a check. Version 3 public cache keys leave older clients' v1 and v2 caches alone. The older v4 frontend rejects the new boolean value and keeps its compatible data; it can continue offline until fully updated. A mismatched guide is withheld. New IDs or changed schema need an explicit compatibility review.
 
 The offline readiness manifest covers the deployed scripts, styles, fonts, snapshot, guides, samples, scanner and print files. Ready offline requires verified cached resources, compatible guides and valid sample data. A failed service worker update keeps the earlier version available; a complete update waits for older tabs to close. Finish the family before closing tabs. Repair offline files requests the affected public files and verifies them before saving. Cached rules may be old. Official portals and reports require internet. A first visit cannot load from a cache the device has never made.

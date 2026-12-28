@@ -22,7 +22,7 @@ test("first Telugu switch works offline and keeps answers, checklist and print l
   await context.setOffline(true);
   await page.reload();
   await switchTo(page, "te");
-  await expect(page.getByText(te.draft).first()).toBeVisible();
+  await expect(page.getByText(te.draft,{exact:true})).toHaveCount(0);
   await expect(page.getByText(te.offline)).toBeVisible();
   await layout(page);
   await page.getByText(te.catalog["Shopkeeper"]!, { exact: true }).click();
@@ -51,6 +51,7 @@ test("first Telugu switch works offline and keeps answers, checklist and print l
   await switchTo(page, "te");
   await click(page, te.openSheet);
   await expect(page.locator(".sheet")).toHaveAttribute("lang", "te");
+  await expect(page.locator(".member-page").getByText(te.draft,{exact:true})).toHaveCount(0);
   await click(page, "English");
   await expect(page.locator(".sheet")).toHaveAttribute("lang", "en");
   await expect(page.locator("html")).toHaveAttribute("lang", "te");

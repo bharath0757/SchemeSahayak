@@ -4,7 +4,7 @@
     "en": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
     "te": "ప్రధాన మంత్రి జీవన్ జ్యోతి బీమా యోజన"
   },
-  "teluguReviewRequired": true,
+  "teluguReviewRequired": false,
   "level": "central",
   "status": "verified",
   "rules": [
@@ -42,5 +42,5 @@
   ],
   "sourceUrl": "https://financialservices.gov.in/pmjjby",
   "lastChecked": "2026-12-26",
-  "version": 2
+  "version": 3
 }

@@ -37,7 +37,7 @@ const unique = (values: string[]) => new Set(values).size === values.length;
 export const schemeSchema = z.strictObject({
   id: z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/),
   names: z.strictObject({ en: text, te: text.regex(/[\u0C00-\u0C7F]/) }),
-  teluguReviewRequired: z.literal(true),
+  teluguReviewRequired: z.boolean(),
   level: z.enum(["central", "andhra-pradesh"]),
   status: z.enum(["verified", "demo"]),
   rules: z.array(rule).min(1),

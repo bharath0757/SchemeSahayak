@@ -23,9 +23,9 @@ export function accept(current: Release, candidate: unknown): Release {
   return next;
 }
 
-// Do not overwrite the v1 cache still in use by older open tabs.
-const cacheName = "scheme-public-v2";
-const cacheKey = "/public-data/catalog-v2.json";
+// Keep both previous caches untouched: v2 clients reject approved (false) Telugu flags.
+const cacheName = "scheme-public-v3";
+const cacheKey = "/public-data/catalog-v3.json";
 export async function readCache() {
   try {
     const cache = await caches.open(cacheName);

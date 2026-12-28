@@ -76,6 +76,7 @@ for(const width of [360,1366]) {
       await page.locator(".language select").selectOption(lang);
       await expect(page.locator("html")).toHaveAttribute("lang",lang);
       await expect(page.locator(".pension-check")).toContainText(t.demo);
+      if (lang === "te") await expect(page.locator(".pension-check").getByText(te.draft,{exact:true}).first()).toBeVisible();
       await expect(page.locator(".pension-house")).toHaveText(t.pension.house);
       await page.evaluate(async()=>{await document.fonts.ready;window.scrollTo(0,0);});
       await page.screenshot({path:"design-review/"+width+"-"+lang+"-pension.png"});

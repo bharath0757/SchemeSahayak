@@ -33,6 +33,7 @@ function Row({ row, t, index }: { index: number; row: Entry; t: Messages }) {
     </div>
     <div>
       {row.warning && <p>{t.demo}</p>}
+      {lang === "te" && scheme.teluguReviewRequired && <p>{t.draft}</p>}
       {ageWindow && <p className="sheet-age" lang={lang}>
         {entryMessage(ageWindow, t)}
       </p>}
@@ -74,7 +75,6 @@ function MemberPage({ check, sample, t }: {
     </div>
     <Title>{t.member} {number}
       {relation && " · " + t.relations[relation]}</Title>
-    {locale(t) === "te" && <p>{t.draft}</p>}
     <p>{t.sheetNote}</p>
     {results.map((row, index) => <Row index={index} key={row.scheme.id} row={row} t={t} />)}
     <p>{t.dates} {t.sourceCodes}</p>
@@ -87,7 +87,6 @@ function FamilyPlan({checks,t,sample,hasDraft}: {hasDraft:boolean; checks: Membe
   return <div className="family-plan">
     <h1>{t.continueTitle}</h1>
     {sample && <b>{t.sample}</b>}
-    {locale(t)==="te" && <p>{t.draft}</p>}
     <p>{t.continueDisclaimer}</p>
     <div className="continue-code">
       {code && <QRCodeSVG title={t.continueScan} value={code} level="M" marginSize={4} size={256}/>}

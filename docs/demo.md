@@ -30,9 +30,9 @@ Open Visit planner. Point to ranked actions and the reason for a priority. Open 
 
 ### 1:48–2:16 · Show a real offline reload
 
-Wait for Ready offline before recording this section. Disconnect outside the frame and reload the same URL. Open Scheme rules and show downloaded revision 4. Reload clears visit data, so reopen the same Shopkeeper example. Switch the sheet to Telugu.
+Wait for Ready offline before recording this section. Disconnect outside the frame and reload the same URL. Open Scheme rules and show the live downloaded catalog revision (4 until the Telugu-approved release reaches production). Reload clears visit data, so reopen the same Shopkeeper example. Switch the sheet to Telugu.
 
-“After a successful first load, I can disconnect and reload. The public rules and print files are available offline. The current catalog is revision four. Here is the same family's checklist in draft Telugu. Government portals still need internet, and cached rules can be old.”
+“After a successful first load, I can disconnect and reload. The public rules and print files are available offline. Here is the current downloaded catalog and the same family's checklist in Telugu. Government portals still need internet, and cached rules can be old.”
 
 ### 2:16–2:45 · Continue the visit, clear and finish
 
@@ -48,7 +48,7 @@ SchemeSahayak | From eligibility to action | AWS Amplify Your Ideas
 
 ```text
 #AWSAmplifyCompetition
-SchemeSahayak helps a village or ward volunteer discover likely welfare schemes, recognise possible insurance debits, find claim guidance, and continue with an offline family checklist. This demo uses one invented family. An independent screening aid, not a government or insurance verification service. Guides and Telugu are drafts for review.
+SchemeSahayak helps a village or ward volunteer discover likely welfare schemes, recognise possible insurance debits, find claim guidance, and continue with an offline family checklist. This demo uses one invented family. An independent screening aid, not a government or insurance verification service. Factual guides and the separate NTR Bharosa check remain drafts for review.
 Category #social-good
 App https://schemesahayak.amplify.app
 Code https://github.com/bharath0757/SchemeSahayak
@@ -56,7 +56,7 @@ Code https://github.com/bharath0757/SchemeSahayak
 
 ## Before uploading
 
-- [ ] Confirm the final production URL, eight downloaded records and current revision 4 in a fresh signed-out browser.
+- [ ] Confirm the final production URL, eight downloaded records and the approved current catalog revision in a fresh signed-out browser.
 - [ ] Rehearse all steps with one invented family. Verify the possible-cover warning and the draft labels. If the current date changes the invented debit's outcome, show the actual warning rather than portraying an active policy.
 - [ ] Say the competition name aloud and check actual final runtime is under 3 minutes. Confirm narration, captions and legibility.
 - [ ] Crop other apps, browser chrome, personal information, notifications, third-party logos and account screens. Show no actual documents. Use original narration; no unlicensed music or other footage.

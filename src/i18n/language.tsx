@@ -56,6 +56,5 @@ export function LanguageSwitch() {
     </select>
     {state === "loading" && <span role="status">{t.wait}</span>}
     {state === "failed" && <span role="alert">{t.languageError}</span>}
-    {t !== en && <small>{t.draft}</small>}
   </div>;
 }

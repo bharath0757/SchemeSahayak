@@ -15,6 +15,7 @@ const check = (state:PensionState, age:number|null=65)=>assessPensions(draft,[me
 
 test("the local draft has dated links and bilingual instructions but cannot be marked final",()=>{
   expect(draftSchema.safeParse({...raw,status:"verified"}).success).toBe(false);
+  expect(draftSchema.safeParse({...raw,teluguReviewRequired:false}).success).toBe(false);
   expect(draftSchema.safeParse({...raw,sources:{...raw.sources,order:undefined}}).success).toBe(false);
   for (const text of [en.pension,te.pension]) {
     expect(text.sourceNames.split("|")).toHaveLength(Object.keys(draft.sources).length);

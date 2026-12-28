@@ -26,12 +26,12 @@ test("handoff omits member relations, answers, conditional thresholds and readin
   expect(run()).toEqual(list);
 });
 
-test("only likely matches have a checklist and the Telugu draft identifies samples", () => {
+test("only likely matches have a checklist and approved Telugu still identifies samples", () => {
   const run = (name: string) => checklistLines(checkFamily(bundled.schemes, family(name)), te, true);
   expect(run("Retired couple")).toEqual([]);
   const lines = run("Three generations").join("\n");
   expect(lines).toContain(te.sample);
-  expect(lines).toContain(te.draft);
+  expect(lines).not.toContain(te.draft);
   expect(lines).toContain(te.member + " 3");
   expect(lines).not.toContain(te.relations.Parent);
   expect(lines).not.toContain(te.translationPending);

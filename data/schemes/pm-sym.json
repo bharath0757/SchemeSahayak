@@ -4,7 +4,7 @@
     "en": "Pradhan Mantri Shram Yogi Maan-dhan",
     "te": "ప్రధాన మంత్రి శ్రమ యోగి మాన్‌ధన్"
   },
-  "teluguReviewRequired": true,
+  "teluguReviewRequired": false,
   "level": "central",
   "status": "verified",
   "rules": [
@@ -55,5 +55,5 @@
   ],
   "sourceUrl": "https://labour.gov.in/sites/default/files/pmsym.pdf",
   "lastChecked": "2026-12-26",
-  "version": 2
+  "version": 3
 }

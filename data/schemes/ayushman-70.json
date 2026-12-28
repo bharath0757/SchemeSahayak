@@ -4,7 +4,7 @@
     "en": "Ayushman Bharat PM-JAY · Vay Vandana 70+",
     "te": "ఆయుష్మాన్ భారత్ పీఎం-జే · వయ వందన 70+"
   },
-  "teluguReviewRequired": true,
+  "teluguReviewRequired": false,
   "level": "central",
   "status": "verified",
   "office": {
@@ -35,5 +35,5 @@
   ],
   "sourceUrl": "https://nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf",
   "lastChecked": "2026-12-26",
-  "version": 1
+  "version": 2
 }

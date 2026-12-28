@@ -22,6 +22,7 @@ export function SchemeRules({ release, downloaded, back }: {
         <small>{t.schemeVersion} {scheme.version} · {t.lastChecked} {scheme.lastChecked ?? "—"}</small>
       </summary>
       {scheme.status === "demo" && <p role="alert">{t.demo}</p>}
+      {locale(t) === "te" && scheme.teluguReviewRequired && <p>{t.draft}</p>}
       <h2>{t.requirements}</h2>
       <ul>{scheme.rules.map(rule => <li key={rule.field}>
         {translate(t, rule.reason)}

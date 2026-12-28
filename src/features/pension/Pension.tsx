@@ -86,6 +86,7 @@ export function PensionCheck({rows,state,update,editAge}:{
   return <div className="pension-check">
     <h2 ref={title} tabIndex={-1}>{pension.names[locale(t)]}</h2>
     <p className="caution">{t.demo}</p>
+    {locale(t) === "te" && pension.teluguReviewRequired && <p>{t.draft}</p>}
     {editor && rows.some(row=>row.number===editor.number) ?
       <Interview editor={editor} state={state} update={update} move={edit}/> : <>
       <p>{d.intro}</p>
@@ -128,6 +129,7 @@ export function PensionPlan({rows,t}:{rows:PensionRow[];t:Messages}) {
   return <div className="pension-plan">
     <h2>{pension.names[locale(t)]} · {t.pension.title}</h2>
     <p>{t.demo} {t.pension.separate}</p>
+    {locale(t) === "te" && pension.teluguReviewRequired && <p>{t.draft}</p>}
     {rows.map(row=><div key={row.number}>
       <strong>{t.member} {row.number} · {decision(t,row.status)}</strong>
       <p>{row.status==="Likely eligible" ? t.pension.office : row.ageReason

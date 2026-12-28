@@ -1,7 +1,7 @@
 # SchemeSahayak owner checklist · Eight schemes
 
-**Review date 28 December 2026 · Detailed wording decisions pending**  
-Compared with [main at f7a8be4](https://github.com/bharath0757/SchemeSahayak/tree/f7a8be43b15ec0227e5633fc51bf9aea0e995728). This review covers the eight standard records in the app. The owner separately approved publishing these unchanged screening records to preview and then production as revision 4. [Release evidence](evidence/final-release.md). That approval does not close individual source discrepancies, approve guides or approve Telugu. Keep the pending checkboxes below until explicit approval of those items. [NTR Bharosa](evidence/ntr-bharosa.md) remains a separate draft.
+**Review date 28 December 2026 · Telugu approved; factual wording decisions pending**  
+Compared with [main at f7a8be4](https://github.com/bharath0757/SchemeSahayak/tree/f7a8be43b15ec0227e5633fc51bf9aea0e995728). This review covers the eight standard records in the app. The owner separately approved publishing these unchanged screening records to preview and then production as revision 4. [Release evidence](evidence/final-release.md). That approval did not close individual source discrepancies or approve guides. The owner subsequently explicitly approved Telugu text for the eight published schemes and main interface. Telugu language sign-offs below are now checked; factual rule and guide decisions stay pending. [NTR Bharosa](evidence/ntr-bharosa.md) remains a separate draft.
 
 **Scope** · 22 requirements, 9 exclusions, 11 document items, 15 next steps and 96 guide fields including 23 unavailable entries. The shared insurance review covers all 10 debit amounts.
 
@@ -22,7 +22,7 @@ Compared with [main at f7a8be4](https://github.com/bharath0757/SchemeSahayak/tre
 
 1. Use the scheme links below. Review the question, reason, checklist, application and benefit wording in **both** languages. Table IDs identify individual lines. Send corrections by ID.
 2. Approve the scheme, guide and Telugu separately. For example, “APY rules approved, hold guide and Telugu, revise APY-A4.” Unmentioned lines stay pending. Do not put family information in notes.
-3. An unchecked box means approval is pending. The app currently records each scheme as `verified` from its earlier source review, each guide as `draft` and every `teluguReviewRequired` as `true`. This document changes none of them.
+3. An unchecked box means approval is pending. The app currently records each scheme as `verified` from its earlier source review, each guide as `draft`. The new catalog sets `teluguReviewRequired` to `false` for the eight approved schemes. NTR Bharosa remains `demo` with `teluguReviewRequired: true`. Original source-check dates are unchanged.
 
 **Dates and evidence.** Rule, document and action rows use the scheme’s saved `lastChecked` of 2026-12-26. Linked guide sources and passbook references were recorded on 2026-12-27. Each source code opens the official reference. The [source register](#source-register) lists both the stored dates and the outcome of the 2026-12-28 recheck. A plus identifies extra corroboration or conflicting evidence, not a new app citation. Document references are mapped from the corresponding enrolment guidance because individual checklist items have no URL field. An unavailable field has no source ID or date. It does not imply zero fees, no deadline or no paperwork.
 
@@ -51,11 +51,11 @@ Compared with [main at f7a8be4](https://github.com/bharath0757/SchemeSahayak/tre
 
 - [ ] APY · Approve requirements, exclusions, papers and actions
 - [ ] APY · Approve guide, amounts and time limits
-- [ ] APY · Approve Telugu wording
+- [x] APY · Approve Telugu wording
 
 #### Screening and reasons
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **APY-R1**<br>Age ≥ 18 and ≤ 40 | How old is this person in completed years?<br>**Reason** New applicants must be aged 18–40. | ఈ వ్యక్తి వయస్సు పూర్తయిన సంవత్సరాల్లో ఎంత?<br>**కారణం** కొత్తగా చేరేవారి వయస్సు 18–40 ఏళ్లు ఉండాలి. | [S14] · [S13]<br>2026-12-26 |
 | **APY-R1a**<br>At 39 | Entry limit is 40. Confirm soon. | గరిష్ఠ ప్రవేశ వయస్సు 40 ఏళ్లు. త్వరగా నిర్ధారించండి. | [S14] · [S13]<br>2026-12-26 |
@@ -67,7 +67,7 @@ Compared with [main at f7a8be4](https://github.com/bharath0757/SchemeSahayak/tre
 
 #### Documents and next steps
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **APY-D1**<br>Document | APY registration form | ఏపీవై నమోదు దరఖాస్తు | [S13]<br>2026-12-26 |
 | **APY-O**<br>Destination | Visit the participating bank or post office. | పథకంలో పాల్గొనే బ్యాంకు లేదా తపాలా కార్యాలయానికి వెళ్లండి. | [S13]<br>2026-12-26 |
@@ -76,7 +76,7 @@ Compared with [main at f7a8be4](https://github.com/bharath0757/SchemeSahayak/tre
 
 #### Application and benefit guide
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **APY-A1**<br>Apply · Online | Use the online eAPY account-opening link on the pension regulator’s APY page. | పెన్షన్ నియంత్రణ సంస్థ ఏపీవై పేజీలో ఈఏపీవై ఖాతా తెరిచే లింకు వాడండి. | [S13]<br>2026-12-27 |
 | **APY-A2**<br>Apply · In person | Ask for an APY registration form at the bank or post office where you hold your savings account. Complete it and submit it there. | మీ పొదుపు ఖాతా ఉన్న బ్యాంకు లేదా తపాలా కార్యాలయంలో ఏపీవై నమోదు పత్రం అడిగి పూరించి అక్కడే ఇవ్వండి. | [S13]<br>2026-12-27 |
@@ -111,18 +111,18 @@ Compared with [main at f7a8be4](https://github.com/bharath0757/SchemeSahayak/tre
 
 - [ ] HEALTH · Approve requirements, exclusions, papers and actions
 - [ ] HEALTH · Approve guide, amounts and time limits
-- [ ] HEALTH · Approve Telugu wording
+- [x] HEALTH · Approve Telugu wording
 
 #### Screening and reasons
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **HEALTH-R1**<br>Age ≥ 70 | How old is this person in completed years?<br>**Reason** The recorded age must be at least 70. There is no income test. | ఈ వ్యక్తి వయస్సు పూర్తయిన సంవత్సరాల్లో ఎంత?<br>**కారణం** నమోదైన వయస్సు కనీసం 70 ఏళ్లు ఉండాలి. ఆదాయ పరిమితి లేదు. | [S17] · [S19]<br>2026-12-26 |
 | **HEALTH-R2**<br>Require Yes | Are they an Indian citizen?<br>**Reason** Indian citizenship is required. | భారత పౌరులా?<br>**కారణం** భారత పౌరసత్వం అవసరం. | [S17] · [S19]<br>2026-12-26 |
 
 #### Documents and next steps
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **HEALTH-D1**<br>Document | Aadhaar for official e-KYC only | అధికారిక ఈ-కేవైసీ కోసం మాత్రమే ఆధార్ | [S34] · [S17]<br>2026-12-26 |
 | **HEALTH-O**<br>Destination | Ayushman portal or app | ఆయుష్మాన్ పోర్టల్ లేదా యాప్ | [S34] · [S17]<br>2026-12-26 |
@@ -131,7 +131,7 @@ Compared with [main at f7a8be4](https://github.com/bharath0757/SchemeSahayak/tre
 
 #### Application and benefit guide
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **HEALTH-A1**<br>Apply · Online | Use beneficiary.nha.gov.in or the Ayushman App. Complete Aadhaar e-KYC there. Before switching from another government health scheme, check whether the choice can be reversed. | beneficiary.nha.gov.in లేదా ఆయుష్మాన్ యాప్‌లో ఆధార్ ఈ-కేవైసీ పూర్తి చేయండి. మరో ప్రభుత్వ ఆరోగ్య పథకం నుంచి మారే ముందు తిరిగి మారవచ్చో లేదో తెలుసుకోండి. | [S34] · [S17]<br>2026-12-27<br>+ [S18] |
 | **HEALTH-A2**<br>Apply · In person | Ask for card assistance at a Common Service Centre or a hospital on the PM-JAY panel. | కార్డు కోసం కామన్ సర్వీస్ సెంటర్‌లో లేదా పీఎం-జే జాబితాలోని ఆసుపత్రిలో సహాయం అడగండి. | [S18]<br>2026-12-27 |
@@ -172,11 +172,11 @@ Compared with [main at f7a8be4](https://github.com/bharath0757/SchemeSahayak/tre
 
 - [ ] MEAL · Approve requirements, exclusions, papers and actions
 - [ ] MEAL · Approve guide, amounts and time limits
-- [ ] MEAL · Approve Telugu wording
+- [x] MEAL · Approve Telugu wording
 
 #### Screening and reasons
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **MEAL-R1**<br>Require Yes | Is this child enrolled in Balvatika (before Class 1) or Classes 1–8?<br>**Reason** The child must be enrolled in Balvatika (before Class 1) or Classes 1–8. | పిల్లలు బాలవాటికలో (ఒకటో తరగతికి ముందు) లేదా 1–8 తరగతుల్లో చేరారా?<br>**కారణం** పిల్లలు బాలవాటికలో (ఒకటో తరగతికి ముందు) లేదా 1–8 తరగతుల్లో చేరి ఉండాలి. | [S20]<br>2026-12-26 |
 | **MEAL-R2**<br>Require Yes | Is this a government or government-aided school, or an NCLP school for Classes 1–5? For a special training centre choose Not sure.<br>**Reason** The school must be government or government-aided. NCLP schools are covered for Classes 1–5. | ఇది ప్రభుత్వ లేదా ప్రభుత్వ సహాయం పొందే పాఠశాలా, లేక 1–5 తరగతుల ఎన్‌సీఎల్‌పీ పాఠశాలా? ప్రత్యేక శిక్షణ కేంద్రమైతే తెలియదు అని ఎంచుకోండి.<br>**కారణం** ప్రభుత్వ లేదా ప్రభుత్వ సహాయం పొందే పాఠశాల కావాలి. ఎన్‌సీఎల్‌పీ పాఠశాలల్లో 1–5 తరగతులకు వర్తిస్తుంది. | [S20]<br>2026-12-26<br>+ [S46] |
@@ -186,14 +186,14 @@ Compared with [main at f7a8be4](https://github.com/bharath0757/SchemeSahayak/tre
 
 The checker contains no separate document items. Do not infer that the school will never need records.
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **MEAL-O**<br>Destination | School | పాఠశాల | [S20]<br>2026-12-26 |
 | **MEAL-N1**<br>Step 1 | Ask the school about the cooked meal on school days and confirm the child's enrolment and attendance. | పాఠశాల పనిదినాల్లో వండిన భోజనం గురించి అడిగి పిల్లల నమోదు, హాజరు నిర్ధారించండి. | [S20]<br>2026-12-26 |
 
 #### Application and benefit guide
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **MEAL-A1**<br>Apply · Online | Not available in the sources checked. | పరిశీలించిన ఆధారాల్లో సమాచారం అందుబాటులో లేదు. | Unavailable · no date |
 | **MEAL-A2**<br>Apply · In person | Ask the school to check the child’s class, school type and attendance. A separate application procedure is unavailable in the reviewed guidelines. | పిల్లల తరగతి, పాఠశాల రకం, హాజరు గురించి పాఠశాలలో నిర్ధారించుకోండి. పరిశీలించిన మార్గదర్శకాల్లో ప్రత్యేక దరఖాస్తు విధానం లేదు. | [S20]<br>2026-12-27 |
@@ -230,11 +230,11 @@ The checker contains no separate document items. Do not infer that the school wi
 
 - [ ] SYM · Approve requirements, exclusions, papers and actions
 - [ ] SYM · Approve guide, amounts and time limits
-- [ ] SYM · Approve Telugu wording
+- [x] SYM · Approve Telugu wording
 
 #### Screening and reasons
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **SYM-R1**<br>Age ≥ 18 and ≤ 40 | How old is this person in completed years?<br>**Reason** New applicants must be aged 18–40. | ఈ వ్యక్తి వయస్సు పూర్తయిన సంవత్సరాల్లో ఎంత?<br>**కారణం** కొత్తగా చేరేవారి వయస్సు 18–40 ఏళ్లు ఉండాలి. | [S35] · [S23] · [S26]<br>2026-12-26 |
 | **SYM-R1a**<br>At 39 | Entry limit is 40. Confirm soon. | గరిష్ఠ ప్రవేశ వయస్సు 40 ఏళ్లు. త్వరగా నిర్ధారించండి. | [S35] · [S23] · [S26]<br>2026-12-26 |
@@ -246,7 +246,7 @@ The checker contains no separate document items. Do not infer that the school wi
 
 #### Documents and next steps
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **SYM-D1**<br>Document | Aadhaar card for the enrolment centre | నమోదు కేంద్రానికి ఆధార్ కార్డు | [S25] · [S24]<br>2026-12-26 |
 | **SYM-D2**<br>Document | Savings or Jan Dhan account passbook | పొదుపు లేదా జన్ ధన్ ఖాతా పాస్‌బుక్ | [S25] · [S24]<br>2026-12-26 |
@@ -257,7 +257,7 @@ The checker contains no separate document items. Do not infer that the school wi
 
 #### Application and benefit guide
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **SYM-A1**<br>Apply · Online | Open maandhan.in and choose PM-SYM for self-enrolment. | maandhan.in లో స్వయంగా నమోదుకు పీఎం-ఎస్‌వైఎం ఎంచుకోండి. | [S24]<br>2026-12-27 |
 | **SYM-A2**<br>Apply · In person | Visit a Common Service Centre. Complete verification and registration, pay the first contribution in cash and sign the automatic deduction mandate. Collect the pension card. | సమీప కామన్ సర్వీస్ సెంటర్‌లో ధ్రువీకరణ, నమోదు పూర్తి చేయండి. మొదటి చందా నగదుగా చెల్లించి ఆటో డెబిట్ పత్రంపై సంతకం చేయండి. పెన్షన్ కార్డు తీసుకోండి. | [S24]<br>2026-12-27<br>+ [S45] |
@@ -296,11 +296,11 @@ The checker contains no separate document items. Do not infer that the school wi
 
 - [ ] LIFE · Approve requirements, exclusions, papers and actions
 - [ ] LIFE · Approve guide, amounts and time limits
-- [ ] LIFE · Approve Telugu wording
+- [x] LIFE · Approve Telugu wording
 
 #### Screening and reasons
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **LIFE-R1**<br>Age ≥ 18 and ≤ 50 | How old is this person in completed years?<br>**Reason** New applicants must be aged 18–50. | ఈ వ్యక్తి వయస్సు పూర్తయిన సంవత్సరాల్లో ఎంత?<br>**కారణం** కొత్తగా చేరేవారి వయస్సు 18–50 ఏళ్లు ఉండాలి. | [S01]<br>2026-12-26 |
 | **LIFE-R1a**<br>At 49 | Entry limit is 50. Confirm soon. | గరిష్ఠ ప్రవేశ వయస్సు 50 ఏళ్లు. త్వరగా నిర్ధారించండి. | [S01]<br>2026-12-26 |
@@ -311,7 +311,7 @@ The checker contains no separate document items. Do not infer that the school wi
 
 #### Documents and next steps
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **LIFE-D1**<br>Document | PMJJBY enrolment and consent form | పీఎంజేజేబీవై నమోదు మరియు సమ్మతి పత్రం | [S01]<br>2026-12-26 |
 | **LIFE-O**<br>Destination | Visit the participating bank or post office. | పథకంలో పాల్గొనే బ్యాంకు లేదా తపాలా కార్యాలయానికి వెళ్లండి. | [S01]<br>2026-12-26 |
@@ -320,7 +320,7 @@ The checker contains no separate document items. Do not infer that the school wi
 
 #### Application and claim guide
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **LIFE-A1**<br>Apply · Online | Check your bank’s website for PMJJBY enrolment. Choose one account only. | మీ బ్యాంకు వెబ్‌సైట్‌లో పీఎంజేజేబీవై నమోదు సదుపాయం ఉందో చూడండి. ఒక ఖాతానే ఎంచుకోండి. | [S11] · [S01]<br>2026-12-27 |
 | **LIFE-A2**<br>Apply · In person | At the participating bank or post office, check the premium and cover dates before agreeing to automatic deductions. | పాల్గొనే బ్యాంకు లేదా తపాలా కార్యాలయంలో ప్రీమియం, బీమా కాలం తెలుసుకున్నాకే స్వయంచాలకంగా డబ్బు తీసేందుకు అంగీకరించండి. | [S01]<br>2026-12-27 |
@@ -362,11 +362,11 @@ The checker contains no separate document items. Do not infer that the school wi
 
 - [ ] ACC · Approve requirements, exclusions, papers and actions
 - [ ] ACC · Approve guide, amounts and time limits
-- [ ] ACC · Approve Telugu wording
+- [x] ACC · Approve Telugu wording
 
 #### Screening and reasons
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **ACC-R1**<br>Age ≥ 18 and ≤ 70 | How old is this person in completed years?<br>**Reason** New applicants must be aged 18–70. | ఈ వ్యక్తి వయస్సు పూర్తయిన సంవత్సరాల్లో ఎంత?<br>**కారణం** కొత్తగా చేరేవారి వయస్సు 18–70 ఏళ్లు ఉండాలి. | [S05] · [S06]<br>2026-12-26 |
 | **ACC-R1a**<br>At 69 | Entry limit is 70. Confirm soon. | గరిష్ఠ ప్రవేశ వయస్సు 70 ఏళ్లు. త్వరగా నిర్ధారించండి. | [S05] · [S06]<br>2026-12-26 |
@@ -377,7 +377,7 @@ The checker contains no separate document items. Do not infer that the school wi
 
 #### Documents and next steps
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **ACC-D1**<br>Document | PMSBY enrolment and consent form | పీఎంఎస్‌బీవై నమోదు మరియు సమ్మతి పత్రం | [S05]<br>2026-12-26 |
 | **ACC-O**<br>Destination | Visit the participating bank or post office. | పథకంలో పాల్గొనే బ్యాంకు లేదా తపాలా కార్యాలయానికి వెళ్లండి. | [S05]<br>2026-12-26 |
@@ -386,7 +386,7 @@ The checker contains no separate document items. Do not infer that the school wi
 
 #### Application and claim guide
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **ACC-A1**<br>Apply · Online | Look for PMSBY in your bank’s internet banking service. Use one account only. | మీ బ్యాంకు ఇంటర్నెట్ బ్యాంకింగ్‌లో పీఎంఎస్‌బీవై ఎంపిక చూడండి. ఒక ఖాతానే వాడండి. | [S12] · [S05]<br>2026-12-27 |
 | **ACC-A2**<br>Apply · In person | At the participating bank or post office, check the premium and cover dates before agreeing to automatic deductions. | పాల్గొనే బ్యాంకు లేదా తపాలా కార్యాలయంలో ప్రీమియం, బీమా కాలం తెలుసుకున్నాకే స్వయంచాలకంగా డబ్బు తీసేందుకు అంగీకరించండి. | [S05]<br>2026-12-27 |
@@ -427,18 +427,18 @@ The checker contains no separate document items. Do not infer that the school wi
 
 - [ ] BUS · Approve requirements, exclusions, papers and actions
 - [ ] BUS · Approve guide, amounts and time limits
-- [ ] BUS · Approve Telugu wording
+- [x] BUS · Approve Telugu wording
 
 #### Screening and reasons
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **BUS-R1**<br>Require Yes | Is this person domiciled in Andhra Pradesh?<br>**Reason** Andhra Pradesh domicile is required. | ఈ వ్యక్తికి ఆంధ్రప్రదేశ్‌లో శాశ్వత నివాసం ఉందా?<br>**కారణం** ఆంధ్రప్రదేశ్‌లో శాశ్వత నివాసం ఉండాలి. | [S32]<br>2026-12-26 |
 | **BUS-R2**<br>Require Yes | Does the passenger belong to a group covered by Stree Shakti (girls, women or transgender citizens)?<br>**Reason** APSRTC covers girls, women and transgender citizens on eligible services. | ప్రయాణికులు స్త్రీ శక్తి వర్తించే వర్గానికి (బాలికలు, మహిళలు లేదా ట్రాన్స్‌జెండర్ పౌరులు) చెందుతారా?<br>**కారణం** అర్హమైన ఏపీఎస్‌ఆర్టీసీ సర్వీసుల్లో బాలికలు, మహిళలు, ట్రాన్స్‌జెండర్ పౌరులకు వర్తిస్తుంది. | [S32]<br>2026-12-26 |
 
 #### Documents and next steps
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **BUS-D1**<br>Document | Valid ID proof for travel | ప్రయాణానికి చెల్లుబాటు అయ్యే గుర్తింపు పత్రం | [S32]<br>2026-12-26 |
 | **BUS-O**<br>Destination | APSRTC bus service | ఏపీఎస్‌ఆర్టీసీ బస్సు సేవ | [S32]<br>2026-12-26 |
@@ -447,7 +447,7 @@ The checker contains no separate document items. Do not infer that the school wi
 
 #### Application and benefit guide
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **BUS-A1**<br>Apply · Online | Not available in the sources checked. | పరిశీలించిన ఆధారాల్లో సమాచారం అందుబాటులో లేదు. | Unavailable · no date |
 | **BUS-A2**<br>Apply · In person | Check the service type with APSRTC before boarding. A separate enrolment procedure is unavailable on its coverage page. | ఎక్కే ముందు బస్సు రకాన్ని ఏపీఎస్‌ఆర్టీసీ వద్ద నిర్ధారించండి. పథకం పేజీలో ప్రత్యేక నమోదు విధానం అందుబాటులో లేదు. | [S32]<br>2026-12-27 |
@@ -482,11 +482,11 @@ The checker contains no separate document items. Do not infer that the school wi
 
 - [ ] TRADE · Approve requirements, exclusions, papers and actions
 - [ ] TRADE · Approve guide, amounts and time limits
-- [ ] TRADE · Approve Telugu wording
+- [x] TRADE · Approve Telugu wording
 
 #### Screening and reasons
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **TRADE-R1**<br>Age ≥ 18 and ≤ 40 | How old is this person in completed years?<br>**Reason** New applicants must be aged 18–40. | ఈ వ్యక్తి వయస్సు పూర్తయిన సంవత్సరాల్లో ఎంత?<br>**కారణం** కొత్తగా చేరేవారి వయస్సు 18–40 ఏళ్లు ఉండాలి. | [S36] · [S28]<br>2026-12-26 |
 | **TRADE-R1a**<br>At 39 | Entry limit is 40. Confirm soon. | గరిష్ఠ ప్రవేశ వయస్సు 40 ఏళ్లు. త్వరగా నిర్ధారించండి. | [S36] · [S28]<br>2026-12-26 |
@@ -500,7 +500,7 @@ The checker contains no separate document items. Do not infer that the school wi
 
 #### Documents and next steps
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **TRADE-D1**<br>Document | Aadhaar card for the enrolment centre | నమోదు కేంద్రానికి ఆధార్ కార్డు | [S28]<br>2026-12-26 |
 | **TRADE-D2**<br>Document | Savings or Jan Dhan account passbook | పొదుపు లేదా జన్ ధన్ ఖాతా పాస్‌బుక్ | [S28]<br>2026-12-26<br>+ [S31] |
@@ -513,7 +513,7 @@ The checker contains no separate document items. Do not infer that the school wi
 
 #### Application and benefit guide
 
-| ID and item | English | తెలుగు · draft | Source and lastChecked |
+| ID and item | English | తెలుగు · approved | Source and lastChecked |
 | --- | --- | --- | --- |
 | **TRADE-A1**<br>Apply · Online | Use Maandhan self-enrolment for traders at maandhan.in/vyapari. | వ్యాపారుల స్వీయ నమోదు కోసం maandhan.in/vyapari వాడండి. | [S28]<br>2026-12-27<br>+ [S31] |
 | **TRADE-A2**<br>Apply · In person | Visit a Common Service Centre for self-certified enrolment. If already in PM-KMY, check first. One government guide lists that exclusion, while the ministry report omits it. This checker does not test it. | స్వీయ ధ్రువీకరణతో నమోదుకు కామన్ సర్వీస్ సెంటర్‌కు వెళ్లండి. పీఎం-కేఎంవై సభ్యులైతే ముందే అడగండి. ఒక ప్రభుత్వ మార్గదర్శకంలో ఈ మినహాయింపు ఉంది, మంత్రిత్వ శాఖ నివేదికలో లేదు. ఈ యాప్ దాన్ని పరీక్షించదు. | [S28] · [S31] · [S29]<br>2026-12-27 |
@@ -552,11 +552,11 @@ These lines belong to LIFE and ACC above. The OTP and PIN warning also applies t
 
 - [ ] Approve current and historical premium schedules and the limits of matching
 - [ ] Approve claim guidance and shared safety text
-- [ ] Approve shared Telugu wording
+- [x] Approve shared Telugu wording
 
 **Filing and processing are different.** [S03] and [S07] prefer submission within 30 days, measured from death for PMJJBY or the accident for PMSBY. Neither statement here treats day 31 as automatic rejection. The poster [S09] gives up to 30 days each for forwarding and processing. The 2025–26 report [S04] describes seven days for forwarding and seven after receipt for settlement. These are institutional timelines. The app does not promise either schedule. Confirm current practice with the provider.
 
-| ID | English | తెలుగు · draft | Evidence and lastChecked |
+| ID | English | తెలుగు · approved | Evidence and lastChecked |
 | --- | --- | --- | --- |
 | **P1** | Before the June 2022 revision, annual PMJJBY was ₹330 and PMSBY ₹12. From September 2018 the old PMJJBY joining rates were ₹258 (Sep–Nov), ₹172 (Dec–Feb) and ₹86 (Mar–May). Ask about the request date if the debit was later. | జూన్ 2022 మార్పుకు ముందు వార్షిక పీఎంజేజేబీవై ₹330, పీఎంఎస్‌బీవై ₹12. సెప్టెంబర్ 2018 నుంచి పాత పీఎంజేజేబీవై చేరిక రుసుములు ₹258 (సెప్టెంబర్–నవంబర్), ₹172 (డిసెంబర్–ఫిబ్రవరి), ₹86 (మార్చి–మే). డెబిట్ ఆలస్యమైతే దరఖాస్తు తేదీ అడగండి. | [S43] · [S44]<br>2026-12-27 |
 | **P2** | Both renew annually for 1 June–31 May. May debits can be renewals. Account closure or insufficient funds can stop cover. Confirm any gap and reinstatement. Check age limits with the branch (PMJJBY ends at 55, PMSBY at 70, age nearest birthday). | రెండింటికీ జూన్ 1 నుంచి మే 31 వరకు ఏటా పునరుద్ధరణ ఉంటుంది. మే డెబిట్ పునరుద్ధరణ కావచ్చు. ఖాతా మూసినా, నిల్వ చాలకున్నా బీమా ఆగవచ్చు. విరామం, పునఃప్రారంభం అడగండి. సమీప పుట్టినరోజు వయసు ప్రకారం పీఎంజేజేబీవై 55కి, పీఎంఎస్‌బీవై 70కి ముగుస్తాయి. శాఖలో నిర్ధారించండి. | [S01] · [S42] · [S06]<br>2026-12-27 |
@@ -578,7 +578,7 @@ These lines belong to LIFE and ACC above. The OTP and PIN warning also applies t
 
 **Historical amount check.** The first month in the code is a schedule marker. Annual debits may be considered one month early. Partial first-year rates use the three-month windows shown. At the May 2022 transition the code allows both annual schedules as clues. Unknown dates, old rates, later debits and payments entered without consent must be checked with the bank. The app cannot identify the insurer or verify a lapse from these observations.
 
-| Match | Scheme | Amount | English window | తెలుగు · draft | Evidence and lastChecked |
+| Match | Scheme | Amount | English window | తెలుగు · approved | Evidence and lastChecked |
 | --- | --- | ---: | --- | --- | --- |
 | M1 | PMJJBY | ₹436 | Annual · 2022-06 onward | వార్షికం · 2022-06 నుంచి | [S01] · [S43]<br>2026-12-27 |
 | M2 | PMSBY | ₹20 | Annual · 2022-06 onward | వార్షికం · 2022-06 నుంచి | [S42] · [S43]<br>2026-12-27 |

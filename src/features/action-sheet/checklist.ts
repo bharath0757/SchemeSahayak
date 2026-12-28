@@ -6,6 +6,7 @@ import { locale, translate } from "../../i18n/language";
 // so a conditional item cannot reveal the answer to a turnover question.
 export function checklistLines(checks: MemberCheck[], t: Messages, sample: boolean) {
   const lines: string[] = [];
+  let pendingTelugu = false;
   for (const { number, results } of checks) {
     const matches = results.filter(row => row.status === "Likely eligible");
     if (!matches.length) continue;
@@ -13,6 +14,7 @@ export function checklistLines(checks: MemberCheck[], t: Messages, sample: boole
     for (const { scheme, warning } of matches) {
       const destination = typeof scheme.office === "string"
         ? t.directions[scheme.office] : scheme.office[locale(t)];
+      if (scheme.teluguReviewRequired) pendingTelugu = true;
       if (warning) lines.push(t.demo);
       lines.push(scheme.names[locale(t)] + " — " + destination);
       for (const item of scheme.documents) {
@@ -23,5 +25,5 @@ export function checklistLines(checks: MemberCheck[], t: Messages, sample: boole
   }
   if (!lines.length) return [];
   const title = t.brand + " · " + t.likely + (sample ? " · " + t.sample : "");
-  return [title, ...(locale(t) === "te" ? [t.draft] : []), t.sheetNote, ...lines];
+  return [title, ...(locale(t) === "te" && pendingTelugu ? [t.draft] : []), t.sheetNote, ...lines];
 }

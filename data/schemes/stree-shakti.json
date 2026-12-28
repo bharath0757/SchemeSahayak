@@ -4,7 +4,7 @@
     "en": "Stree Shakti · APSRTC free travel",
     "te": "స్త్రీ శక్తి · ఏపీఎస్‌ఆర్టీసీ ఉచిత ప్రయాణం"
   },
-  "teluguReviewRequired": true,
+  "teluguReviewRequired": false,
   "level": "andhra-pradesh",
   "status": "verified",
   "office": {
@@ -34,5 +34,5 @@
   ],
   "sourceUrl": "https://apsrtc.ap.gov.in/coverage.php",
   "lastChecked": "2026-12-26",
-  "version": 1
+  "version": 2
 }

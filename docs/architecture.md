@@ -1,20 +1,20 @@
 # SchemeSahayak architecture
 
-**Release 4** — eight public screening records; bundled fallback revision 3. NTR Bharosa is a separate local draft, excluded from the catalog. Guides and Telugu remain draft.
+**Source release 6 (pending preview verification and production approval)** — eight Telugu-approved public screening records; bundled fallback revision 5. Production remains on revision 4 until approved. NTR Bharosa remains a separate local draft, and factual guides remain draft.
 
 ## System architecture
 
 ```mermaid
 flowchart TB
   subgraph Device["Volunteer’s phone (PWA)"]
-    UI["Four home paths · React · English and draft Telugu"]
+    UI["Four home paths · React · English and owner-reviewed Telugu"]
     MEM["Answers and passbook observations in memory"]
     ENG["Pure TypeScript rules and priorities"]
     SHEET["Family sheet · local QR encode and decode"]
     COVER["Separate Cover Card and claim help"]
     SVC["Validated public catalog service"]
-    CACHE[("Public cache v2 and offline assets")]
-    SNAP["Bundled revision 3 · guides · invented samples"]
+    CACHE[("Public cache v3 and offline assets")]
+    SNAP["Bundled revision 5 · guides · invented samples"]
   end
   subgraph Cloud["AWS Amplify Gen 3 · Basic plan"]
     HOST["Public hosting"]
@@ -87,8 +87,8 @@ Age alerts apply at the maximum entry age or one completed year below, only wher
 flowchart TD
   S["Official source and recorded review"] --> J["Eight approved scheme JSON records"]
   J --> T["Validate and test · one catalog loader"]
-  T --> B["Bundled snapshot v3"]
-  T --> M["Pinned digest · generated SQL revision 4"]
+  T --> B["Bundled snapshot v5"]
+  T --> M["Pinned digest · generated SQL revision 6"]
   B --> P["Preview build"]
   M --> P
   P --> V["Signed-out read · offline · lint · CI"]
@@ -98,24 +98,24 @@ flowchart TD
   PR --> X["One reviewed published release · RLS"]
 ```
 
-The release generator and snapshot share the same loader. The reviewed records in revision 4 are identical to bundle revision 3; individual rule versions have not changed. The migration retires earlier published rows and inserts the reviewed release atomically. A unique partial index enforces one published row; RLS exposes only published and reviewed rows. A separate guarded migration removes the two synthetic access probe rows and table. Earlier applied migrations remain unchanged. See [release process](publish-catalog.md), [owner review](owner-review.md) and [production evidence](evidence/final-release.md).
+The release generator and snapshot share the same loader. Revision 6 matches bundle revision 5: the eight Telugu review flags are false and each record version is incremented; the rules, sources, dates, document requirements and instructions are unchanged. The guide version links are updated while guide status stays draft. The migration retires earlier published rows and inserts the reviewed release atomically. A unique partial index enforces one published row; RLS exposes only published and reviewed rows. A separate guarded migration removes the two synthetic access probe rows and table. Earlier applied migrations remain unchanged. See [release process](publish-catalog.md), [owner review](owner-review.md) and [production evidence](evidence/final-release.md).
 
 ## Offline and fallback
 
 ```mermaid
 flowchart TD
-  A["Start from bundle v3"] --> B{"Valid newer cached release?"}
-  B -->|Yes| C["Use cache v2"]
+  A["Start from bundle v5"] --> B{"Valid newer cached release?"}
+  B -->|Yes| C["Use cache v3"]
   B -->|No| D["Keep bundle"]
   C --> E{"Exactly one compatible reviewed newer release online?"}
   D --> E
-  E -->|Yes| F["Validate whole set · save v2"]
+  E -->|Yes| F["Validate whole set · save v3"]
   E -->|No| G["Keep last good data"]
   F --> H["Use for next family"]
   G --> H
   H --> I["Pin release during current visit"]
 ```
 
-The browser rejects partial, unreviewed, incompatible and older releases. A valid newer release is used for the next family, not in the middle of a check. Version 2 public cache keys leave older clients' v1 cache alone. A mismatched guide is withheld. New IDs or changed schema need an explicit compatibility review.
+The browser rejects partial, unreviewed, incompatible and older releases. A valid newer release is used for the next family, not in the middle of a check. Version 3 public cache keys leave older clients' v1 and v2 caches alone. The older v4 frontend rejects the new boolean value and keeps its compatible data; it can continue offline until fully updated. A mismatched guide is withheld. New IDs or changed schema need an explicit compatibility review.
 
 The offline readiness manifest covers the deployed scripts, styles, fonts, snapshot, guides, samples, scanner and print files. Ready offline requires verified cached resources, compatible guides and valid sample data. A failed service worker update keeps the earlier version available; a complete update waits for older tabs to close. Finish the family before closing tabs. Repair offline files requests the affected public files and verifies them before saving. Cached rules may be old. Official portals and reports require internet. A first visit cannot load from a cache the device has never made.

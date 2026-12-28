@@ -4,7 +4,7 @@
     "en": "Pradhan Mantri Suraksha Bima Yojana",
     "te": "ప్రధాన మంత్రి సురక్ష బీమా యోజన"
   },
-  "teluguReviewRequired": true,
+  "teluguReviewRequired": false,
   "level": "central",
   "status": "verified",
   "rules": [
@@ -43,5 +43,5 @@
   ],
   "sourceUrl": "https://jansuraksha.gov.in/Files/PMSBY/English/FAQ.pdf",
   "lastChecked": "2026-12-26",
-  "version": 2
+  "version": 3
 }

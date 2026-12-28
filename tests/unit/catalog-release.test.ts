@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 import { plan, publication } from "../../scripts/catalog-release.ts";
 import { loadCatalog, bundledRevision } from "../../scripts/catalog.ts";
+import { schemeSchema } from "../../src/domain/schema";
+import { guideBook } from "../../src/domain/guides";
 import { accept, bundled } from "../../src/services/catalog";
 
 const source = loadCatalog();
@@ -29,4 +31,21 @@ test("a newer revision alone cannot turn an unreviewed or partial catalog into a
   expect(()=>publication(edited,bundledRevision)).toThrow(/review/);
   expect(()=>publication(source.slice(1),bundledRevision)).toThrow(/review/);
   expect(()=>publication(source,plan.revision)).toThrow(/newer/);
+});
+
+test("Telugu approval changes only the review flag and version; guides stay draft", () => {
+  const oldSql = readFileSync(new URL("../../migrations/20261228063423_publish_reviewed_catalog_v4.sql", import.meta.url),"utf8");
+  const old = JSON.parse(oldSql.split("$catalog$")[1]!) as typeof source;
+  const book = guideBook.parse(JSON.parse(readFileSync(new URL("../../data/guides.json",import.meta.url),"utf8")));
+  expect(old.every(row=>row.teluguReviewRequired)).toBe(true);
+  expect(source).toEqual(old.map(row=>({...row,version:row.version+1,teluguReviewRequired:false})));
+  expect(source.every(row=>!row.teluguReviewRequired)).toBe(true);
+  for (const row of source) {
+    expect(book.records[row.id]?.status).toBe("draft");
+    expect(book.records[row.id]?.schemeVersion).toBe(row.version);
+    expect(schemeSchema.safeParse({...row,teluguReviewRequired:true}).success).toBe(true);
+    expect(schemeSchema.safeParse({...row,teluguReviewRequired:"false"}).success).toBe(false);
+    expect(schemeSchema.safeParse({...row,teluguReviewRequired:undefined}).success).toBe(false);
+  }
+  expect(accept(bundled,{revision:4,schemes:old,reviewed:true})).toBe(bundled);
 });

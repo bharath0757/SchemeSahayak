@@ -4,7 +4,7 @@
     "en": "PM POSHAN · School meals",
     "te": "పీఎం పోషణ్ · పాఠశాల భోజనం"
   },
-  "teluguReviewRequired": true,
+  "teluguReviewRequired": false,
   "level": "central",
   "status": "verified",
   "office": {
@@ -32,5 +32,5 @@
   ],
   "sourceUrl": "https://pmposhan.education.gov.in/Files/Guidelines/2023/Guidelines%20on%20PM%20POSHAN%20SCHEME.pdf",
   "lastChecked": "2026-12-26",
-  "version": 1
+  "version": 2
 }

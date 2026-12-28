@@ -26,7 +26,7 @@ test("every English message has Telugu text and matching placeholders", () => {
   compare(en, te);
 });
 
-test("all sample and scheme text, including cutoff reasons, has a Telugu draft", () => {
+test("all sample and scheme text, including cutoff reasons, has approved Telugu", () => {
   const text = samples.flatMap(s => [s.name, s.hint]);
   for (const s of loadCatalog()) {
     expect(te.catalog[s.names.en]).toEqual(s.names.te);

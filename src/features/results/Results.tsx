@@ -51,6 +51,7 @@ function Card({ result, update }: { result: Result; update: Update }) {
   return <article className="panel result">
     <span className={"badge tone" + order.indexOf(status)}><Mark index={order.indexOf(status)} />{decision(t, status)}</span>
     <h2>{scheme.names[locale(t)]}</h2>
+    {locale(t) === "te" && scheme.teluguReviewRequired && <p>{t.draft}</p>}
     {warning && <p role="alert">{t.demo}</p>}
     <AgeNotice notice={result.ageWindow} />
     {!failed && result.checklist.length > 0 && <p className="readiness" role="status">{missing.length

@@ -4,7 +4,7 @@
     "en": "National Pension Scheme for Traders and Self Employed Persons",
     "te": "వ్యాపారులు మరియు స్వయం ఉపాధి పొందేవారి జాతీయ పెన్షన్ పథకం"
   },
-  "teluguReviewRequired": true,
+  "teluguReviewRequired": false,
   "level": "central",
   "status": "verified",
   "rules": [
@@ -60,7 +60,7 @@
   ],
   "sourceUrl": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1584837&lang=2&reg=48",
   "lastChecked": "2026-12-26",
-  "version": 2,
+  "version": 3,
   "additionalSources": [
     "https://www.labour.gov.in/static/uploads/2026/06/4b7ec0e8206aa4860576d6f75b432e97.pdf#page=156"
   ]

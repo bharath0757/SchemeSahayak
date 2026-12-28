@@ -188,7 +188,7 @@
   },
   "records": {
     "pmjjby": {
-      "schemeVersion": 2,
+      "schemeVersion": 3,
       "status": "draft",
       "rules": {
         "age": ["life"],
@@ -251,7 +251,7 @@
       }
     },
     "pmsby": {
-      "schemeVersion": 2,
+      "schemeVersion": 3,
       "status": "draft",
       "rules": {
         "age": ["accident", "accidentFAQ"],
@@ -314,7 +314,7 @@
       }
     },
     "apy": {
-      "schemeVersion": 2,
+      "schemeVersion": 3,
       "status": "draft",
       "rules": {
         "age": ["apyAge", "apy"],
@@ -372,7 +372,7 @@
       }
     },
     "pm-sym": {
-      "schemeVersion": 2,
+      "schemeVersion": 3,
       "status": "draft",
       "rules": {
         "age": ["workerCost", "worker", "workerStart"],
@@ -430,7 +430,7 @@
       }
     },
     "traders-pension": {
-      "schemeVersion": 2,
+      "schemeVersion": 3,
       "status": "draft",
       "rules": {
         "age": ["traderBenefit", "trader"],
@@ -489,7 +489,7 @@
       }
     },
     "ayushman-70": {
-      "schemeVersion": 1,
+      "schemeVersion": 2,
       "status": "draft",
       "rules": {
         "age": ["senior", "seniorStart"],
@@ -547,7 +547,7 @@
       }
     },
     "pm-poshan": {
-      "schemeVersion": 1,
+      "schemeVersion": 2,
       "status": "draft",
       "rules": {
         "mealStage": ["meal"],
@@ -596,7 +596,7 @@
       }
     },
     "stree-shakti": {
-      "schemeVersion": 1,
+      "schemeVersion": 2,
       "status": "draft",
       "rules": {
         "apDomicile": ["bus"],
