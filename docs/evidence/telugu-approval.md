@@ -18,7 +18,7 @@ The direct language switch, results, print and shared checklist no longer label 
 
 ## Verification and rollout checkpoint
 
-The source and new migration are prepared for **preview only**. Production remains at revision 4 until a separate approval. The local dependency cache was incomplete (`ENOTCACHED` from `npm ci --offline`); full checks are run through GitHub Actions. No real family data, new service or plan change is involved. The local CLI credential check (`aws amplifygen3 app list`) could not reach STS, so the owner must run the preview deploy and DB lint from their unrestricted PowerShell. Live preview verification is recorded below; await the owner's separate database-lint transcript. Do not redeploy to production without explicit owner approval.
+The source and new migration are deployed to **preview only**. Production remains at revision 4 until a separate approval. The local dependency cache was incomplete (`ENOTCACHED` from `npm ci --offline`); full checks are run through GitHub Actions. No real family data, new service or plan change is involved. The local CLI credential check (`aws amplifygen3 app list`) could not reach STS, so the owner ran the preview deploy and DB lint from their unrestricted PowerShell. Live verification and the owner's separate lint transcript are recorded below. Do not redeploy to production without explicit owner approval.
 
 ## CI results (28 December 2026)
 
@@ -50,6 +50,14 @@ The official AWS deployment-list API returned preview deployment `e1uac3q9y0` wi
 - The separate NTR Bharosa guide retained both its draft and demo notices. Factual guide statuses remain draft.
 - The invented Shopkeeper produced four likely eligible and four not eligible outcomes. Offline reload came from the service worker, showed downloaded revision 6 and used the new public v3 cache.
 - A separate fresh signed-out browser retrieved HTTP 200 from [production](https://schemesahayak.amplify.app), with eight records at revision 4 and every Telugu flag still true. No production deploy was performed.
-- Preview database lint: owner transcript pending. The disposable PostgreSQL CI grant/RLS tests passed. Do not equate those tests with live database lint.
+- Preview database lint: the owner supplied the separate lint transcript for the subsequent redeployment below. The disposable PostgreSQL CI grant/RLS tests also passed.
+
+## Owner redeployment and database lint
+
+The owner ran `aws amplifygen3 deploy --env preview` and reported deployment **ht2bo4xjm0** succeeded in 36 seconds. The existing preview backend branch `source-upload` reported READY. No migration was reapplied (0 applied, 7 skipped). Hosting and backend health returned HTTP 200.
+
+The owner then ran `aws amplifygen3 db lint --env preview`. It verified local backend image 1.2.1 and returned `(0 rows)` at the default reporting level. Catalog and security checks ran; `plpgsql_check` was not installed, so PL/pgSQL function checks were skipped. This is a clean reported result for the checks that ran, not an exhaustive function audit.
+
+An independent fresh signed-out browser rechecked both URLs after this redeployment. Preview hosting and catalog GET returned HTTP 200, one reviewed revision 6 row contained eight false Telugu flags, and Scheme rules reported Downloaded schemes / Catalog version 6 both online and after service-worker reload offline. Production hosting and catalog GET remained HTTP 200, with one reviewed revision 4 row and all eight original true flags; its offline reload also retained revision 4.
 
 **Stop here for explicit production approval.** No actual family data was used; physical phone and print checks still need owner review.
