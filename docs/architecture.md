@@ -1,6 +1,6 @@
 # SchemeSahayak architecture
 
-**Source release 6 (pending preview verification and production approval)** — eight Telugu-approved public screening records; bundled fallback revision 5. Production remains on revision 4 until approved. NTR Bharosa remains a separate local draft, and factual guides remain draft.
+**Source release 6 (preview verified; production approval pending)** — eight Telugu-approved public screening records; bundled fallback revision 5. Production remains on revision 4 until approved. NTR Bharosa remains a separate local draft, and factual guides remain draft.
 
 ## System architecture
 

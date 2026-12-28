@@ -18,4 +18,38 @@ The direct language switch, results, print and shared checklist no longer label 
 
 ## Verification and rollout checkpoint
 
-The source and new migration are prepared for **preview only**. Production remains at revision 4 until a separate approval. The local dependency cache was incomplete (`ENOTCACHED` from `npm ci --offline`); full checks are run through GitHub Actions. No real family data, new service or plan change is involved. Live preview verification and DB lint must be recorded after deployment. Do not redeploy to production without explicit owner approval.
+The source and new migration are prepared for **preview only**. Production remains at revision 4 until a separate approval. The local dependency cache was incomplete (`ENOTCACHED` from `npm ci --offline`); full checks are run through GitHub Actions. No real family data, new service or plan change is involved. The local CLI credential check (`aws amplifygen3 app list`) could not reach STS, so the owner must run the preview deploy and DB lint from their unrestricted PowerShell. Live preview verification is recorded below; await the owner's separate database-lint transcript. Do not redeploy to production without explicit owner approval.
+
+## CI results (28 December 2026)
+
+[CI run 52340601328](https://github.com/bharath0757/SchemeSahayak/actions/runs/52340601328) passed for [d2f26c4](https://github.com/bharath0757/SchemeSahayak/commit/d2f26c490c8238ece050adf2323d7d9d03855f4e).
+
+| Check | Observed result |
+| --- | --- |
+| ESLint, strict types, validation, build | Passed |
+| Unit tests | 109 passed |
+| Domain line / statement / function coverage | 100% |
+| Domain branch coverage | 98.66% |
+| E2E default | 41 passed, 3 conditional skips |
+| SDK-configured browser tests | 34 passed |
+| Disposable database grants/policies and Gitleaks | Passed |
+| npm audit | 0 vulnerabilities reported |
+| Legacy five-scheme and interrupted installation tests | Passed |
+| Archived eight-scheme client / upgrade | Retained v4; upgraded app used v6 offline without overwriting v2 |
+| Eight-scheme evaluation p95 | 0.868 ms |
+| Initial JS gzip | 170,036 bytes |
+| Mobile Lighthouse 13.9.1 | Performance 99, accessibility 100 |
+
+The current app build no longer emits the two identified Vite/Workbox warnings. The archived build intentionally uses unchanged historic source and still emits its original warnings. The new SQL file hash matches the generated migration; all six earlier files remain unchanged. A signed-out check before the new deployment found both public URLs answering HTTP 200 with one reviewed revision 4 row and eight true flags. That confirms production remained on the prior release; it does not prove preview revision 6.
+
+## Live preview verification
+
+The official AWS deployment-list API returned preview deployment `e1uac3q9y0` with status SUCCEEDED (branch `source-upload`). In a fresh signed-out 360 × 800 Playwright browser, [preview](https://preview-ljj4--schemesahayak.amplify.app) returned HTTP 200 from hosting and the public catalog API. One reviewed revision 6 row contained all eight records with false Telugu review flags. Canonical content matched the migration exactly. The rules screen showed Downloaded schemes / Catalog version 6.
+
+- No generic Telugu draft label appeared in the language switch, eight sample results, family print sheet or plain-text share preview. Telugu print-medium rendering remained available.
+- The separate NTR Bharosa guide retained both its draft and demo notices. Factual guide statuses remain draft.
+- The invented Shopkeeper produced four likely eligible and four not eligible outcomes. Offline reload came from the service worker, showed downloaded revision 6 and used the new public v3 cache.
+- A separate fresh signed-out browser retrieved HTTP 200 from [production](https://schemesahayak.amplify.app), with eight records at revision 4 and every Telugu flag still true. No production deploy was performed.
+- Preview database lint: owner transcript pending. The disposable PostgreSQL CI grant/RLS tests passed. Do not equate those tests with live database lint.
+
+**Stop here for explicit production approval.** No actual family data was used; physical phone and print checks still need owner review.

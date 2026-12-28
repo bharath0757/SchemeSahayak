@@ -19,11 +19,11 @@ The app screens up to eight numbered family members across seven Central schemes
 | Environment | Public URL | Deployment | Published catalog |
 | --- | --- | --- | --- |
 | **Production — use for judging and the demo** | [schemesahayak.amplify.app](https://schemesahayak.amplify.app) | `zd7sqvochd` | Revision 4, 8 records |
-| Preview — test before an approved release | [Preview app](https://preview-ljj4--schemesahayak.amplify.app) | `336madg2di` (last confirmed) | Revision 4, 8 records; v6 pending verification |
+| Preview — test before an approved release | [Preview app](https://preview-ljj4--schemesahayak.amplify.app) | `e1uac3q9y0` | Revision 6, 8 Telugu-approved records |
 
-**Previous parity check (28 December 2026, before Telugu approval):** fresh signed-out browsers loaded both sites and their public Data APIs (HTTP 200), returned identical catalog records and home text, produced identical eligibility statuses for the invented Shopkeeper sample, and reopened revision 4 after an offline reload. At that checkpoint both reported **Downloaded schemes / Catalog version 4**, with bundle revision 3. The current source prepares the owner-approved Telugu interface and catalog revision 6 (bundle 5) for preview; production remains unchanged until separately approved. [Telugu approval and compatibility](docs/evidence/telugu-approval.md).
+**Previous parity check (28 December 2026, before Telugu approval):** fresh signed-out browsers loaded both sites and their public Data APIs (HTTP 200), returned identical catalog records and home text, produced identical eligibility statuses for the invented Shopkeeper sample, and reopened revision 4 after an offline reload. At that checkpoint both reported **Downloaded schemes / Catalog version 4**, with bundle revision 3. The owner-approved Telugu interface and catalog revision 6 (bundle 5) are now verified on preview. Production remains unchanged until separately approved. [Telugu approval and compatibility](docs/evidence/telugu-approval.md).
 
-The two environments matched at the previous checkpoint and can diverge during preview testing. They are not the same deployment. Preview uses the `source-upload` backend branch; production uses the separate `production` branch. Their backend origins and hashed entry scripts differ. A new preview release does not automatically update production. Reports and sign-in data should not be expected to transfer between environments. Use production for public links, and preview for testing. See the [live comparison evidence](docs/evidence/release-parity.md).
+The two environments matched at the previous checkpoint and now intentionally differ: preview is revision 6; production is revision 4. They are not the same deployment. Preview uses the `source-upload` backend branch; production uses the separate `production` branch. Their backend origins and hashed entry scripts differ. A new preview release does not automatically update production. Reports and sign-in data should not be expected to transfer between environments. Use production for public links, and preview for testing. See the [live comparison evidence](docs/evidence/release-parity.md).
 
 ## Main features
 
@@ -126,7 +126,7 @@ The action sheet uses `qrcode.react` 4.2.0 for printable SVG codes without a net
 
 ## Measured results
 
-[Deployment CI run 52241473191](https://github.com/bharath0757/SchemeSahayak/actions/runs/52241473191) tested the code deployed on 28 December 2026. The unchanged app code passed again in [CI run 52243512928](https://github.com/bharath0757/SchemeSahayak/actions/runs/52243512928) after the submission documentation update. The results below are from the latter run, not estimates.
+[Deployment CI run 52241473191](https://github.com/bharath0757/SchemeSahayak/actions/runs/52241473191) tested the code deployed on 28 December 2026. The unchanged app code passed again in [CI run 52243512928](https://github.com/bharath0757/SchemeSahayak/actions/runs/52243512928) after the submission documentation update. The results below are from the latter run for the deployed production code, not estimates. The Telugu-approved preview also passed [CI run 52340601328](https://github.com/bharath0757/SchemeSahayak/actions/runs/52340601328): 109 unit tests, 41 default E2E passes (3 conditional skips), 34 SDK-configured passes, 100% domain line coverage, 98.66% branch coverage, 170,036 gzip bytes initial JavaScript, Lighthouse 99/100 performance and 100/100 accessibility. Both archived-client checks passed. See the [new release evidence](docs/evidence/telugu-approval.md).
 
 | Check | Result |
 | --- | --- |
