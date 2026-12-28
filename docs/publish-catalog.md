@@ -1,5 +1,11 @@
 # Publishing the reviewed catalog
 
+## Revision 8 preview candidate
+
+The owner approved [four corrections](source-decisions.md) for preview. [Source commit f1f143a](https://github.com/bharath0757/SchemeSahayak/commit/f1f143a90735251071dd799f42fbc2569c7f2482) pairs bundle 7 with [publication 8](../migrations/20261228171926_publish_reviewed_catalog_v8.sql). The migration already exists. Skip the example migration creation step for this candidate. Production requires separate approval.
+
+PMJJBY, PMSBY and PM-SYM advance from version 3 to 4. The trader change is guide-only. The new age field requires a compatible app. The upgraded client uses a v4 cache and leaves v2 and v3 catalogs available for older clients.
+
 ## Scope of the December 28 review
 
 The owner approved the eight current screening records for preview on 28 December 2026, then approved the same screening release for production in step 5, after the [review checklist](owner-review.md). This approval covers the catalog data at [20114db](https://github.com/bharath0757/SchemeSahayak/tree/20114dbc99ba62bb29732ac215b9fbd63331e4e7/data/schemes). Outstanding source questions remain in the checklist. Guides were still draft and Telugu review was pending at that checkpoint. The separate NTR Bharosa draft is excluded. Production release zd7sqvochd succeeded after that separate approval; see [final release evidence](evidence/final-release.md). This was not approval of the outstanding factual scheme wording or guides.
@@ -8,7 +14,7 @@ The owner subsequently approved the main Telugu interface and the eight screenin
 
 The [snapshot builder](../scripts/build-snapshot.ts) and [release generator](../scripts/generate-catalog.ts) use the same [catalog loader](../scripts/catalog.ts). The first publication uses revision 4 with identical records to bundle 3. Record versions have not changed. PostgreSQL stores JSONB, so object key order can differ. Arrays retain their order. The digest in the [release plan](../scripts/catalog-release.ts) pins the contents the owner reviewed. It detects drift during generation and CI. It does not authenticate the person who approved the records.
 
-The public API reads only revision, schemes and reviewed. Row security requires both published and reviewed. Visitors and signed-in users have no catalog write grants. The existing partial unique index allows only one published row. A migration rejects revision reuse, retires the former row and inserts the new one in the same transaction. This preserves history without exposing drafts. The client also requires the reviewed flag and the complete compatible record set. It checks dates, source domains, statuses and per-record versions. The app keeps the current family on its original release and saves a valid update for subsequent visits. The new cache uses v2 to leave older readers’ v1 data alone. An unmatched guide is withheld and offline readiness is withdrawn until a matching build is installed.
+The public API reads only revision, schemes and reviewed. Row security requires both published and reviewed. Visitors and signed-in users have no catalog write grants. The existing partial unique index allows only one published row. A migration rejects revision reuse, retires the former row and inserts the new one in the same transaction. This preserves history without exposing drafts. The client also requires the reviewed flag and the complete compatible record set. It checks dates, source domains, statuses and per-record versions. The app keeps the current family on its original release and saves a valid update for subsequent visits. The initial public cache used v2, then v3 for the Telugu release. An unmatched guide is withheld and offline readiness is withdrawn until a matching build is installed.
 
 The cleanup migration locks the old probe and checks the expected two synthetic rows and column count. Any unexpected data or dependency stops the drop. The old service had no app callers. Its isolated test has been replaced with catalog migration tests. The similarly named mock in the report tests only exercises authentication and report requests. Neither migration touches reports. The owner approved removing the synthetic probe in preview and then production. Both environments applied the cleanup migration; no subsequent deployment should recreate the probe.
 
@@ -23,7 +29,7 @@ npm ci
 npm run validate-schemes
 node scripts/generate-catalog.ts --fingerprint
 aws amplifygen3 migration list --env preview
-aws amplifygen3 local migration create --description "publish reviewed catalog v8"
+aws amplifygen3 local migration create --description "publish reviewed catalog v10"
 ```
 
 4. Compare the proposed records against the exact approved revision. In `scripts/catalog-release.ts`, change the plan’s revision, the **new** filename printed by the CLI and the digest of those reviewed records. Keep the filename pattern used by the database test. The generator refuses to overwrite SQL, including past releases. Do not change an applied file even if a correction is needed. Keep compatibility tests pinned to the archived release projections and explicitly update tests for the next publication.

@@ -1,12 +1,12 @@
 # Screening decisions before the demo
 
-Checked 28 December 2026 against production catalog 6. These are proposals for the owner. No published facts, review flags, scheme versions, eligibility decisions or migrations have changed. The original [bilingual review](owner-review.md) remains the full record. NTR Bharosa and factual guides remain drafts.
+Checked 28 December 2026 against production catalog 6. The owner approved LIFE-R1, ACC-R1, SYM and TRADE-A1 in English and Telugu for preview. Production approval is outstanding. The original [bilingual review](owner-review.md) remains the full record. NTR Bharosa and factual guides remain drafts.
 
 ## Decisions that affect results
 
 In a fresh signed-out 360 × 800 browser, I loaded the invented Shopkeeper separately for each age, changed only completed age and read the two result badges. This tests how the app behaves, without establishing anyone's entitlement.
 
-| Check | Observed on production | Proposed handling if approved |
+| Check | Observed on production | Approved direction |
 | --- | --- | --- |
 | LIFE-R1 · PMJJBY | 49 and 50 likely, 51 ineligible | Keep 49 and 51. At 50 ask the bank to confirm the entry limit before planning an application. |
 | ACC-R1 · PMSBY | 68 and 69 likely, 70 needs information, 71 ineligible | Keep 68, 70 and 71. Also refer 69 for confirmation because the nearer birthday can be 70. Avoid promising any remaining cover. |
@@ -16,11 +16,11 @@ In a fresh signed-out 360 × 800 browser, I loaded the invented Shopkeeper separ
 
 For both insurance referrals use **Need more information** only if no independent rule has already failed. Keep enrolment separate from claims. Ask for no date of birth, identity number, account number or policy details. A confirmation is a conservative screening choice, not a change in government policy.
 
-## Wording for approval
+## Wording approved for preview
 
-All text in this table is draft, including Telugu. The prior language approval applies only to the published text. Approve each row separately.
+Approval covers these four rows. PM-KMY keeps the existing provider warning. PM-SYM shows conditional advice without collecting another answer.
 
-| ID | English | Telugu draft |
+| ID | English | Telugu |
 | --- | --- | --- |
 | LIFE-R1 | At age 50, ask the bank or post office to check the entry age using the nearer birthday. | 50 ఏళ్ల వయసులో, దగ్గరలోని పుట్టినరోజు ఆధారంగా చేరే వయస్సును బ్యాంకు లేదా తపాలా కార్యాలయంలో నిర్ధారించుకోండి. |
 | ACC-R1 | At 69 or 70, ask the bank or post office when cover ends. The scheme uses the nearer birthday. | 69 లేదా 70 ఏళ్ల వయసులో, బీమా రక్షణ ఎప్పుడు ముగుస్తుందో బ్యాంకు లేదా తపాలా కార్యాలయంలో అడగండి. ఈ పథకంలో దగ్గరలోని పుట్టినరోజును పరిగణిస్తారు. |
@@ -41,8 +41,12 @@ Each review below has `lastChecked` 2026-12-28. Dates of publication and launch 
 
 The [APSRTC coverage page](https://apsrtc.ap.gov.in/coverage.php) could not be reached here. Keep the bus route question open. This targeted review did not recheck every guide or remove other holds in the owner checklist.
 
-## After approval
+## Check preview revision 8
 
-1. Record the approved IDs, scope and language. Separate disputed items from accepted changes. Preserve prior owner decisions and leave NTR outside the catalog.
-2. For rule changes, test ages 49–51 and 68–71, unknown ages, independent failures and planner/QR exclusion. Verify other records and translations have not changed. Review older-client compatibility before changing the schema.
-3. Follow [catalog publishing](publish-catalog.md) for a newly generated reviewed release, a new migration, preview verification and a separate production decision. Never change applied SQL. A guide-only wording update needs its own source review and frontend checks.
+1. Open Scheme rules signed out. Expect eight downloaded records, revision 8. Bundle 7 alone cannot prove publication.
+2. In Shopkeeper, edit only age. For PMJJBY, expect likely at 49, confirmation at 50 and ineligible at 51. For PMSBY, expect likely at 68, confirmation at 69 and 70, and ineligible at 71. Declining the participating account requirement overrides referrals.
+3. Check Things to confirm. A referral must not create an application in the plan or continuation QR. An old sheet should flag changed scheme versions.
+4. Open Farm worker and review the conditional PM-SYM step. Open the Shopkeeper trader guide, verify the unavailable online route message and retain the PM-KMY caution. Keep NTR Bharosa and guides draft.
+5. Wait for Ready offline, disconnect and reload. Repeat in Telugu, check print and QR, then clear with Next family.
+
+See [catalog publishing](publish-catalog.md) before any future release.
