@@ -1,6 +1,6 @@
 # SchemeSahayak architecture
 
-**Preview candidate 8** uses bundle 7. The last verified production release is 6 with bundle 5. NTR Bharosa and factual guides remain drafts.
+**Production and preview serve revision 8** with bundled revision 7 as the fallback. [Signed-out checks](evidence/release-parity.md) confirmed the downloaded catalog and offline reload on both sites. NTR Bharosa and factual guides remain drafts.
 
 ## System architecture
 
@@ -98,7 +98,7 @@ flowchart TD
   PR --> X["One reviewed published release · RLS"]
 ```
 
-The release generator and snapshot share the same loader. The preview candidate publishes revision 8 from bundle 7. Three records change version. The trader correction is guide-only. The guide status stays draft. The migration retires earlier published rows and inserts the reviewed release atomically. A unique partial index enforces one published row; RLS exposes only published and reviewed rows. A separate guarded migration removes the two synthetic access probe rows and table. Earlier applied migrations remain unchanged. See [release process](publish-catalog.md), [owner review](owner-review.md) and [production evidence](evidence/telugu-approval.md).
+The release generator and snapshot share the same loader. Both sites serve revision 8 generated from the same records as bundle 7. Three records change version. The trader correction is guide-only. The guide status stays draft. The migration retires earlier published rows and inserts the reviewed release atomically. A unique partial index enforces one published row. RLS exposes only published and reviewed rows. A separate guarded migration removes the two synthetic access probe rows and table. Earlier applied migrations remain unchanged. See [release process](publish-catalog.md), [owner review](owner-review.md) and [production evidence](evidence/release-parity.md).
 
 ## Offline and fallback
 

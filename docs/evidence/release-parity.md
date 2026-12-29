@@ -1,28 +1,40 @@
 # Production and preview checks
 
-## 29 December 2026 · Preview 8 and production 6
+## 29 December 2026 · Revision 8 on both sites
 
-Production approval is pending. The two public sites serve different catalogs. All checks below used invented examples in signed-out Playwright contexts at 360 × 800 CSS pixels.
+AWS deployment history showed `SUCCEEDED` for the two deployments below. Fresh signed-out Playwright contexts used invented examples at 360 × 800 CSS pixels. Each site returned the same eight records as the [revision 8 migration](../../migrations/20261228171926_publish_reviewed_catalog_v8.sql) after sorting JSON object keys. All eight `teluguReviewRequired` flags were false. NTR Bharosa remains outside the catalog.
 
 | Check | [Preview](https://preview-ljj4--schemesahayak.amplify.app) | [Production](https://schemesahayak.amplify.app) |
 | --- | --- | --- |
+| Deployment | `t4dshm9fqv` | `haegkvuz8i` |
+| Backend branch | `source-upload` | `production` |
 | Hosting / public catalog GET | HTTP 200 / 200 | HTTP 200 / 200 |
 | Reviewed rows | 1 | 1 |
-| Revision / schemes | 8 / 8 | 6 / 8 |
+| Revision / schemes | 8 / 8 | 8 / 8 |
+| Scheme rules after service worker reload offline | Downloaded schemes, version 8 | Downloaded schemes, version 8 |
 
-The owner's CLI transcript records preview deployment `t4dshm9fqv` in 34 seconds. It applied [one new migration](../../migrations/20261228171926_publish_reviewed_catalog_v8.sql), skipped seven and reported health HTTP 200. The deploy skipped inline lint. The separate owner-run `aws amplifygen3 db lint --env preview` verified image 1.2.1 and returned zero rows. Catalog and security checks ran. PL/pgSQL checks were skipped because `plpgsql_check` was unavailable.
+The owner's CLI transcripts show that preview completed in 34 seconds and production in 36 seconds. Each applied the revision 8 migration, skipped seven earlier migrations and reported backend health HTTP 200. Before production deployment only revision 8 was pending. Both deployments skipped inline security lint. The owner then ran database lint separately on each environment using verified image 1.2.1. Both returned zero rows for catalog and security checks. PL/pgSQL function checks were skipped because `plpgsql_check` was unavailable.
 
-The browser independently matched the downloaded preview records against the SQL payload after sorting object keys. After Ready offline, a service-worker reload retained Downloaded schemes / Catalog version 8. Changing only the invented Shopkeeper age produced these results offline.
+### Offline age checks on both sites
+
+After Ready offline, each browser reloaded through its service worker. Changing only the invented Shopkeeper age gave the following results on both sites.
 
 | Scheme | Likely eligible | Need more information | Not eligible |
 | --- | --- | --- | --- |
 | PMJJBY | 49 | 50 | 51 |
 | PMSBY | 68 | 69 and 70 | 71 |
 
-- The Telugu nearer-birthday notice appeared at each referral age. The worker pension reminder appeared in English and Telugu, including the Telugu print view. The trader guide warned that the online route was unconfirmed and retained the PM-KMY caution. The separate NTR check kept both draft and demo notices.
-- At age 50 the plan placed PMJJBY under Things to confirm. The bank application and restored checklist contained PMSBY only. Next family cleared the restored view.
+- Both sites displayed the Telugu nearer-birthday notice at each referral age, the PM-SYM pension reminder in English, the PM-KMY caution and the warning that the trader online route was unconfirmed. The earlier preview check also covered the Telugu pension reminder, Telugu print view and NTR draft notices.
+- At age 50, both planners put PMJJBY under Things to confirm. Only PMSBY appeared in the bank application list and restored checklist. Next family cleared the restored view.
 - Importing the unedited revision 6 Shopkeeper sheet image in offline preview flagged the two insurance changes from scheme version 3 to 4. APY and trader pension stayed at version 3. The pending passbook remained visible alongside the offline limitation.
-- [CI on the deployed source checkpoint](https://github.com/bharath0757/SchemeSahayak/actions/runs/52347619235) passed. Physical camera, paper printing and volunteer pilot checks remain with the owner. No production deployment was requested or performed during verification.
+
+### Production demo check
+
+A separate production run used the original Shopkeeper age. At step 17, changing existing PMSBY cover to **Not sure** reduced four likely matches to three. The plan put PMSBY under Things to confirm and listed APY and PMJJBY at the bank. The Telugu action sheet rendered. After an offline reload, importing the continuation QR image restored APY, PMJJBY and the trader pension with its pending passbook. PMSBY was absent. The scanner warned that an online comparison was unavailable. Next family cleared the restored view.
+
+The home screen had four paths. Offline, the invented passbook displayed “Possible cover found. Confirm with your bank.” These browser checks cover the tested flows and public data. They do not establish identical deployment files, shared accounts or shared reports.
+
+[CI on the application changes](https://github.com/bharath0757/SchemeSahayak/actions/runs/52346975416) passed. Physical camera scanning, paper printing and volunteer pilot checks remain with the owner.
 
 ## Historical checks · 28 December 2026
 
@@ -60,7 +72,7 @@ Record comparison sorted JSON object keys but preserved array order. It included
 
 ## Interpretation
 
-Both environments are on the same verified catalog and tested user-facing release. Use production for the competition video, article and judging. Preview is for checking proposed changes, not an alternate permanent judging link. Different database branches and separate site origins mean a change to one does not imply a change to the other. A future release still requires source review, tests, a preview check and owner approval for production.
+At this earlier checkpoint both environments were on the same verified catalog and tested user-facing release. Use production for the competition video, article and judging. Preview is for checking proposed changes, not an alternate permanent judging link. Different database branches and separate site origins mean a change to one does not imply a change to the other. A future release still requires source review, tests, a preview check and owner approval for production.
 
 GitHub documentation can be edited without redeploying the two environments. The deployed source checkpoint is [7c669d78](https://github.com/bharath0757/SchemeSahayak/tree/7c669d78c23e7a2585250545f2dc8689ea5dfe1e). The submission-only commit [80a2122](https://github.com/bharath0757/SchemeSahayak/commit/80a2122ecd75c40863b3c14cd7290c626f7a5392) passed [CI run 52243512928](https://github.com/bharath0757/SchemeSahayak/actions/runs/52243512928). It did not change the application or migrations.
 

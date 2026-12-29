@@ -4,7 +4,7 @@
 
 [Try the checker](https://schemesahayak.amplify.app) · [Submission guide](docs/submission.md) · [Security](SECURITY.md) · [Owner review](docs/owner-review.md)
 
-[Production checks](docs/evidence/telugu-approval.md) · [Architecture](docs/architecture.md) · [Preview](https://preview-ljj4--schemesahayak.amplify.app)
+[Production checks](docs/evidence/release-parity.md) · [Architecture](docs/architecture.md) · [Preview](https://preview-ljj4--schemesahayak.amplify.app)
 
 Solo entry by G Bharath for AWS Amplify Your Ideas · **#social-good**
 
@@ -16,14 +16,14 @@ The app screens up to eight numbered family members across seven Central schemes
 
 ## Last verified deployments
 
-**Preview is on revision 8. Production is still on revision 6.** The diagrams below describe the [four corrections in preview](docs/source-decisions.md). Production requires separate approval.
+**Production and preview both serve catalog revision 8.** The [four approved corrections](docs/source-decisions.md) cover insurance entry ages, a pension confirmation and the trader enrolment route. NTR Bharosa and factual guides remain drafts.
 
 | Environment | Public URL | Deployment | Published catalog |
 | --- | --- | --- | --- |
-| **Production — use for judging and the demo** | [schemesahayak.amplify.app](https://schemesahayak.amplify.app) | `l585jvdb3s` | Revision 6, 8 Telugu-approved records |
+| **Production — use for judging and the demo** | [schemesahayak.amplify.app](https://schemesahayak.amplify.app) | `haegkvuz8i` | Revision 8, 8 Telugu-approved records |
 | Preview — test before an approved release | [Preview app](https://preview-ljj4--schemesahayak.amplify.app) | `t4dshm9fqv` | Revision 8, 8 Telugu-approved records |
 
-**29 December 2026** · Fresh signed-out browsers retrieved one reviewed eight-scheme release from each environment. Preview matched the revision 8 migration and retained downloaded revision 8 after an offline reload. The [preview evidence](docs/evidence/release-parity.md) covers both insurance age boundaries, pension guidance, older QR codes and database lint. See [revision 6 evidence](docs/evidence/telugu-approval.md) for the last production release.
+**29 December 2026** · Fresh signed-out browsers downloaded one reviewed release from each site. All eight records matched the revision 8 migration. Both sites kept the downloaded rules after an offline reload. See the [browser and database checks](docs/evidence/release-parity.md).
 
 Preview uses the `source-upload` backend branch; production uses the separate `production` branch. A new preview release does not automatically update production. Reports and sign-in data should not be expected to transfer between environments. Use production for public links, and preview for testing. See the [live comparison evidence](docs/evidence/release-parity.md).
 
@@ -40,12 +40,12 @@ Preview uses the `source-upload` backend branch; production uses the separate `p
 ## Try one family
 
 1. Open **Check existing insurance → Try the invented passbook**. Tap the June ₹20 debit. It could be PMSBY. Only the provider can confirm active cover.
-2. Go back and load **Shopkeeper**. This independent example assumes no PMSBY enrolment. Choose **Edit answers**, advance to the existing PMSBY question and select **Not sure → View results**. On catalog 6 the likely matches fall from four to three. PMSBY moves to **Things to confirm** in the **Visit planner**. The missing passbook remains a task for the trader pension.
+2. Go back and load **Shopkeeper**. This independent example assumes no PMSBY enrolment. Choose **Edit answers**, advance to the existing PMSBY question and select **Not sure → View results**. On catalog 8 the likely matches fall from four to three. PMSBY moves to **Things to confirm** in the **Visit planner**. The missing passbook remains a task for the trader pension.
 3. Open the **Family Action Sheet**. Save the main QR image from this invented case. Once **Ready offline** appears, disconnect and reload. Choose **Continue a previous visit** and select that image. The pending passbook returns without the family's answers. Choose **Next family** to clear it.
 
 **Get help with a claim** opens the PMJJBY and PMSBY guidance directly. Factual guides are draft. Never share an OTP or PIN. To try multiple members, choose **Three generations**.
 
-See the [recording script](docs/demo.md), [article draft](docs/builder-article.md), [volunteer pilot](docs/pilot.md) and [source decisions awaiting review](docs/source-decisions.md).
+See the [recording script](docs/demo.md), [article draft](docs/builder-article.md), [volunteer pilot](docs/pilot.md) and [source decisions and open questions](docs/source-decisions.md).
 
 For an offline demonstration, wait for **Ready offline**, disconnect, then reload the same URL. The status requires checked copies of this build’s rules, guides, samples, fonts, Telugu dictionary, visit planner, scanner and print files. Cached rules may be old. Government portals and reports need a connection. If a file is missing, reconnect and select **Repair offline files**. An update waits for open visits to finish. Close all app tabs and reopen after finishing the family.
 
@@ -128,7 +128,7 @@ The action sheet uses `qrcode.react` 4.2.0 for printable SVG codes without a net
 
 ## Measured results
 
-[CI run 52346975416](https://github.com/bharath0757/SchemeSahayak/actions/runs/52346975416) passed for [the revision 8 preview candidate](https://github.com/bharath0757/SchemeSahayak/commit/f1f143a90735251071dd799f42fbc2569c7f2482). These measurements are from that build. See the [separate production checks for revision 6](docs/evidence/telugu-approval.md).
+[CI run 52346975416](https://github.com/bharath0757/SchemeSahayak/actions/runs/52346975416) passed for [the revision 8 source](https://github.com/bharath0757/SchemeSahayak/commit/f1f143a90735251071dd799f42fbc2569c7f2482). These measurements are from that build. See the [hosted checks for revision 8](docs/evidence/release-parity.md).
 
 | Check | Result |
 | --- | --- |
@@ -144,7 +144,7 @@ The action sheet uses `qrcode.react` 4.2.0 for printable SVG codes without a net
 | Offline compatibility | The legacy five-scheme compatibility test passed. Archived revision 4 and 6 clients kept their own data, then upgraded to revision 8 offline. An interrupted install preserved the active build. |
 | Catalog release protection | Reviewed full-set validation, migration/snapshot equality, isolated rule-change fixture, stale and incomplete-release rejection |
 
-Production deploy **l585jvdb3s** and preview deploy **ht2bo4xjm0** succeeded. The owner's separate database lint returned zero rows in both environments (catalog and security checks ran; PL/pgSQL function checks unavailable). Fresh signed-out browsers returned one reviewed row of eight matching screening records, displayed **Downloaded schemes · Catalog version 6**, and production reopened that data offline. The production smoke check also confirmed the four home choices, the invented Shopkeeper eligibility statuses, approved Telugu results/print/share, the retained NTR draft notice and Passbook Detective's possible-cover warning. [Current release evidence](docs/evidence/telugu-approval.md). Earlier hosted QR, reset and claim-route checks are recorded in the [historical release evidence](docs/evidence/final-release.md).
+On production, the invented Shopkeeper case moved PMSBY to **Things to confirm** after we selected **Not sure** for existing cover. The Telugu sheet opened, and an offline QR image import restored the three likely applications and pending passbook. **Next family** cleared the restored checklist. The invented passbook displayed the warning to confirm cover with the bank. The owner's separate database lint runs returned zero findings in both environments. PL/pgSQL function checks were skipped because `plpgsql_check` was unavailable.
 
 Lighthouse measured a local SDK-configured build with a dummy backend. Physical phone scanning, native print/share, local Telugu voice quality and assistive technology remain to be reviewed. No field-pilot outcomes have been measured.
 
@@ -278,7 +278,7 @@ flowchart TD
   PR --> X["One reviewed published release · RLS"]
 ```
 
-The release generator and snapshot share the same loader. The preview candidate publishes revision 8 from bundle 7. Three records change version. The trader correction is guide-only. The guide status stays draft. The migration retires earlier published rows and inserts the reviewed release atomically. A unique partial index enforces one published row; RLS exposes only published and reviewed rows. A separate guarded migration removes the two synthetic access probe rows and table. Earlier applied migrations remain unchanged. See [release process](docs/publish-catalog.md), [owner review](docs/owner-review.md) and [production evidence](docs/evidence/telugu-approval.md).
+The release generator and snapshot share the same loader. Both sites serve revision 8 generated from the same records as bundle 7. Three records change version. The trader correction is guide-only. The guide status stays draft. The migration retires earlier published rows and inserts the reviewed release atomically. A unique partial index enforces one published row. RLS exposes only published and reviewed rows. A separate guarded migration removes the two synthetic access probe rows and table. Earlier applied migrations remain unchanged. See [release process](docs/publish-catalog.md), [owner review](docs/owner-review.md) and [production evidence](docs/evidence/release-parity.md).
 
 ## Offline and fallback
 

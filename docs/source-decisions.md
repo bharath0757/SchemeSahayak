@@ -1,12 +1,12 @@
 # Screening decisions before the demo
 
-Checked 28 December 2026 against production catalog 6. The owner approved LIFE-R1, ACC-R1, SYM and TRADE-A1 in English and Telugu for preview. Production approval is outstanding. The original [bilingual review](owner-review.md) remains the full record. NTR Bharosa and factual guides remain drafts.
+Checked 28 December 2026 against production catalog 6. The owner approved LIFE-R1, ACC-R1, SYM and TRADE-A1 in English and Telugu for preview and subsequently approved the [revision 8 production release](evidence/release-parity.md) on 29 December 2026. The original [bilingual review](owner-review.md) remains the full record. NTR Bharosa and factual guides remain drafts.
 
 ## Decisions that affect results
 
 In a fresh signed-out 360 × 800 browser, I loaded the invented Shopkeeper separately for each age, changed only completed age and read the two result badges. This tests how the app behaves, without establishing anyone's entitlement.
 
-| Check | Observed on production | Approved direction |
+| Check | Observed on revision 6 | Approved direction |
 | --- | --- | --- |
 | LIFE-R1 · PMJJBY | 49 and 50 likely, 51 ineligible | Keep 49 and 51. At 50 ask the bank to confirm the entry limit before planning an application. |
 | ACC-R1 · PMSBY | 68 and 69 likely, 70 needs information, 71 ineligible | Keep 68, 70 and 71. Also refer 69 for confirmation because the nearer birthday can be 70. Avoid promising any remaining cover. |
@@ -16,7 +16,7 @@ In a fresh signed-out 360 × 800 browser, I loaded the invented Shopkeeper separ
 
 For both insurance referrals use **Need more information** only if no independent rule has already failed. Keep enrolment separate from claims. Ask for no date of birth, identity number, account number or policy details. A confirmation is a conservative screening choice, not a change in government policy.
 
-## Wording approved for preview
+## Wording released in revision 8
 
 Approval covers these four rows. PM-KMY keeps the existing provider warning. PM-SYM shows conditional advice without collecting another answer.
 
@@ -41,7 +41,7 @@ Each review below has `lastChecked` 2026-12-28. Dates of publication and launch 
 
 The [APSRTC coverage page](https://apsrtc.ap.gov.in/coverage.php) could not be reached here. Keep the bus route question open. This targeted review did not recheck every guide or remove other holds in the owner checklist.
 
-## Check preview revision 8
+## Check revision 8 on either site
 
 1. Open Scheme rules signed out. Expect eight downloaded records, revision 8. Bundle 7 alone cannot prove publication.
 2. In Shopkeeper, edit only age. For PMJJBY, expect likely at 49, confirmation at 50 and ineligible at 51. For PMSBY, expect likely at 68, confirmation at 69 and 70, and ineligible at 71. Declining the participating account requirement overrides referrals.

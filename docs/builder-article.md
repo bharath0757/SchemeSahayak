@@ -30,11 +30,11 @@ The main screening and insurance flows do not require an account. Family answers
 
 ## [Author to confirm] A practical tip for builders: test the next visit offline
 
-What happens if a volunteer keeps an older version on their phone? The Telugu approval update changed a review flag that an older client expected to be true. Tests ran the archived app against the new release. It rejected the incompatible records and retained its working copy. The updated app uses its own cache, bundles revision 5 and can download revision 6. A visit keeps the rules it started with, even if a newer release arrives.
+What happens if a volunteer keeps an older version on their phone? A change to a Telugu review flag and a later change to the insurance age rules introduced data that older apps could not use. Tests with archived revision 4 and 6 clients showed that they kept their compatible records. The current app bundles revision 7 and downloads revision 8 into a separate cache. A visit keeps the rules it started with, even if a newer release arrives.
 
 **[Author to confirm]** My tip is to test a return visit from a cold start. Wait for Ready offline, switch off the network and reload. Scan the saved image of the edited family's sheet. The pending passbook should return. The uncertain insurance should stay out of the application list. The volunteer should also see that an online update check was impossible. The [AWS full-stack tutorial](https://docs.aws.amazon.com/amplify/latest/userguide/getting-started-tutorial-fullstack.html) and [browser test](https://github.com/bharath0757/SchemeSahayak/blob/main/tests/e2e/planner.spec.ts) show the infrastructure and the behaviour to check.
 
-A signed-out production check on 28 December 2026 retrieved all eight schemes and restored the edited sample's checklist after a disconnected reload. The [release evidence](https://github.com/bharath0757/SchemeSahayak/blob/main/docs/evidence/telugu-approval.md) records 109 unit tests and a mobile Lighthouse accessibility score of 100 on a local build. Those checks leave an important question open. Can a volunteer actually prepare accurate instructions more quickly?
+On 29 December 2026, a signed-out browser downloaded eight schemes from production. In the invented Shopkeeper case, changing the insurance answer to “Not sure” removed PMSBY from the application list. After an offline reload, the sheet’s QR image restored the three remaining applications and the missing passbook. The [production checks](https://github.com/bharath0757/SchemeSahayak/blob/main/docs/evidence/release-parity.md) show what the software did. Can a volunteer actually prepare accurate instructions more quickly?
 
 ## [Author to confirm] Lessons, limits and cost
 

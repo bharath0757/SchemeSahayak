@@ -4,7 +4,7 @@
 
 ## Prepare the take
 
-- Wait for Ready offline. Open Scheme rules and verify Downloaded schemes, catalog 6. Pre-open Check existing insurance → Try the invented passbook.
+- Wait for Ready offline. Open Scheme rules and verify Downloaded schemes, catalog 8. Pre-open Check existing insurance → Try the invented passbook.
 - The sample passbook and Shopkeeper answers are independent examples. The sample assumes no PMSBY enrolment. For this story the answer is unknown. Show the manual correction. Never imply the app read a bank account or carried observations into the form.
 - Rehearse the edit and record a clean cut past unchanged questions. Leave the trader passbook missing so there is a pending item to restore. Save only the invented sheet's **main continuation QR** as an image, with the complete white margin. The source codes serve a different purpose.
 
@@ -16,7 +16,7 @@ Tap the June 2026 ₹20 row and hold the bank confirmation message on screen.
 
 ## 0:24–0:57 · Make uncertainty visible
 
-Go Back → Shopkeeper → Edit answers. Cut to the question “Do they already have PMSBY accident insurance?” It was step 17 on revision 6. Tap Not sure → View results. Pause over the three counts and the PMSBY result.
+Go Back → Shopkeeper → Edit answers. Cut to the question “Do they already have PMSBY accident insurance?” This was step 17 in the revision 8 Shopkeeper check. Tap Not sure → View results. Pause over the three counts and the PMSBY result.
 
 > The volunteer has a question for the bank. Is there an active policy, and what dates does it cover? The sample assumes no existing insurance under PMSBY. I'll change that answer to ‘Not sure’. Now three schemes look likely, one needs more information, and four don't match. We won't put another accident insurance application on the family's list.
 
@@ -46,7 +46,7 @@ Tap Next family. End on the four home choices.
 
 ## Rehearsal evidence
 
-The 28 December 2026 signed-out production walkthrough at 360 × 800 checked the ₹20 sample, the change from four likely matches to three, the planner and the Telugu sheet. A separate browser run restored the edited sheet's QR image offline, found the pending passbook and cleared the checklist with Next family. The [browser test](../tests/e2e/planner.spec.ts) covers the edit, planner and image restore. This evidence excludes physical scanning, recorded narration and final runtime.
+On 29 December 2026, a [signed-out production check](evidence/release-parity.md) at 360 × 800 confirmed the passbook warning, the change from four likely matches to three, the two bank applications and the Telugu sheet. Offline QR image import restored the three applications and the pending passbook. Next family cleared the restored view. The [browser test](../tests/e2e/planner.spec.ts) covers the edit, planner and image restore. Physical scanning, narration and final runtime still need a rehearsal.
 
 ## Suggested title
 
