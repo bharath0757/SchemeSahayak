@@ -16,16 +16,16 @@ The app screens up to eight numbered family members across seven Central schemes
 
 ## Last verified deployments
 
-**Source on main** includes [four approved preview corrections](docs/source-decisions.md) for catalog 8. The diagrams below describe that candidate. The following table records the prior hosted checkpoint.
+**Preview is on revision 8. Production is still on revision 6.** The diagrams below describe the [four corrections in preview](docs/source-decisions.md). Production requires separate approval.
 
 | Environment | Public URL | Deployment | Published catalog |
 | --- | --- | --- | --- |
 | **Production — use for judging and the demo** | [schemesahayak.amplify.app](https://schemesahayak.amplify.app) | `l585jvdb3s` | Revision 6, 8 Telugu-approved records |
-| Preview — test before an approved release | [Preview app](https://preview-ljj4--schemesahayak.amplify.app) | `ht2bo4xjm0` | Revision 6, 8 Telugu-approved records |
+| Preview — test before an approved release | [Preview app](https://preview-ljj4--schemesahayak.amplify.app) | `t4dshm9fqv` | Revision 8, 8 Telugu-approved records |
 
-**Live parity check (28 December 2026):** fresh signed-out browsers loaded both sites and their public Data APIs (HTTP 200). Each returned one reviewed release at revision 6, containing the same eight Telugu-approved records as the generated SQL migration. Both report **Downloaded schemes / Catalog version 6**, with bundled fallback revision 5. Production also retained revision 6 after a service-worker offline reload. Owner-run database lint returned zero rows in both environments; PL/pgSQL function checks were skipped because the extension was unavailable. [Telugu approval, production verification and compatibility](docs/evidence/telugu-approval.md).
+**29 December 2026** · Fresh signed-out browsers retrieved one reviewed eight-scheme release from each environment. Preview matched the revision 8 migration and retained downloaded revision 8 after an offline reload. The [preview evidence](docs/evidence/release-parity.md) covers both insurance age boundaries, pension guidance, older QR codes and database lint. See [revision 6 evidence](docs/evidence/telugu-approval.md) for the last production release.
 
-At this checkpoint the two environments matched in catalog revision and content, but they are separate deployments. Preview uses the `source-upload` backend branch; production uses the separate `production` branch. A new preview release does not automatically update production. Reports and sign-in data should not be expected to transfer between environments. Use production for public links, and preview for testing. See the [live comparison evidence](docs/evidence/release-parity.md).
+Preview uses the `source-upload` backend branch; production uses the separate `production` branch. A new preview release does not automatically update production. Reports and sign-in data should not be expected to transfer between environments. Use production for public links, and preview for testing. See the [live comparison evidence](docs/evidence/release-parity.md).
 
 ## Main features
 
